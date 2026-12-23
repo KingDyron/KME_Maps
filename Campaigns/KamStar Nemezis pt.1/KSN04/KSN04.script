@@ -1,0 +1,111 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	dialogEnd : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+	
+var gAlan, gSpy1, gSpy2, gSpy3 : Integer;
+	
+procedure SpawnAlan;
+var
+	I : Integer;
+begin
+	A.GiveGroup(1, 16, 16, 31, 0, 1, 1);
+	Hero_Add(S.UnitAt(16, 31), -1, 'Alan', true);
+	
+	A.GroupOrderWalk(Hero_GroupIDByName('Alan'), 16, 17, 0)
+	Dialog_SetUnitToEmptyMsg(Hero_IDByName('Alan'));	
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT = Dialog_IndexAtTime(26) then
+	begin
+		A.GroupOrderWalk(S.UnitsGroup(gSpy1), 14, 31, 4);
+		A.GroupOrderWalk(S.UnitsGroup(gSpy2), 16, 31, 4);
+		A.GroupOrderWalk(S.UnitsGroup(gSpy3), 18, 31, 4);
+	end;
+	
+	If GT = Dialog_IndexAtTime(26) + 155 then
+	begin
+		A.UnitKill(gSpy1, true);
+		A.UnitKill(gSpy2, true);
+		A.UnitKill(gSpy3, true);
+	end;
+	
+	If GT = Dialog_IndexAtTime(27) then
+		SpawnAlan;
+	
+	If GT = dialogEnd then 
+		A.PlayerWin([PLAYER], true);
+end;
+
+procedure OnMissionStart;
+begin	
+	Hero_Add(S.UnitAt(16, 5), -1, 'Malcolm', true);
+	Hero_Add(S.UnitAt(15, 7), -1, 'Attylia', true);
+	Hero_Add(S.UnitAt(1, 15), -1, 'Tank', true);
+	
+	gSpy1 := S.UnitAt(14, 29);
+	gSpy2 := S.UnitAt(16, 30);
+	gSpy3 := S.UnitAt(18, 31);
+	
+	OverlayDialogSetup;
+	A.CinematicStart(PLAYER);
+	Dialog_Loc(86, 40);
+	Dialog_SetStartTime(1);
+	Dialog_Add(83, 33, Hero_IDByName('Attylia') );
+	Dialog_Add(84, 46, Hero_IDByName('Malcolm') );
+	Dialog_Add(85, 28, Hero_IDByName('Attylia') );
+	Dialog_Add(86, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(50, 38, Hero_IDByName('Attylia') );
+	Dialog_Add(51, 92, gSpy1 );
+	Dialog_Add(52, 94, gSpy1 );
+	Dialog_Add(53, 23, Hero_IDByName('Malcolm') );
+	Dialog_Add(54, 76, gSpy1 );
+	Dialog_Add(55, 50, Hero_IDByName('Czech') );
+	Dialog_Add(56, 60, Hero_IDByName('Malcolm') );
+	Dialog_Add(57, 66, gSpy2 );
+	Dialog_Add(58, 66, gSpy2 );
+	Dialog_Add(59, 24, Hero_IDByName('Attylia') );
+	Dialog_Add(60, 39, gSpy2 );
+	Dialog_Add(61, 54, Hero_IDByName('Czech') );
+	Dialog_Add(62, 72, Hero_IDByName('Malcolm') );
+	Dialog_Add(63, 27, Hero_IDByName('Czech') );
+	Dialog_Add(64, 20, Hero_IDByName('Attylia') );
+	Dialog_Add(65, 34, Hero_IDByName('Malcolm') );
+	Dialog_Add(66, 61, gSpy3 );
+	Dialog_Add(67, 25, Hero_IDByName('Attylia') );
+	Dialog_Add(68, 116, gSpy3 );
+	Dialog_Add(69, 20, Hero_IDByName('Czech') );
+	Dialog_Add(70, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(71, 94, Hero_IDByName('Czech') );
+	Dialog_Add(72, 64, Hero_IDByName('Attylia') );
+	Dialog_Add(73, 48, Hero_IDByName('Czech') );
+	Dialog_Add(74, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(75, 43, Hero_IDByName('Czech') );
+	Dialog_Add(76, 60, -1 );
+	Dialog_Add(77, 89, Hero_IDByName('Attylia') );
+	Dialog_Add(78, 37, -1 );
+	Dialog_Add(79, 62, Hero_IDByName('Attylia') );
+	Dialog_Add(80, 20, -1 );
+	Dialog_Add(81, 41, Hero_IDByName('Attylia') );
+	Dialog_Add(82, 34, -1 );
+
+
+	dialogEnd := Dialog_EndTime;
+
+	
+end;

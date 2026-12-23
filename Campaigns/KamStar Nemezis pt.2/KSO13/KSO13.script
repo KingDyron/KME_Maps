@@ -1,0 +1,267 @@
+const	
+	PLAYER = 6;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+var gTeth, gMalcolm, gDyron, gCzech, gDestilion, gDestilionGroupID : Integer;
+
+procedure KillAllGolems;
+var I: Integer;	
+	arr : array of Integer;
+begin
+	arr := S.PlayerGetAllGroups(3);
+	for I := 0 to high(arr) do 
+		A.GroupKillAll(arr[I], true);
+		
+		
+end;
+
+procedure MoveBarbarians;
+var I, J : Integer;
+	arr : array of Integer;
+	DP : TKMDefencePositionInfo;
+begin
+	arr := S.PlayerGetAllGroups(4);
+	J := 0;
+	for I := 0 to high(arr) do 
+		If arr[I] <> gDestilionGroupID then 
+		begin
+			DP := S.AIDefencePositionGetByIndex(6, J);
+			A.GroupOrderWalk(arr[I], DP.X, DP.Y, Byte(DP.Dir) - 1);
+			Inc(J);
+		end;
+
+end;
+
+procedure KillInRadius(aX, aY, Radius : Integer);
+var X ,Y, UT : integer;
+begin				
+	for X := aX - Radius to aX + Radius do
+		for Y := aY - Radius to aY + Radius do
+			If GetDistance(X, Y, aX, aY) <= Radius then 
+			begin
+				UT := S.UnitAt(X, Y);
+				If UT > 0 then
+					If S.UnitOwner(UT) = 3 then
+					begin
+						A.UnitKill(UT, false);
+					end;
+			end;
+	A.SpecialAnimAddFront(aX, aY, [1491, 1492, 1493, 1494, 1495], 1);
+end;
+
+
+procedure RevealShip;
+begin
+	CoverAll;
+	RevealRect(44, 148, 170, 227);
+	A.CinematicPanTo(PLAYER, 113, 188, 0);
+end;
+
+procedure RevealDestilion;
+begin
+	CoverAll;
+	RevealRect(1, 1, 174, 105);
+	A.CinematicPanTo(PLAYER, 68, 53, 0);
+end;
+
+procedure RevealDestilion2;
+begin
+	CoverAll;
+	RevealRect(1, 1, 174, 105);
+	A.CinematicPanTo(PLAYER, 77, 53, 0);
+end;
+
+procedure OnUnitAttacked(aUnit, aAttacker : Integer);
+begin
+	If S.UnitType(aAttacker) in [39, 40] then 
+		If S.UnitType(aUnit) = 23 then 
+			A.UnitSetRage(aUnit, 600);
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT = Dialog_IndexAtTime(7) then 
+		Animation_AddRotation(gDyron, 0, 2, adForward);	
+	If GT = Dialog_IndexAtTime(8) then 
+		Animation_AddFull(gDyron, 116, 193, 7, 2, adInstant);	
+	If GT = Dialog_IndexAtTime(10) then 
+		RevealDestilion;
+		
+	If GT = Dialog_IndexAtTime(13) then 
+	begin
+		RevealShip;
+		Animation_AddFull(gMalcolm, 112, 193, 1, 2, adInstant);	
+	end;
+	If GT = Dialog_IndexAtTime(14) then 
+		Animation_AddFull(gDyron, 113, 184, 2, 2, adInstant);
+		
+	If GT = Dialog_IndexAtTime(17) - 20 then 
+		SpaceShip_PortalActivate;
+		
+	If GT = Dialog_IndexAtTime(17) - 12 then 
+		A.UnitKill(gDyron, true);
+		
+	If GT = Dialog_IndexAtTime(17) - 10 then 
+		RevealDestilion2;
+	If GT = Dialog_IndexAtTime(17) - 8 then 
+		SpaceShip_DoPortalFlash(83, 53);
+		
+	If GT = Dialog_IndexAtTime(17) - 7 then 
+		KillInRadius(83, 53, 8);
+		
+	If GT = Dialog_IndexAtTime(17) - 6 then 
+	begin
+		gDyron := SpawnPlayerHero(1, 26, 83, 53, 2, 0);
+		SetUpDyronID(gDyron);
+		A.UnitHPSetInvulnerable(gDyron, true);
+		Dialog_ReplaceUnit(4, gDyron);
+	end;
+	If GT = Dialog_IndexAtTime(18) + 20 then 
+	begin
+		gTeth := SpawnPlayerHero(5, 16, 132, 194, 6, 0);
+		Animation_AddFull(gTeth, 118, 193, 6, 2, adInstant);
+		Dialog_ReplaceUnit(1, gTeth);
+	end;
+	If GT = Dialog_IndexAtTime(19) - 5 then 
+		RevealShip;
+	If GT = Dialog_IndexAtTime(20) then
+		Animation_AddRotation(gCzech, 2, 2, adForward);
+	If GT = Dialog_IndexAtTime(20) + 10 then
+		Animation_AddRotation(gMalcolm, 2, 2, adForward);
+	If GT = Dialog_IndexAtTime(24) then
+		A.UnitKill(gCzech, true);
+	If GT = Dialog_IndexAtTime(24) + 1 then
+	begin
+		gCzech := SpawnPlayerHero(0, 23, 114, 193, 2, 0);
+		Dialog_ReplaceUnit(2, gCzech);
+	end;
+	If GT = Dialog_IndexAtTime(24) + 10 then
+		A.GroupOrderWalk(S.UnitsGroup(gCzech), 116, 193, 2);
+	If GT = Dialog_IndexAtTime(25) + 3 then
+		A.UnitKill(gCzech, true);
+		
+	If GT = Dialog_IndexAtTime(32) then
+		KillAllGolems;
+		
+	If GT = Dialog_IndexAtTime(42) then
+		MoveBarbarians;
+	If GT = Dialog_IndexAtTime(43) - 5 then
+	begin
+		RevealDestilion2;
+		Animation_AddFull(gDyron, 83, 53, 6, 2, adInstant);
+		Animation_AddFull(gDestilion, 81, 53, 2, 2, adInstant);
+	end;
+	
+	If GT = Dialog_IndexAtTime(48) - 5 then
+		RevealShip;
+	If GT = Dialog_IndexAtTime(54) + 10 then
+		A.UnitKill(gTeth, true);
+		
+	If GT = Dialog_IndexAtTime(55) - 10 then
+	begin
+		A.UnitKill(gDyron, true);
+		gDyron := SpawnPlayerHero(1, 26, 113, 184, 6, 0);
+		Dialog_ReplaceUnit(3, gDyron);
+		Animation_AddFull(gDyron, 117, 191, 5, 2, adInstant);		
+		
+	end;	
+		
+		
+	
+end;
+
+
+procedure OnMissionStart;
+begin			
+	gMalcolm := S.UnitAt(117, 200);
+	gDyron := S.UnitAt(117, 199);
+	gCzech := S.UnitAt(114, 193);
+	gDestilion := S.UnitAt(57, 53);
+	gDestilionGroupID := S.UnitsGroup(gDestilion);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(113, 193);	
+	Dialog_Add(50, 29, gMalcolm );
+	Dialog_Add(51, 20, gCzech );
+	Dialog_Add(52, 20, gDyron );
+	Dialog_Add(53, 23, gMalcolm );
+	Dialog_Add(54, 20, gDyron );
+	Dialog_Add(55, 47, gMalcolm );
+	Dialog_Add(56, 20, gDyron );
+	Dialog_Add(57, 24, gDyron );
+	Dialog_Add(58, 23, gDyron );
+	Dialog_Add(59, 20, gCzech );
+	Dialog_Add(60, 27, gDestilion );
+	Dialog_Add(61, 20, gDestilion );
+	Dialog_Add(62, 20, gDestilion );
+	Dialog_Add(63, 45, gDyron );
+	Dialog_Add(64, 62, gCzech );
+	Dialog_Add(65, 50, gDyron );
+	Dialog_Add(66, 60, gMalcolm );
+	Dialog_Add(67, 20, gDestilion );
+	Dialog_Add(68, 20, 4 );
+	Dialog_Add(69, 20, gCzech );
+	Dialog_Add(70, 24, 1 );
+	Dialog_Add(71, 20, gMalcolm );
+	Dialog_Add(72, 20, 1 );
+	Dialog_Add(73, 49, gCzech );
+	Dialog_Add(74, 25, 2 );
+	Dialog_Add(75, 26, 1 );
+	Dialog_Add(76, 20, 1 );
+	Dialog_Add(77, 20, gMalcolm );
+	Dialog_Add(78, 43, 1 );
+	Dialog_Add(79, 61, 1 );
+	Dialog_Add(80, 22, gMalcolm );
+	Dialog_Add(81, 20, gMalcolm );
+	Dialog_Add(82, 33, 1 );
+	Dialog_Add(83, 32, gMalcolm );
+	Dialog_Add(84, 21, 1 );
+	Dialog_Add(85, 36, gMalcolm );
+	Dialog_Add(86, 50, 1 );
+	Dialog_Add(87, 62, 1 );
+	Dialog_Add(88, 20, gMalcolm );
+	Dialog_Add(89, 22, 1 );
+	Dialog_Add(90, 41, gMalcolm );
+	Dialog_Add(91, 59, 1 );
+	Dialog_Add(92, 34, gMalcolm );
+	Dialog_Add(93, 20, 4 );
+	Dialog_Add(94, 32, gDestilion );
+	Dialog_Add(95, 21, 4 );
+	Dialog_Add(96, 32, 4 );
+	Dialog_Add(97, 20, 4 );
+	Dialog_Add(98, 62, 1 );
+	Dialog_Add(99, 74, 1 );
+	Dialog_Add(100, 38, gMalcolm );
+	Dialog_Add(101, 94, 1 );
+	Dialog_Add(102, 39, 1 );
+	Dialog_Add(103, 22, gMalcolm );
+	Dialog_Add(104, 48, 1 );
+	Dialog_Add(105, 32, 3 );
+	Dialog_Add(106, 20, gMalcolm );
+
+	
+	Dialog_SetVictoryAfter;
+	gAddSpaceShipArtifacts := true;
+	gShipCenter := U.KMPoint(113, 184);
+	
+	SpaceShip_SpawnHologram(116, 200, htLeft);
+	NoFog;
+	RevealShip;
+end;

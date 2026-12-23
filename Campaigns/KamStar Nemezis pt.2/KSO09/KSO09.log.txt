@@ -1,0 +1,11 @@
+2026.11.22 07:53:48.159   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO09\KSO09.script' at [20:5]
+2026.11.22 08:02:56.747   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO09\KSO09.script' at [20:5]
+[Hint] Variable 'OLD' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO09\KSO09.script' at [20:5]
+2026.11.22 08:04:05.350   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO09\KSO09.script' at [20:5]
+[Hint] Variable 'OLD' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO09\KSO09.script' at [20:5]
+2026.11.22 08:05:35.080   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO09\KSO09.script' at [20:5]
+[Hint] Variable 'OLD' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO09\KSO09.script' at [20:5]

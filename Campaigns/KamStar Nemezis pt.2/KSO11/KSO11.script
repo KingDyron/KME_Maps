@@ -1,0 +1,227 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+var Golems : array of Integer;
+	lastPos : Integer;
+	LastTime, LastAttack : Integer;
+	IsLastAttack : Boolean;
+	Wave : Byte;
+	gDestylion : Integer;
+	
+var Teleportation : record
+		X, Y : Integer;
+		Time : Integer;
+	end;
+
+procedure SetUpGolemsFirstWave;
+var I : Integer;
+begin
+	SetLength(Golems, 20);
+	
+	for I := 0 to high(Golems) do
+		If S.KaMRandom < 0.25 then 
+			Golems[I] := S.KaMRandomI(8) + 4
+		else		
+			Golems[I] := S.KaMRandomI(5) + 1;
+	Wave := 1;
+end;
+
+procedure SetUpGolemsSecondWave;
+var I : Integer;
+begin
+	SetLength(Golems, 12);
+	
+	for I := 0 to high(Golems) do
+		If S.KaMRandom < 0.15 then 
+			Golems[I] := S.KaMRandomI(8) + 4
+		else		
+			Golems[I] := S.KaMRandomI(3) + 1;
+	Wave := 3;
+	IsLastAttack := false;
+	LastTime := GT + 400;
+	
+	A.PlayerAllianceChange(PLAYER, 11, true, false);
+	A.PlayerAllianceChange(PLAYER, 10, true, false);
+	A.PlayerAllianceChange(PLAYER, 9, true, false);
+	A.PlayerAllianceChange(PLAYER, 1, true, false);
+	A.PlayerAllianceChange(PLAYER, 2, true, false);
+end;
+
+
+procedure NextAttack;
+var DP : TKMDefencePositionInfo;
+begin
+	If IsLastAttack then 
+		Exit;
+		
+	DP := S.AIDefencePositionGetByIndex(11, lastPos);
+	
+	A.GiveGroup(11, 39, DP.X, DP.Y, byte(DP.Dir) - 1, Golems[LastAttack], U.RoundTo( U.Power(Golems[LastAttack], 0.5) , 1)  );
+		
+	LastTime := GT + S.KaMRandomI(200) + 1;
+	Inc(lastPos);
+	Inc(LastAttack);
+	If lastPos >= 11 then 
+		lastPos := 0;
+	If LastAttack >= length(Golems) then 
+		IsLastAttack := true;
+end;
+	
+procedure OnUnitAttacked(aUnit, aAttacker : Integer);
+begin
+	If S.UnitType(aAttacker) in [39, 40] then 
+		If S.UnitType(aUnit) = 23 then 
+			A.UnitSetRage(aUnit, 600);
+end;
+
+procedure OnCustomCursorClick(aPlayer, aX, aY, Tag : Integer);
+begin
+	If (aX <= 1) or (aY <= 1) then 
+		Exit;
+	If not S.FogRevealed(aPlayer, aX, aY) then 
+		Exit;
+		
+	SpaceShip_DoPortalFlash(aX, aY);
+	A.CursorCustomSet(PLAYER, crtNone, 0, 0);
+	
+	Teleportation.X := aX;
+	Teleportation.Y := aY;
+	Teleportation.Time := GT;
+end;
+
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If (Teleportation.Time = 0) and (GT = 600) then 
+		A.PlayerDefeat(PLAYER);
+		
+	If Teleportation.Time > 0 then
+		If GT = Teleportation.Time + 3 then 
+		begin
+			Hero_AddGroup(A.GiveGroup(PLAYER, 26, Teleportation.X, Teleportation.Y, 1, 1, 1), 16, 'Dyron', false)
+			Hero_AddGroup(A.GiveGroup(PLAYER, 16, Teleportation.X + 1, Teleportation.Y + 1, 1, 1, 1), 3, 'Malcolm', false);	
+		
+			Hero_SetStats('Malcolm', 10, 220, 100, 12, 26, 10, 12, 50);	
+			Hero_SetStats('Dyron', 40, 220, 100, 42, 28, 9, 20, 250);	
+			A.UnitSetFlagColor(Hero_IDByName('Malcolm'), $FFFFFF);
+			SetUpDyronID(Hero_IDByName('Dyron'));
+			SendMsg(50);
+			A.UnitSetInstantKill(Hero_IDByName('Malcolm'), true);
+			//A.FogCoverAll(PLAYER);
+			A.FogRevealCircle(PLAYER, Teleportation.X, Teleportation.Y, 8);
+		end;
+	If (Teleportation.Time = 0) and (GT mod 10 = 0) then 
+		A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+		
+	If GT = LastTime then 
+		NextAttack;
+		
+	If GT mod 200 = 0 then 
+	begin
+		If S.StatArmyCount(10) < 63 then 
+			A.GiveGroup(10, 23, 64, 150, 1, 1, 1);
+		If S.StatArmyCount(9) < 84 then 
+			A.GiveGroup(9, 23, 74, 150, 1, 1, 1);
+		If S.StatArmyCount(1) < 84 then 
+			A.GiveGroup(1, 23, 229, 54, 1, 1, 1);
+		If S.StatArmyCount(2) < 42 then 
+			A.GiveGroup(2, 23, 229, 113, 1, 1, 1);
+		If S.StatArmyCount(5) < 63 then 
+			A.GiveGroup(5, 23, 229, 113, 1, 1, 1);
+	end;
+	
+	If Wave = 1 then 
+	begin
+		If IsLastAttack then 
+			If S.StatArmyCount(11) <= 1 then 
+			begin
+				Hero_Teleport('Dyron', 116, 74, 6);
+				Hero_Teleport('Malcolm', 114, 74, 2);
+				A.UnitSetFlagColor(Hero_IDByName('Malcolm'), $FFFFFF);
+				A.UnitSetInstantKill(Hero_IDByName('Malcolm'), true);
+				
+				Dialog_SetStartTime(1);
+				Dialog_Loc(115, 74);
+				Dialog_Add(51, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(52, 76, Hero_IDByName('Dyron') );				
+				Dialog_Add(53, 20, Hero_IDByName('Malcolm') );
+				
+				Dialog_Add(54, 20, 1 );
+				Dialog_Add(55, 31, 2);
+				Dialog_Add(56, 22, 1 );
+				Dialog_Add(57, 59, 2);
+				Dialog_Add(58, 51, 1 );
+				Dialog_Add(59, 46, 2);
+				Dialog_Add(60, 57, 1 );
+				Dialog_Add(61, 74, 2);
+				Dialog_Add(62, 55, 1 );
+				Dialog_Add(63, 52, 2);
+				Dialog_Add(64, 92, 1 );
+				Dialog_Add(65, 80, 1 );
+				Dialog_Add(66, 60, Hero_IDByName('Malcolm') );
+				Wave := 2;
+				A.GroupOrderWalk(S.UnitsGroup(gDestylion), 191, 50, 4);
+				SetAllyToAll;
+			end;
+	end else
+	If Wave = 2 then 
+	begin
+		If GT = Dialog_IndexAtTime(3) then 
+		begin
+			A.UnitKill(gDestylion, true);
+			gDestylion := SpawnPlayerHero(3, 23, 191, 50, 4, 0);
+			A.CinematicPanTo(PLAYER, 191, 50, 0);
+			Hero_Teleport('Dyron', 191, 52, 0);
+			Hero_BlockOrders('Dyron', true);
+			Dialog_ReplaceUnit(1, Hero_IDByName('Dyron'));
+			Dialog_ReplaceUnit(2, gDestylion);
+			A.FogRevealCircle(PLAYER, 191, 50, 12);
+		end;
+		If GT = Dialog_IndexAtTime(15) - 5 then 
+		begin
+			A.CinematicPanTo(PLAYER, 116, 74, 0);
+			SetUpGolemsSecondWave;
+		end;
+	end;
+	If Wave = 3 then 
+	begin
+		If IsLastAttack then 
+			If S.StatArmyCount(11) <= 1 then 
+				A.PlayerWin([PLAYER], true);
+	end;
+	
+end;
+
+
+procedure OnMissionStart;
+begin		
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	
+	SendMsg(30);
+	A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+	
+	SetUpGolemsFirstWave;
+	LastTime := 200;
+	
+	gDestylion := S.UnitAt(197, 28);
+	
+	DontShareFog;
+end;

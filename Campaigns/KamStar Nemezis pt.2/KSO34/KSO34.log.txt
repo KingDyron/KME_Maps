@@ -1,0 +1,318 @@
+2026.11.30 20:42:00.486   Invalid parameter(s) passed to States.HouseAt: 102, 235
+2026.11.30 20:42:00.489   Invalid parameter(s) passed to States.UnitAt: 101, 230
+2026.11.30 20:42:00.494   Invalid parameter(s) passed to States.UnitAt: 103, 230
+2026.11.30 20:42:00.503   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:00.507   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:00.511   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:00.515   Invalid parameter(s) passed to States.UnitPositionY: -1
+2026.11.30 20:42:00.521   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:00.527   Invalid parameter(s) passed to Actions.GroupOrderWalk: 2898250, -2, -3, 3
+2026.11.30 20:42:00.530   Invalid parameter(s) passed to States.UnitsGroup: -1
+2026.11.30 20:42:00.534   Invalid parameter(s) passed to Actions.GroupBlockOrders: -1, 1
+2026.11.30 20:42:00.538   Invalid parameter(s) passed to States.UnitsGroup: -1
+2026.11.30 20:42:00.542   Invalid parameter(s) passed to Actions.GroupBlockOrders: -1, 1
+2026.11.30 20:42:00.545   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:01.696   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:01.701   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:01.704   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:01.709   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:01.796   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:01.801   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:01.805   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:01.808   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:01.896   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:01.901   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:01.905   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:01.908   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:01.997   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.001   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.005   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.009   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.096   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.102   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.105   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.108   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.196   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.200   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.204   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.208   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.296   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.301   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.305   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.308   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.398   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.402   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.406   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.409   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.495   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.500   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.504   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.509   Invalid parameter(s) passed to States.HouseRepair: -1
+2026.11.30 20:42:02.512   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.596   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.601   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.604   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.608   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.696   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.700   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.704   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.708   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.796   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.800   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.804   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.808   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.896   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:02.901   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.905   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:02.908   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:02.996   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:03.000   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.004   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.008   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:03.096   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:03.101   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.105   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.108   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:03.196   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:03.200   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.204   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.207   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:03.296   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:03.300   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.304   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.308   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:03.395   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:03.399   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.403   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.407   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:03.495   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:03.502   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.506   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.509   Invalid parameter(s) passed to States.HouseRepair: -1
+2026.11.30 20:42:03.513   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:03.596   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:03.600   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.604   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.609   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:03.696   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:03.700   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.704   Invalid parameter(s) passed to States.UnitDead: -1
+2026.11.30 20:42:03.709   Invalid parameter(s) passed to States.UnitPositionX: -1
+2026.11.30 20:42:03.796   Invalid parameter(s) passed to States.UnitType: -1
+2026.11.30 20:42:03.802   Script log lines exceeded max value of 100. Check 'Debug Scripting' checkbox in the F11 debug panel ('Scripting' section) or use Actions.LogLinesMaxCnt to set higher value of max log lines
+2026.11.30 20:46:31.840   Script compile errors: 
+[Error] Unknown identifier 'aUnit' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\KSO34.script' at [28:19]
+2026.11.30 20:46:31.844   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.11.30 20:47:02.974   Script compile errors: 
+[Error] Unknown identifier 'CheckArmy' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\KSO34.script' at [44:3]
+2026.11.30 20:47:02.979   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.11.30 20:47:09.073   Script compile errors: 
+[Error] Unknown identifier 'LastSpawned' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\KSO34.script' at [52:2]
+2026.11.30 20:47:09.077   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.11.30 20:47:28.614   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.11.30 20:47:40.188   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.11.30 20:47:57.508   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.11.30 20:48:36.876   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.11.30 20:48:58.619   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 18:13:50.270   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 18:13:50.321   Invalid parameter(s) passed to States.UnitAt: 20, 204
+2026.12.01 18:47:15.952   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 18:47:58.791   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 18:50:16.362   Script compile errors: 
+[Error] Invalid number of parameters in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\KSO34.script' at [53:31]
+2026.12.01 18:50:16.368   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 18:50:41.902   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 18:54:13.730   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 18:59:41.315   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:02:49.560   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:11:06.012   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:11:40.907   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'ATTACKID' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\KSO34.script' at [19:2]
+2026.12.01 19:12:27.462   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'ATTACKID' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\KSO34.script' at [19:2]
+2026.12.01 19:16:52.209   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:18:50.501   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:28:27.590   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:28:59.804   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:47:33.831   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:49:05.655   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:56:01.026   Script compile errors: 
+[Error] Syntax error in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\KSO34.script' at [272:49]
+2026.12.01 19:56:01.029   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.01 19:56:26.531   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [93:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [94:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [135:5]
+2026.12.17 18:09:02.316   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [96:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [96:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [97:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [138:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [138:5]
+2026.12.17 18:10:33.984   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [62:6]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [96:6]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [96:6]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [97:3]
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [138:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO34\..\Scripts\KD_HeroAbilities.script' at [138:5]

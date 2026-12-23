@@ -5,6 +5,7 @@
 	"SmallDesc" : "Adventure", 
 	"BigDescLibx" : 42, 
 	"NameLIBX" : 41, 
+	"CanContinue" : true, 
 	"IsCoop" : false, 
 	"IsSpecial" : true, 
 	"IsRMG" : false, 

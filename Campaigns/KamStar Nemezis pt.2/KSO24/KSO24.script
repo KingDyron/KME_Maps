@@ -1,0 +1,37 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+end;
+
+
+procedure OnMissionStart;
+begin		
+	Hero_AddFromLoc(70, 124, 16, 'Dyron', false);
+	Hero_SetStats('Dyron', 40, 220, 100, 42, 28, 9, 20, 250);	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(70, 124);
+	Dialog_Add(50, 32, Hero_IDByName('Dyron') );	
+	SetUpDyronID(Hero_IDByName('Dyron'));
+	Dyron.Damage := 3;
+end;

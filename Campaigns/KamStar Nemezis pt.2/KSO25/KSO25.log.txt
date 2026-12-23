@@ -1,0 +1,12 @@
+2026.11.27 18:03:44.095   Script compile errors: 
+[Error] Unknown identifier 'X' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO25\KSO25.script' at [23:25]
+2026.11.27 18:03:59.497   Invalid parameter(s) passed to States.UnitAt: 70, 124
+2026.11.27 18:03:59.501   Invalid parameter(s) passed to States.UnitAt: 70, 124
+2026.11.27 18:04:28.087   Invalid parameter(s) passed to States.UnitAt: 70, 124
+2026.11.27 18:04:28.092   Invalid parameter(s) passed to States.UnitAt: 70, 124
+2026.11.27 18:04:32.186   Invalid parameter(s) passed to States.UnitAt: 70, 124
+2026.11.27 18:04:32.189   Invalid parameter(s) passed to States.UnitAt: 70, 124
+2026.11.27 18:07:25.625   Invalid parameter(s) passed to States.UnitAt: 70, 124
+2026.11.27 18:07:25.643   Invalid parameter(s) passed to States.UnitAt: 70, 124
+2026.11.27 19:36:02.090   Script compile errors: 
+[Error] Syntax error in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO25\KSO25.script' at [78:37]

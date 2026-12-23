@@ -1,0 +1,617 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+	
+type 
+	TKDWareToPickup = record
+		WareLoc : TKMPoint;
+		Pos : TKMPoint;
+		Dir : Integer;
+		MsgID : Integer;
+		MsgDuration : Integer;
+		WareType : Integer;
+		Done : Boolean;
+	end;
+	
+var gFisherman1, gFisherman2, gFisherman3 : Integer;
+	gFishTalked :array[0..2] of Boolean;
+	anyDialogEnd : Integer;
+	
+	gBlockedPassage : Boolean;
+	
+	WaresToPickUp : array of TKDWareToPickup;
+	WaresPicked : array of Integer;
+	FireplaceAdded, CatapultConstructed, InDialog : Boolean;
+
+procedure ActivateDialog(aFisherman : Integer);
+begin
+	If gFishTalked[aFisherman] then 
+		Exit;
+	gFishTalked[aFisherman] := true;
+	case aFisherman of
+		0: begin
+				Dialog_SetStartTime(1);
+				Dialog_Loc(142, 21);	
+				Dialog_Add(51, 35, gFisherman1 );
+				Dialog_Add(52, 30, Hero_IDByName('Malcolm') );
+				Dialog_Add(53, 76, gFisherman1 );
+				Hero_SetForcedPosition('Malcolm', 142, 23, 0);
+			end;
+		1: begin
+				Dialog_SetStartTime(1);
+				Dialog_Loc(22, 97);	
+				Dialog_Add(54, 35, gFisherman2 );
+				Dialog_Add(55, 38, Hero_IDByName('Malcolm') );
+				Dialog_Add(56, 70, gFisherman2 );
+				Hero_SetForcedPosition('Malcolm', 22, 99, 0);
+			end;
+		2: begin
+				Dialog_SetStartTime(1);
+				Dialog_Loc(186, 93);	
+				Dialog_Add(57, 36, Hero_IDByName('Malcolm') );
+				Dialog_Add(58, 20, gFisherman2 );
+				Dialog_Add(59, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(60, 46, gFisherman2 );
+				Dialog_Add(61, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(62, 102, gFisherman2 );
+				Dialog_Add(63, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(64, 34, gFisherman2 );
+				Hero_SetForcedPosition('Malcolm', 186, 95, 0);
+			end;
+	end;
+	anyDialogEnd := Dialog_EndTime;
+end;
+
+var DarknessLevel, HammerDialogEnd, FireplaceDialogEnd, CatapultDialogEnd : Integer;
+	DarkMsgShown: Boolean;
+	
+	BlindSpotDialogActivated1, BlindSpotDialogActivated2 : Boolean;
+	FremonEaten : Boolean;
+	HammerPicked,
+	WallVisited,
+	WaresCollectedMsg: Boolean;
+	
+	DeleteWareID, DeleteAtTime : Integer;
+	
+
+procedure SetDarkness(aLevel : Integer);
+begin
+	If aLevel = DarknessLevel then 
+		Exit;
+	DarknessLevel := aLevel;
+	case aLevel of
+		0: begin A.MapSetMinNightDarkness(0.2); A.MapSetNightTime(7); end;
+		1: begin A.MapSetMinNightDarkness(0.1); A.MapSetNightTime(9.4); end;
+		2: begin A.MapSetMinNightDarkness(0.09); A.MapSetNightTime(9.9); end;
+		3: begin A.MapSetMinNightDarkness(0.08); A.MapSetNightTime(10.2); end;
+		4: begin A.MapSetMinNightDarkness(0.07); A.MapSetNightTime(10.5); end;
+		5: begin A.MapSetMinNightDarkness(0.07); A.MapSetNightTime(10.7); end;
+		6: begin A.MapSetMinNightDarkness(0.07); A.MapSetNightTime(10.9); end;
+		7: begin A.MapSetMinNightDarkness(0.06); A.MapSetNightTime(11); end;
+	end;
+	If not DarkMsgShown and (aLevel = 7) then 
+	begin
+		DarkMsgShown := true;
+		A.ShowMsg(PLAYER, IntToMsg(66));
+	end;
+end;
+
+procedure SetUpFirstWares;
+begin
+
+	SetLength(WaresPicked, 2);
+	
+	SetLength(WaresToPickUp, 3);
+	
+	with WaresToPickUp[0] do 
+	begin
+		WareLoc := U.KMPoint(171, 180);
+		Pos := U.KMPoint(172, 181);
+		Dir := 7;
+		MsgID := 91;
+		MsgDuration := 40;
+		WareType := 0;	
+	end;
+	//bad wood
+	with WaresToPickUp[1] do 
+	begin
+		WareLoc := U.KMPoint(171, 148);
+		Pos := U.KMPoint(171, 149);
+		Dir := 0;
+		MsgID := 94;
+		MsgDuration := 40;
+		WareType := -1;	
+	end;
+	//coal
+	with WaresToPickUp[2] do 
+	begin
+		WareLoc := U.KMPoint(179, 191);
+		Pos := U.KMPoint(178, 190);
+		Dir := 3;
+		MsgID := 92;
+		MsgDuration := 40;
+		WareType := 1;	
+	end;	
+
+end;
+
+procedure SetUpSecondWares;
+begin
+
+	SetLength(WaresPicked, 0);	
+	SetLength(WaresToPickUp, 0);
+	
+	//0-wheel
+	//3-timber
+	//7-iron
+
+	SetLength(WaresPicked, 0);	
+	SetLength(WaresToPickUp, 0);
+	SetLength(WaresPicked, 3);	
+	SetLength(WaresToPickUp, 16);
+	//wood
+	with WaresToPickUp[0] do 
+	begin
+		WareLoc := U.KMPoint(89, 170);
+		Pos := U.KMPoint(89, 171);
+		Dir := 0;
+		MsgID := 100;
+		MsgDuration := 40;
+		WareType := 1;	
+	end;
+	//bad wood
+	with WaresToPickUp[0] do 
+	begin
+		WareLoc := U.KMPoint(199, 146);
+		Pos := U.KMPoint(198, 146);
+		Dir := 2;
+		MsgID := 94;
+		MsgDuration := 40;
+		WareType := -1;	
+	end;
+	//wheel
+	with WaresToPickUp[1] do 
+	begin
+		WareLoc := U.KMPoint(182, 188);
+		Pos := U.KMPoint(181, 187);
+		Dir := 3;
+		MsgID := 100;
+		MsgDuration := 40;
+		WareType := 0;	
+	end;	
+	//bad wood
+	with WaresToPickUp[2] do 
+	begin
+		WareLoc := U.KMPoint(174, 189);
+		Pos := U.KMPoint(WareLoc.X, WareLoc.Y - 1);
+		Dir := 4;
+		MsgID := 95;
+		MsgDuration := 40;
+		WareType := -1;	
+	end;
+	//bad wood
+	with WaresToPickUp[3] do 
+	begin
+		WareLoc := U.KMPoint(171, 190);
+		Pos := U.KMPoint(WareLoc.X, WareLoc.Y - 1);
+		Dir := 4;
+		MsgID := 95;
+		MsgDuration := 40;
+		WareType := 0;	
+	end;
+	//wood
+	with WaresToPickUp[4] do 
+	begin
+		WareLoc := U.KMPoint(172, 191);
+		Pos := U.KMPoint(WareLoc.X, WareLoc.Y - 1);
+		Dir := 4;
+		MsgID := 100;
+		MsgDuration := 50;
+		WareType := 1;	
+	end;
+	//wood
+	with WaresToPickUp[5] do 
+	begin
+		WareLoc := U.KMPoint(169, 192);
+		Pos := U.KMPoint(WareLoc.X, WareLoc.Y - 1);
+		Dir := 4;
+		MsgID := 101;
+		MsgDuration := 50;
+		WareType := 1;	
+	end;
+	//wheel
+	with WaresToPickUp[6] do 
+	begin
+		WareLoc := U.KMPoint(166, 185);
+		Pos := U.KMPoint(167, 186);
+		Dir := 7;
+		MsgID := 102;
+		MsgDuration := 50;
+		WareType := 0;	
+	end;
+	//wheel
+	with WaresToPickUp[7] do 
+	begin
+		WareLoc := U.KMPoint(159, 191);
+		Pos := U.KMPoint(160, 192);
+		Dir := 7;
+		MsgID := 101;
+		MsgDuration := 50;
+		WareType := 0;	
+	end;
+	//iron
+	with WaresToPickUp[8] do 
+	begin
+		WareLoc := U.KMPoint(71, 188);
+		Pos := U.KMPoint(72, 187);
+		Dir := 5;
+		MsgID := 100;
+		MsgDuration := 50;
+		WareType := 2;	
+	end;	
+	//iron
+	with WaresToPickUp[9] do 
+	begin
+		WareLoc := U.KMPoint(67, 181);
+		Pos := U.KMPoint(67, 182);
+		Dir := 0;
+		MsgID := 100;
+		MsgDuration := 50;
+		WareType := 2;	
+	end;
+	//iron
+	with WaresToPickUp[10] do 
+	begin
+		WareLoc := U.KMPoint(96, 121);
+		Pos := U.KMPoint(95, 122);
+		Dir := 1;
+		MsgID := 100;
+		MsgDuration := 50;
+		WareType := 2;	
+	end;
+	//Wood
+	with WaresToPickUp[11] do 
+	begin
+		WareLoc := U.KMPoint(97, 120);
+		Pos := U.KMPoint(96, 121);
+		Dir := 1;
+		MsgID := 100;
+		MsgDuration := 50;
+		WareType := 1;	
+	end;	
+	//wheel
+	with WaresToPickUp[12] do 
+	begin
+		WareLoc := U.KMPoint(98, 121);
+		Pos := U.KMPoint(97, 121);
+		Dir := 2;
+		MsgID := 100;
+		MsgDuration := 50;
+		WareType := 0;	
+	end;
+	
+	//wood
+	with WaresToPickUp[12] do 
+	begin
+		WareLoc := U.KMPoint(175, 191);
+		Pos := U.KMPoint(175, 190);
+		Dir := 4;
+		MsgID := 100;
+		MsgDuration := 50;
+		WareType := 1;	
+	end;
+	
+	//iron
+	with WaresToPickUp[13] do 
+	begin
+		WareLoc := U.KMPoint(89, 170);
+		Pos := U.KMPoint(89, 171);
+		Dir := 0;
+		MsgID := 101;
+		MsgDuration := 50;
+		WareType := 2;	
+	end;
+	//wood
+	with WaresToPickUp[14] do 
+	begin
+		WareLoc := U.KMPoint(74, 178);
+		Pos := U.KMPoint(74, 179);
+		Dir := 0;
+		MsgID := 100;
+		MsgDuration := 50;
+		WareType := 1;	
+	end;
+	//wood
+	with WaresToPickUp[15] do 
+	begin
+		WareLoc := U.KMPoint(96, 119);
+		Pos := U.KMPoint(96, 120);
+		Dir := 0;
+		MsgID := 102;
+		MsgDuration := 50;
+		WareType := 2;	
+	end;		
+
+end;
+
+procedure CheckWares;
+var I : integer;
+begin
+	If InDialog then 
+		Exit;
+	for I := 0 to high(WaresToPickUp) do 
+		with WaresToPickUp[I] do
+			If not Done and Hero_IsCloseTo('Malcolm', Pos.X, Pos.Y, 2) then
+			begin				
+				If InDialog then 
+					Exit;
+				
+				Hero_SetForcedPosition('Malcolm', Pos.X, Pos.Y, Dir);
+				Dialog_SetStartTime(1);
+				Dialog_Loc(WareLoc.X, WareLoc.Y);	
+				Dialog_Add(MsgID, MsgDuration, Hero_IDByName('Malcolm') );
+				anyDialogEnd := Dialog_EndTime;
+				Done := true;
+				
+				DeleteAtTime := GT + 30;
+				DeleteWareID := I;
+				InDialog := true;
+			end;
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	If GT = anyDialogEnd then
+	begin
+		Hero_ClearForcedPosition('Malcolm');
+		InDialog := false;
+	end;
+		
+	If GT = HammerDialogEnd then 
+		A.MapTileObjectSet(81, 181, 255);
+	If Gt = FireplaceDialogEnd - 30 then 
+	begin
+		A.MapTileObjectSet(187, 143, 453);
+		A.UnitSetLightRadius(Hero_IDByName('Malcolm'), 7);
+		SetDarkness(7);
+	end;
+	
+	If GT mod 10 = 0 then 
+	begin
+		If not gFishTalked[0] and Hero_IsCloseTo('Malcolm', 142, 21, 3) then ActivateDialog(0);
+		If not gFishTalked[1] and Hero_IsCloseTo('Malcolm', 22, 97, 3) then ActivateDialog(1);
+		If not gFishTalked[2] and Hero_IsCloseTo('Malcolm', 186, 93, 3) then ActivateDialog(2);
+		
+		If not FremonEaten and Hero_IsCloseTo('Malcolm', 207, 129, 8)  then 
+		begin
+			Hero_SetForcedPosition('Malcolm', 207, 129, 1);
+			Dialog_SetStartTime(1);
+			Dialog_Loc(207, 129);	
+			Dialog_Add(90, 70, Hero_IDByName('Malcolm') );
+			anyDialogEnd := Dialog_EndTime;	
+			FremonEaten := true;
+		end;
+		
+		If not gBlockedPassage and Hero_IsCloseTo('Malcolm', 123, 144, 2) then 
+		begin
+			A.PlayWAV(PLAYER, 'Rocks', 1);
+			A.MapTileSet(128, 140, 798, 0);
+			A.MapTileSet(128, 141, 799, 1);
+			
+			A.MapTileSet(129, 139, 798, 3);
+			A.MapTileSet(129, 140, 799, 3);
+			A.MapTileSet(129, 141, 798, 2);
+			A.MapTileSet(128, 139, 201, 2);
+			A.MapTileObjectSet(129, 140, 9);
+			A.MapTileObjectSet(128, 139, 8);
+			A.MapTileObjectSet(129, 141, 9);
+			
+			Hero_SetForcedPosition('Malcolm', 123, 144, 1);
+			Dialog_SetStartTime(1);
+			Dialog_Loc(123, 144);	
+			Dialog_Add(67, 40, Hero_IDByName('Malcolm') );
+			Dialog_SetEndMsg(68);
+			anyDialogEnd := Dialog_EndTime;			
+			gBlockedPassage := true;
+		end;
+		If not gBlockedPassage then 
+		begin
+			If (DarknessLevel <> 0) and Hero_IsCloseTo('Malcolm', 245, 63, 3) then
+				SetDarkness(0);
+			If (DarknessLevel <> 1) and Hero_IsCloseTo('Malcolm', 246, 70, 3) then 
+				SetDarkness(1);
+			If (DarknessLevel <> 2) and Hero_IsCloseTo('Malcolm', 247, 81, 3) then 
+				SetDarkness(2);
+			If (DarknessLevel <> 3) and Hero_IsCloseTo('Malcolm', 237, 89, 3) then 
+				SetDarkness(3);
+			If (DarknessLevel <> 4) and Hero_IsCloseTo('Malcolm', 238, 94, 3) then 
+				SetDarkness(4);
+			If (DarknessLevel <> 5) and Hero_IsCloseTo('Malcolm', 233, 101, 3) then 
+				SetDarkness(5);
+			If (DarknessLevel <> 6) and Hero_IsCloseTo('Malcolm', 224, 107, 3) then 
+				SetDarkness(6);
+			If (DarknessLevel <> 7) and Hero_IsCloseTo('Malcolm', 216, 113, 4) then 
+				SetDarkness(7);
+		end;
+		
+		If not BlindSpotDialogActivated1 and not BlindSpotDialogActivated2 then 
+		begin
+			If Hero_IsCloseTo('Malcolm', 104, 170, 5) then 
+			begin
+				BlindSpotDialogActivated1 := true;	
+				Hero_SetForcedPosition('Malcolm', 104, 170, 5);
+				Dialog_SetStartTime(1);
+				Dialog_Loc(105, 170);	
+				Dialog_Add(69, 38, Hero_IDByName('Malcolm') );
+				Dialog_Add(70, 22, -1 );
+				Dialog_Add(71, 27, Hero_IDByName('Malcolm') );
+				Dialog_Add(72, 40, -1 );
+				Dialog_Add(73, 107, Hero_IDByName('Malcolm') );
+				Dialog_Add(74, 81, -1 );
+				Dialog_Add(75, 36, Hero_IDByName('Malcolm') );
+				Dialog_Add(76, 39, -1 );
+				Dialog_Add(77, 41, Hero_IDByName('Malcolm') );
+				Dialog_Add(78, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(79, 30, -1 );
+				Dialog_Add(80, 45, Hero_IDByName('Malcolm') );
+				
+				anyDialogEnd := Dialog_EndTime;		
+				
+			end else			
+			If Hero_IsCloseTo('Malcolm', 105, 134, 3) then 
+			begin
+				BlindSpotDialogActivated2 := true;				
+				Hero_SetForcedPosition('Malcolm', 105, 134, 7);
+				Dialog_SetStartTime(1);
+				Dialog_Loc(105, 134);	
+				Dialog_Add(70, 22, -1 );
+				Dialog_Add(71, 27, Hero_IDByName('Malcolm') );
+				Dialog_Add(72, 40, -1 );
+				Dialog_Add(73, 107, Hero_IDByName('Malcolm') );
+				Dialog_Add(74, 81, -1 );
+				Dialog_Add(75, 36, Hero_IDByName('Malcolm') );
+				Dialog_Add(76, 39, -1 );
+				Dialog_Add(77, 41, Hero_IDByName('Malcolm') );
+				Dialog_Add(78, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(79, 30, -1 );
+				Dialog_Add(80, 45, Hero_IDByName('Malcolm') );
+				anyDialogEnd := Dialog_EndTime;			
+			end;
+			
+		end;
+		
+		If not HammerPicked and Hero_IsCloseTo('Malcolm', 86, 176, 4) then
+		begin
+			HammerPicked := true;
+			Hero_SetForcedPosition('Malcolm', 82, 181, 6);
+			Dialog_SetStartTime(1);
+			Dialog_Loc(82, 181);	
+			Dialog_Add(81, 20, Hero_IDByName('Malcolm') );
+			Dialog_Add(82, 20, Hero_IDByName('Malcolm') );
+			Dialog_Add(83, 23, -1 );
+			Dialog_Add(84, 55, Hero_IDByName('Malcolm') );
+			Dialog_Add(85, 61, -1 );
+			Dialog_Add(86, 54, Hero_IDByName('Malcolm') );
+			Dialog_Add(87, 22, -1 );
+			Dialog_Add(88, 70, Hero_IDByName('Malcolm') );			
+			anyDialogEnd := Dialog_EndTime;	
+			HammerDialogEnd := anyDialogEnd;			
+		end;
+		
+		If not WallVisited and Hero_IsCloseTo('Malcolm', 189, 172, 3) then
+		begin
+			WallVisited := true;
+			A.ShowMsg(PLAYER, IntToMsg(89));	
+			SetUpFirstWares;
+		end;
+		
+		If WallVisited and not FireplaceAdded then 
+		begin
+			If GT = DeleteAtTime then 
+				with WaresToPickUp[DeleteWareID] do 
+				begin
+					A.MapTileObjectSet(WareLoc.X, WareLoc.Y, 255);
+					A.MapTileWareOnGroundSet(WareLoc.X, WareLoc.Y, 0, 0);
+					If WareType >= 0 then
+						Inc(WaresPicked[WareType]);
+					IF (WaresPicked[0] > 0) and (WaresPicked[1] > 0) then 
+						A.ShowMsg(PLAYER, IntToMsg(93));
+				end;
+			CheckWares;
+			
+			If (WaresPicked[0] > 0) and (WaresPicked[1] > 0) and Hero_IsCloseTo('Malcolm', 187, 144, 3) then 
+			begin				
+				SetUpSecondWares;
+				FireplaceAdded := true;
+				
+				Hero_SetForcedPosition('Malcolm', 187, 144, 0);
+				Dialog_SetStartTime(1);
+				Dialog_Loc(187, 144);	
+				Dialog_Add(98, 100, Hero_IDByName('Malcolm') );			
+				Dialog_SetEndMsg(99);
+				anyDialogEnd := Dialog_EndTime;					
+				FireplaceDialogEnd := anyDialogEnd;
+			end;
+		end;
+		If FireplaceAdded and not CatapultConstructed then 
+		begin
+			
+			If GT = DeleteAtTime then 
+				with WaresToPickUp[DeleteWareID] do 
+				begin
+					A.MapTileObjectSet(WareLoc.X, WareLoc.Y, 255);
+					A.MapTileWareOnGroundSet(WareLoc.X, WareLoc.Y, 0, 0);
+					If WareType >= 0 then
+						Inc(WaresPicked[WareType]);
+					If not WaresCollectedMsg and (WaresPicked[0] >= 3) and (WaresPicked[1] >= 4) and (WaresPicked[2] >= 3) then 
+					begin
+						A.ShowMsg(PLAYER, IntToMsg(103));
+						WaresCollectedMsg := true;
+					end;
+				end;
+			CheckWares;		
+			If (WaresPicked[0] >= 2) and (WaresPicked[1] >= 3) and (WaresPicked[2] >= 2) and Hero_IsCloseTo('Malcolm', 187, 144, 3) then 
+			begin
+				CatapultConstructed := true;
+				
+				Hero_SetForcedPosition('Malcolm', 187, 144, 2);
+				Dialog_SetStartTime(1);
+				Dialog_Loc(187, 144);	
+				Dialog_Add(104, 60, Hero_IDByName('Malcolm') );			
+				Dialog_Add(105, 50, Hero_IDByName('Malcolm') );			
+				Dialog_SetEndMsg(106);
+				anyDialogEnd := Dialog_EndTime;					
+				CatapultDialogEnd := anyDialogEnd;
+				//A.GiveGroup(PLAYER, 28, 187, 144, 1, 1, 1);
+			end;
+		end;
+		
+	end;
+	
+	If GT = CatapultDialogEnd - 50 then 
+		A.GiveGroup(PLAYER, 28, 188, 144, 4, 1, 1);
+	
+end;
+
+
+procedure OnMissionStart;
+var I : Integer;
+begin	
+	Hero_AddFromLoc(66, 6, 3, 'Malcolm', false);	
+	//Hero_AddFromLoc(180, 181, 3, 'Malcolm', false);	
+	Hero_SetStats('Malcolm', 6, 110, 40, 5, 26, 10, 0, 0);
+	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(66, 6);	
+	Dialog_Add(50, 73, Hero_IDByName('Malcolm') );
+	Dialog_SetEndMsg(65);
+	
+	gFisherman1 := S.UnitAt(142, 21);
+	gFisherman2 := S.UnitAt(22, 97);
+	gFisherman3 := S.UnitAt(186, 93);
+	
+	for I := 1 to 6 do 
+	begin
+		A.FogCoverAll(I);
+		A.PlayerAllianceNFogChange(PLAYER, I, false, true, false);
+	end;
+end;

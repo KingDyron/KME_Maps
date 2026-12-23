@@ -207,7 +207,7 @@ begin
 	case S.HouseTypeEx(aHouse) of
 		htBitinMine				: 	AddMessages([3, 4, 5], S.GameTime + 30, MSG_DELAY);	
 		htPalace				: 	AddMessages([8, 9, 10, 11, 12], S.GameTime + 30, MSG_DELAY);	
-		htStall					: 	AddMessages([13, 14, 15, 16], S.GameTime + 30, MSG_DELAY);	
+		htStall					: 	AddMessages([15, 16], S.GameTime + 30, MSG_DELAY);	
 		else
 			Exit;
 	end;

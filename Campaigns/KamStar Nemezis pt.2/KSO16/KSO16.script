@@ -1,0 +1,167 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+type 
+	TKDPatrol = record
+		Pos1, Pos2 : TKMPoint;
+		Dir1, Dir2 : Integer;
+		MinDelay : Integer;
+		GroupID : Integer;
+		OnPos2 : Boolean;
+	end;
+
+var Teleportation : record
+		X, Y : Integer;
+		Time : Integer;
+	end;
+	Patrols : array of TKDPatrol;
+
+procedure SetUpPatrols;
+var I, J, maxLocs : Integer;
+	DP : TKMDefencePositionInfo;
+begin
+	maxLocs := S.StatAIDefencePositionsCount(2);
+	I := 0;
+	J := 0;
+	SetLength(Patrols, maxLocs div 2);	
+	
+	while I < maxLocs do
+		with Patrols[J] do 
+		begin		
+			DP := S.AIDefencePositionGetByIndex(2, I);
+			GroupID := S.GroupAt(DP.X, DP.Y);
+			Dir1 := byte(DP.Dir) - 1;
+			Pos1 := U.KMPoint(DP.X, DP.Y);
+			Inc(I);		
+			
+			DP := S.AIDefencePositionGetByIndex(2, I);
+			Dir2 := byte(DP.Dir) - 1;
+			Pos2 := U.KMPoint(DP.X, DP.Y);			
+			Inc(I);
+			
+			
+			MinDelay := S.KaMRandomI(600) + 300;
+			OnPos2 := false;
+			Inc(J);			
+		end;
+	
+	A.AIDefencePositionRemoveAll(2);
+end;
+
+procedure CheckPatrols;
+var I : Integer;
+begin
+	If not (GT mod 10 = 0) then 
+		Exit;
+		
+	I := (GT div 10) mod length(Patrols);
+	with Patrols[I] do 
+		If GT >= MinDelay then 
+			If not S.GroupDead(GroupID) and S.GroupIdle(GroupID) then 
+			begin
+				If OnPos2 then 
+					A.GroupOrderWalk(GroupID, Pos1.X, Pos1.Y, Dir1)
+				else
+					A.GroupOrderWalk(GroupID, Pos2.X, Pos2.Y, Dir2);
+					
+				OnPos2 := not OnPos2;	
+				MinDelay := S.KaMRandomI(600) + 300;
+			end;
+	
+end;
+
+
+procedure OnCustomCursorClick(aPlayer, aX, aY, Tag : Integer);
+begin
+	If (aX <= 1) or (aY <= 1) then 
+		Exit;
+	If not S.FogRevealed(aPlayer, aX, aY) then 
+		Exit;
+		
+	SpaceShip_DoPortalFlash(aX, aY);
+	A.CursorCustomSet(PLAYER, crtNone, 0, 0);
+	
+	Teleportation.X := aX;
+	Teleportation.Y := aY;
+	Teleportation.Time := GT;
+end;
+
+procedure SetUpTowers;
+var I : Integer;
+	arr : array of Integer;
+begin
+	Exit;
+	arr := S.PlayerGetAllHouses(3);
+	for I := 0 to high(arr) do 
+		If S.HouseType(arr[I]) = 17 then 
+		begin
+			A.WatchTowerRangeSet(arr[I], 4, 11);
+			A.WatchTowerCyclesSet(arr[I], 255);
+		end;
+end;
+
+procedure CheckUnits;
+var I : integer;
+begin
+	for I := 1 to 2 do 
+		If S.StatUnitLostCountEx(I, utAny) >= 50 then 
+			A.PlayerDefeat(PLAYER);
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+	CheckPatrols;
+	If (Teleportation.Time = 0) and (GT = 600) then 
+		A.PlayerDefeat(PLAYER);
+		
+	If Teleportation.Time > 0 then
+		If GT = Teleportation.Time + 3 then 
+		begin
+			Hero_AddGroup(A.GiveGroup(PLAYER, 26, Teleportation.X, Teleportation.Y, 1, 1, 1), 16, 'Dyron', false)
+			Hero_AddGroup(A.GiveGroup(PLAYER, 16, Teleportation.X + 1, Teleportation.Y + 1, 1, 1, 1), 16, 'Malcolm', false);	
+		
+			Hero_SetStats('Malcolm', 6, 180, 100, 10, 26, 9, 3, 50);	
+			Hero_SetStats('Dyron', 40, 220, 100, 42, 28, 9, 20, 250);	
+			A.UnitSetFlagColor(Hero_IDByName('Malcolm'), $FFFFFF);
+			SetUpDyronID(Hero_IDByName('Dyron'));
+			SendMsg(50);
+			
+			A.FogCoverAll(PLAYER);
+			A.FogRevealCircle(PLAYER, Teleportation.X, Teleportation.Y, 8);
+		end;
+	If (Teleportation.Time = 0) and (GT mod 10 = 0) then 
+		A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+	If GT mod 10 = 0 then 
+		If Hero_IsCloseTo('Dyron', 54, 149, 3) and  Hero_IsCloseTo('Malcolm', 54, 149, 3) then 
+			A.PlayerWin([PLAYER], true);
+	If GT mod 20 = 0 then 
+		CheckUnits;
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	
+	A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+	SendMsg(30);	
+	//DontShareFog;
+	SetUpTowers;
+	SetUpPatrols;
+end;

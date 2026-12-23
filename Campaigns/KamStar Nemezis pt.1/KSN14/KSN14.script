@@ -1,0 +1,107 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+	
+const 	OFFSET_X = 234 - 122;
+		OFFSET_Y = 26 - 26;
+
+procedure AddDamageToAllHouses;
+var arr : array of Integer;
+	I : Integer;
+begin
+	arr := S.PlayerGetAllHouses(PLAYER);
+	for I := 0 to high(arr) do 
+		If not (S.HouseType(arr[I]) in [11, 13, 21, 18]) then
+		begin
+			If S.KaMRandomI(100) < 85 then 
+				A.HouseAddDamage(arr[I], 50 + S.KaMRandomI(800));
+		end else
+			If S.KaMRandomI(100) < 50 then 
+				A.HouseAddDamage(arr[I], 50 + S.KaMRandomI(250));
+end;
+
+procedure DestroyAllHouses;
+var arr : array of Integer;
+	I : Integer;
+begin
+	arr := S.PlayerGetAllHouses(PLAYER);
+	for I := 0 to high(arr) do 
+		A.HouseDestroy(arr[I], true);
+end;
+
+procedure PlaceHouses(PL : Integer);
+var I : Integer;
+	tmpStats : TKMHouseStats;
+begin		
+	for I := 0 to high(CampaignData.HousesBuilt) do 
+	begin
+		tmpStats := CampaignData.HousesBuilt[I];
+		tmpStats.X := tmpStats.X + OFFSET_X;
+		tmpStats.Y := tmpStats.Y + OFFSET_Y;
+		A.GiveHouseFromStats(PL, tmpStats);
+	end;
+	for I := 0 to high(CampaignData.FieldsBuilt) do 
+		A.MapTileFieldSetStaged(CampaignData.FieldsBuilt[I].X + OFFSET_X, CampaignData.FieldsBuilt[I].Y + OFFSET_Y, PL, CampaignData.FieldsBuilt[I].FT, -1);	
+	AddDamageToAllHouses;	
+	A.PlayerAddWorkers(PL, false);
+end;
+		
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	If GT = 100 then 
+		A.UnitDirectionSet(Hero_IdByName('General'), 1);
+end;
+
+
+procedure OnMissionStart;
+begin	
+	Hero_AddFromLoc(255, 21, 3, 'Malcolm', false);	
+	Hero_SetStats('Malcolm', 6, 110, 40, 5, 26, 7, 3, 52);
+	Hero_AddFromLoc(245, 30, 0, 'General', false);
+	Hero_SetStats('General', 4, 120, 100, 2, 24, 9, 2, 2);
+	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(246, 28);	
+	Dialog_AddEmpty(50);
+	Dialog_Add(50, 37, Hero_IDByName('Malcolm') );
+	Dialog_Add(51, 22, Hero_IDByName('General') );
+	Dialog_Add(52, 46, Hero_IDByName('Malcolm') );
+	Dialog_Add(53, 116, Hero_IDByName('General') );
+	Dialog_Add(54, 60, Hero_IDByName('Malcolm') );
+	Dialog_Add(55, 55, Hero_IDByName('General') );
+	Dialog_Add(56, 75, Hero_IDByName('Malcolm') );
+	Dialog_Add(57, 25, Hero_IDByName('General') );
+	Dialog_Add(58, 30, Hero_IDByName('Malcolm') );
+	Dialog_SetEndMsg(59);
+	
+	
+	If length(CampaignData.HousesBuilt) > 0 then
+	begin
+		DestroyAllHouses
+	PlaceHouses(PLAYER);
+	end	else
+	begin
+		AddDamageToAllHouses;
+		A.PlayerAddWorkers(PLAYER, false);	
+	end;
+		
+end;

@@ -1,0 +1,91 @@
+50:[$FFB1B9]Harion[$FFFFFF]: We've arrived.
+51:[$00EDB1]Attilia[$FFFFFF]: The Circlet Fortress? I don't understand. We were supposed to retake Valtaria.
+52:[$FFB1B9]Harion[$FFFFFF]: Yes, but we could use a little support for that. Let's convince as many as we can-that should do the trick. We can't just march in with a full army; it would look too suspicious. We need to be discreet.
+53:[$00EDB1]Attilia[$FFFFFF]: I'll see what I can do.
+54:[$FFB1B9]Harion[$FFFFFF]: Don't take too long. We must set off at dusk.
+
+55:Guard: Halt! Who are you, and what brings you here? Speak, and be quick about it!
+56:[$FFB1B9]Harion[$FFFFFF]: Who owns this fortress?
+57:Guard: I'll share that information once you've answered my questions first.
+58:[$FFB1B9]Harion[$FFFFFF]: I am Harion, son of Kato. And this is...
+59:Guard: Harion?! Forgive me, Your Majesty! I didn't realize who I was speaking to. The fortress is governed by Baron Ari. You'll find him by the stronghold.
+
+60:Baron Ari: I can hardly believe it-King Harion himself! And Princess Attilia. I bow before you.
+61:[$00EDB1]Attilia[$FFFFFF]: Greetings, Baron. We need an army to fight for Valtaria. 
+62:Baron Ari: Forgive me, but I cannot spare my entire army. We are barely managing to fend off the golem attacks as it is. Some of our siege machines have already been destroyed by them.
+63:[$FFB1B9]Harion[$FFFFFF]: I only need a small detachment. The seizure of Valtaria must be swift and silent.
+64:Baron Ari: I can make no promises. Speak with the soldiers and the operators of the siege machines; perhaps you can convince them to leave the fortress.
+65:Speak with the troops by approaching each unit individually.||Hint: Harion commands respect among the men, thanks to the legends that surround him.
+
+66:Soldiers: Forgive us, but we must defend the fortress. We will not assist you in the fight against Valtaria.
+67:Troops: No! A firm no!
+68:Soldiers: We are safe here. Our answer is: NO!
+69:Soldiers: Rumor has it that if we leave this place, we'll be killed by the golems. I'm not ready to die yet.
+70:Soldiers: Fighting Valtaria?? Please. You don't stand a chance.
+71:Troops: Over my dead body!
+72:Soldiers: Seek support in Andaro...
+73:Soldiers: Go to the Garrison. Maybe they'll help you there. Oh, wait, I forgot... the Garrison has been destroyed, haha!
+74:Leader: You know how to fight, too. So go and fight.
+75:Guard: Isn't a white knight in white armor enough to defeat Valtaria??
+76:Soldiers: This is where we belong.
+77:Soldiers: Get out of my sight, or I'll have you killed.
+78:Soldiers: The Baron's will is to defend the Circlet. We will not help you.
+
+79:[$00EDB1]Attilia[$FFFFFF]: Greetings, you rustic rabble. Who wishes to fight for a righteous cause? We shall fight for our capital!
+80:[$00EDB1]Attilia[$FFFFFF]: My respects, soldier. I require your assistance in seizing Valtaria.
+81:[$00EDB1]Attilia[$FFFFFF]: Soldier! Will you join me in the conquest of Valtaria?
+82:[$00EDB1]Attilia[$FFFFFF]: We shall depart beyond these walls as soon as possible and conquer Valtaria before dusk tomorrow.
+83:[$00EDB1]Attilia[$FFFFFF]: We must reclaim Valtaria!
+84:[$00EDB1]Attilia[$FFFFFF]: I am Princess Attilia. I command you to set out with me to wrest Valtaria from the enemy's grasp.
+85:[$00EDB1]Attilia[$FFFFFF]: Your queen commands you to march with her to the capital!
+86:[$00EDB1]Attilia[$FFFFFF]: The Circlet stronghold is one of this continent's legends. I require the aid of such a legend.
+87:[$00EDB1]Attilia[$FFFFFF]: I need strong warriors for a great and glorious battle.
+88:[$00EDB1]Attilia[$FFFFFF]: We must set out for the capital. King Alan must pay for his actions.
+89:[$00EDB1]Attilia[$FFFFFF]: As the future queen upon the throne of Valtaria, I command you to join me! 
+90:[$00EDB1]Attilia[$FFFFFF]: Greetings, warriors.
+91:[$00EDB1]Attilia[$FFFFFF]: Let's get moving as soon as possible.
+
+92:[$FFB1B9]Harion[$FFFFFF]: Greetings. Valtaria...
+93:[$FFB1B9]Harion[$FFFFFF]: Valtaria needs our help.
+94:[$FFB1B9]Harion[$FFFFFF]: We can enter the capital undetected and take it back.
+95:[$FFB1B9]Harion[$FFFFFF]: Welcome, soldiers. We must crush the enemy's position in Valtaria.
+96:[$FFB1B9]Harion[$FFFFFF]: I am Harion, son of Kato, King of the capital of Artidram. I have come to reclaim it from the enemy.
+97:[$FFB1B9]Harion[$FFFFFF]: If you do not set out with me, death here is inevitable.
+98:[$FFB1B9]Harion[$FFFFFF]: Support... That is what I need from you, noble soldier.
+99:[$FFB1B9]Harion[$FFFFFF]: The Circlet Fortress was built in just seven days. It went on to defeat an army so vast it could have otherwise destroyed Hanrain. Were it not for the legendary Malcolm, neither you nor your families would have ever known a moment's respite from the fighting. Thanks to his courage and tactics, Andaro-the largest armory in Artidram-was captured. Less than a year ago, he oversaw the construction of ballistae, which proved crucial in defeating Baron Ratling. Now, I ask for your help in battle once again.
+100:[$FFB1B9]Harion[$FFFFFF]: You look like someone who knows how to fight. Would you care to join me-both on this journey and in the battles to come? 
+101:[$FFB1B9]Harion[$FFFFFF]: Greetings.
+102:[$FFB1B9]Harion[$FFFFFF]: The golems will destroy this entire fortress if you don't help us.
+103:[$FFB1B9]Harion[$FFFFFF]: Myself, Attilia, and you-against the throne of Valtaria. What do you say?
+104:[$FFB1B9]Harion[$FFFFFF]: We are fighting for freedom.
+
+
+105:Soldiers: "Rustic rabble"??? Now you've gone too far. We'll show you what we're made of! To battle!
+106:Squad: Consider it done, Your Majesty.
+107:Grunts: Shall we? Let's move out at once.
+108:Troops: This isn't a mission; it's suicide. But what wouldn't one do for freedom?
+109:Soldiers: Valtaria... I've stood here, lacking the courage to face the golems, for far too long. Agreed.
+110:Squad: You have our word, Princess.
+111:Grunts: At your command!
+112:Troops: The legend shall not fail you, Queen Attylia.
+113:Leader: You shall have strong warriors by your side.
+114:Guards: King Alan... If perishing or dying can help you, then we shall keep you company.
+115:Soldiers: The Queen?? Then to battle!
+116:Grunts: Dumplings in chicken soup. Man, I could really go for some dumplings in chicken soup right now. They serve the best ones in Valtaria. Let's head there-we can get something to eat!
+117:Soldiers: Yes. Yes! To Valtaria-as the Queen commands!
+
+118: Soldiers: King Harion. You have our devotion.
+119:Detachment: Then he shall receive our aid!
+120:Trepi: My liege... You need not ask for anything. Valtaria has always belonged to everyone.
+121:Troops: Valtaria? Another change in power might not suit us, but things could hardly get any worse.
+122:Soldiers: Say no more, King. We march with you.
+123:Trepi: At your command!
+124:Detachment: He called us noble... By the Goddess. What a day... King Harion called us noble. It will be an honor to fight by your side.
+125:Troops: Alright, alright. We'll go with you-if only so you don't bore us to death with your stories.
+126:Leader: This is what I was made for, King.
+127:Guard: King Harion... I can hardly believe it. I am at your command.
+128:Soldiers: So, the legend is true-and alive, it seems. We march with you, King.
+129:Trepi: King Harion, Princess Attilia, and us. Against Valtaria.
+130:Soldiers: For FREEDOM!!
+131:Speak with the ruler of the Circlet stronghold.
+132:Persuade as many soldiers as you can. You have less than 10 minutes.

@@ -1,0 +1,139 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+var	
+	ANIMATION_START : Integer;
+var Stone : array of record
+		X, Y, aType : Integer;
+		StartTime, EndTime : Integer;
+	end;
+	SpawnOrder : array of Integer;
+	
+	
+procedure Shuffle;
+var I, R, tmp : Integer;
+begin
+	for I := high(SpawnOrder) downto 0 do
+	begin
+		R := S.KaMRandomI(I);
+		tmp := SpawnOrder[I];
+		SpawnOrder[I] := SpawnOrder[R];
+		SpawnOrder[R] := tmp;
+	end;
+	
+	for I := high(SpawnOrder) downto 0 do
+	begin
+		Stone[I].StartTime := ANIMATION_START + SpawnOrder[I] * 10;
+		If Stone[I].aType = 39 then
+			Stone[I].EndTime := Stone[I].StartTime + 12
+		else
+			Stone[I].EndTime := Stone[I].StartTime + 19;
+	end;
+end;
+
+procedure CheckGolemAnimation;
+var I : Integer;
+begin
+	for I := 0 to high(Stone) do 
+	begin
+		If GT = Stone[I].StartTime - 3 then 
+			A.SpecialAnimAddFront(Stone[I].X, Stone[I].Y, [1505, 1505, 1504, 1504, 1503, 1502, 1501], 1)
+		else
+		If GT = Stone[I].StartTime then 
+		begin
+			A.MapTileObjectSet(Stone[I].X, Stone[I].Y, 255);
+			If Stone[I].aType = 39 then 
+				A.PlayWAV(PLAYER, 'Skala01', 1)
+			else
+				A.PlayWAV(PLAYER, 'Skala02', 1);
+				
+			If Stone[I].aType = 39 then 
+				A.SpecialAnimAddFront(Stone[I].X, Stone[I].Y, [1730, 1729, 1728, 1727, 1726, 1725, 1724, 1723, 1722, 1721, 1720, 1719, 1718], 1)
+			else
+				A.SpecialAnimAddFront(Stone[I].X, Stone[I].Y, [1750, 1749, 1748, 1747, 1746, 1745, 1744, 1743, 1742, 1741, 1740, 1739, 1738, 1737, 1736, 1735, 1734, 1733, 1732, 1731], 1);
+		end else
+		If GT = Stone[I].EndTime then 
+		begin
+			A.GiveGroup(PLAYER, Stone[I].aType, Stone[I].X, Stone[I].Y, 4, 1, 1);
+		end;
+	end;
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+	CheckGolemAnimation;	
+	
+	If GT = 2 then 
+		A.CinematicPanTo(PLAYER, 41, 45, 150);
+	
+	If GT = Dialog_IndexAtTime(3) then 
+		A.PlayWAV(PLAYER, 'Kartka', 1);
+	
+	If GT = Dialog_IndexAtTime(5) then 
+		SpaceShip_ActivateKartoreptor(50);
+		
+	If GT = Dialog_IndexAtTime(5) + 25 then 
+		A.PlayWAVLooped(PLAYER, 'Maszyna01', 0.25);
+		
+		
+	If GT = Dialog_IndexAtTime(8) then 
+		Hero_WalkTo('Dyron', 41, 49, 0);
+end;
+
+procedure OnMissionStart;
+var I : Integer;
+	DP : TKMDefencePositionInfo;
+begin		
+	Hero_AddFromLoc(41, 59, -1, 'Dyron', true);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(41, 59);
+	Dialog_SetVictoryAfter;
+	Dialog_AddEmpty(120);
+	Dialog_Add(50, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(51, 20, Hero_IDByName('Dyron') );
+	Dialog_AddEmpty(50);
+	Dialog_Add(52, 50, Hero_IDByName('Dyron') );
+	Dialog_AddEmpty(60);
+	Dialog_Add(53, 22, Hero_IDByName('Dyron') );
+	Dialog_AddEmpty(30);
+	Dialog_Add(54, 30, Hero_IDByName('Dyron') );
+	Dialog_AddEmpty(40);
+	Dialog_Add(55, 40, Hero_IDByName('Dyron') );	
+	ANIMATION_START := Dialog_IndexAtTime(7);
+	
+	SetLength(Stone, S.StatAIDefencePositionsCount(PLAYER));
+	SetLength(SpawnOrder, length(Stone));
+	for I := 0 to high(Stone) do 
+	begin
+		SpawnOrder[I] := I;
+		DP := S.AIDefencePositionGetByIndex(PLAYER, I);
+		
+		Stone[I].X := DP.X;
+		Stone[I].Y := DP.Y;
+		If (S.MapTileObject(DP.X, DP.Y) = 9) or (S.MapTileObject(DP.X, DP.Y) = 669) or (S.MapTileObject(DP.X, DP.Y) = 670) then
+			Stone[I].aType := 40
+		else
+			Stone[I].aType := 39;	
+	end;
+	
+	SpaceShip_AddKartoreptor(41, 43);
+	Shuffle;
+	A.PlayWAV(PLAYER, 'Stopy', 1);
+end;

@@ -1,0 +1,200 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+var gNathan, gMemtor, gAdelajda, gAdora, gBeata : Integer;
+
+procedure TeleportHero(aHero : String; aX, aY, aDir : Integer);
+var Old : Integer;
+begin
+	Old := Hero_IDByName(aHero);	
+	Hero_Teleport(aHero, aX, aY, aDir);
+	Dialog_ReplaceUnit(old, Hero_IDByName(aHero));
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+	
+	If GT = Dialog_IndexAtTime(3) - 15 then 
+		Hero_WalkTo('Malcolm', 39, 25, 4);
+		
+	If GT = Dialog_IndexAtTime(3) - 5 then 
+	begin
+		gNathan := A.GiveUnit(2, 13, 54, 24, 6);
+		A.SpecialAnimAddFront(54, 24, [1572, 1573, 1577], 1);
+		Dialog_ReplaceUnit(1, gNathan);
+	end;
+	If GT = Dialog_IndexAtTime(3) then 
+	begin
+		gMemtor := A.GiveUnit(2, 13, 56, 23, 6);
+		A.SpecialAnimAddFront(53, 24, [1572, 1573, 1577], 1);
+	end;
+	
+	If GT = Dialog_IndexAtTime(3) + 3 then 
+	begin
+		gAdelajda := A.GiveUnit(2, 13, 56, 25, 6);
+		A.SpecialAnimAddFront(56, 25, [1572, 1573, 1577], 1);
+	end;
+	
+	If GT = Dialog_IndexAtTime(3) + 7 then 
+	begin
+		gAdora := A.GiveUnit(2, 13, 58, 23, 6);
+		A.SpecialAnimAddFront(58, 23, [1572, 1573, 1577], 1);
+	end;
+	
+	If GT = Dialog_IndexAtTime(3) + 10 then 
+	begin
+		gBeata := A.GiveUnit(2, 13, 58, 25, 6);
+		A.SpecialAnimAddFront(58, 25, [1572, 1573, 1577], 1);
+		
+		A.GroupOrderWalk(S.GroupAt(49, 21), 52, 21, 3);
+		A.GroupOrderWalk(S.GroupAt(49, 27), 52, 27, 1);
+		
+		A.GroupOrderWalk(S.GroupAt(64, 21), 60, 21, 5);
+		A.GroupOrderWalk(S.GroupAt(64, 27), 60, 27, 7);
+		
+	end;
+	If GT = Dialog_IndexAtTime(3) + 15 then 
+		Hero_WalkTo('Malcolm', 39, 25, 2);
+		
+	If GT = Dialog_IndexAtTime(4) - 10 then 
+		A.CinematicPanTo(PLAYER, 49, 24, 50);
+	If GT = Dialog_IndexAtTime(4) + 10 then 
+		Hero_WalkTo('Attylia', 39, 26, 2);
+		
+	If GT = Dialog_IndexAtTime(6) then 
+	begin
+		TeleportHero('Attylia', 62, 103, 4);
+		TeleportHero('Malcolm', 60, 103, 4);		
+	end;
+	
+	
+	If GT = Dialog_IndexAtTime(6) then 
+	begin
+		A.UnitKill(gNathan, true);
+		A.UnitKill(gMemtor, true);
+		A.UnitKill(gAdelajda, true);
+		A.UnitKill(gAdora, true);
+		A.UnitKill(gBeata, true);
+		
+		
+		gNathan := A.GiveUnit(2, 13, 61, 108, 0);
+		gMemtor := A.GiveUnit(2, 13, 59, 108, 0);
+		gAdelajda := A.GiveUnit(2, 13, 63, 108, 0);
+		gAdora := A.GiveUnit(2, 13, 57, 105, 2);
+		gBeata := A.GiveUnit(2, 13, 65, 105, 6);
+		
+		Dialog_ReplaceUnit(2, gMemtor);
+		Dialog_ReplaceUnit(3, gNathan);
+		Dialog_ReplaceUnit(4, gBeata);
+		Dialog_ReplaceUnit(5, gAdelajda);
+		Dialog_ReplaceUnit(6, gAdora);
+		
+		
+		CoverAll;
+		RevealRect(46, 91, 75, 120);
+		A.CinematicPanTo(PLAYER, 61, 105, 0);
+	end;
+	
+	If GT = Dialog_IndexAtTime(29) then 
+	begin
+		CoverAll;
+		RevealRect(42, 57, 75, 78);
+		A.CinematicPanTo(PLAYER, 59, 70, 0);
+		TeleportHero('Malcolm', 61, 79, 0);
+		Hero_WalkTo('Malcolm', 62, 73, 0);
+	end;
+	If GT = Dialog_IndexAtTime(29) + 10 then 
+		Hero_WalkTo('Czech', 62, 71, 4);
+	
+	If GT = Dialog_IndexAtTime(35) - 10 then 
+	begin
+		gBeata := A.GiveUnit(2, 13, 66, 71, 6);
+		A.SpecialAnimAddFront(66, 71, [1572, 1573, 1577], 1);
+		Dialog_ReplaceUnit(8, gBeata);
+	end;
+	
+	If GT = Dialog_IndexAtTime(35) then 
+	begin
+		Hero_WalkTo('Czech', 62, 71, 2);
+		Hero_WalkTo('Malcolm', 62, 73, 2);		
+	end;
+		
+	If GT = Dialog_IndexAtTime(35) + 10 then 
+	begin
+		gNathan := A.GiveUnit(2, 13, 66, 73, 6);
+		A.SpecialAnimAddFront(66, 71, [1572, 1573, 1577], 1);
+		Dialog_ReplaceUnit(7, gNathan);
+	end;
+	
+end;
+
+procedure OnMissionStart;
+var I : Integer;
+	DP : TKMDefencePositionInfo;
+begin		
+	Hero_AddFromLoc(39, 24, -1, 'Malcolm', true);
+	Hero_AddFromLoc(39, 26, -1, 'Attylia', true);
+	Hero_AddFromLoc(57, 70, -1, 'Czech', true);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(39, 25);
+	Dialog_Add(50, 32, Hero_IDByName('Attylia') );
+	Dialog_Add(51, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(52, 38, Hero_IDByName('Attylia') );
+	Dialog_Add(53, 20, Hero_IDByName('Attylia') );
+	Dialog_Add(54, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(55, 34, 1 );
+	Dialog_Add(56, 27, Hero_IDByName('Attylia') );
+	Dialog_Add(57, 32, 2 );
+	Dialog_Add(58, 25, Hero_IDByName('Attylia') );
+	Dialog_Add(59, 25, 3 );
+	Dialog_Add(60, 49, Hero_IDByName('Malcolm') );
+	Dialog_Add(61, 39, Hero_IDByName('Attylia') );
+	Dialog_Add(62, 20, 4 );
+	Dialog_Add(63, 23, 5 );
+	Dialog_Add(64, 60, 5 );
+	Dialog_Add(65, 39, 3 );
+	Dialog_Add(66, 70, 2 );
+	Dialog_Add(67, 47, 6 );
+	Dialog_Add(68, 22, 6 );
+	Dialog_Add(69, 52, 3 );
+	Dialog_Add(70, 71, Hero_IDByName('Attylia') );
+	Dialog_Add(71, 96, 2 );
+	Dialog_Add(72, 68, 4 );
+	Dialog_Add(73, 37, Hero_IDByName('Malcolm') );
+	Dialog_Add(74, 20, 5 );
+	Dialog_Add(75, 48, 3 );
+	Dialog_Add(76, 29, Hero_IDByName('Attylia') );
+	Dialog_Add(77, 56, 2 );
+	Dialog_Add(78, 38, Hero_IDByName('Malcolm') );
+	Dialog_AddEmpty(35);
+	Dialog_Add(79, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(80, 43, Hero_IDByName('Czech') );
+	Dialog_Add(81, 22, Hero_IDByName('Malcolm') );
+	Dialog_Add(82, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(83, 20, Hero_IDByName('Czech') );
+	Dialog_Add(84, 20, 8 );
+	Dialog_Add(85, 25, Hero_IDByName('Czech') );
+	Dialog_Add(86, 20, 7 );
+	Dialog_SetVictoryAfter;
+	
+	NoFog;
+	CoverAll;
+	RevealRect(32, 2, 86, 45);
+end;

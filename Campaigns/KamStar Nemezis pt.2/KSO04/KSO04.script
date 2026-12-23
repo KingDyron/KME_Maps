@@ -1,0 +1,80 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+var Teth, Alan : Integer;
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+	
+	If GT = Dialog_IndexAtTime(13) then 
+		Animation_AddRotation(Teth, 3, 3, adForward);
+		
+	If GT = Dialog_IndexAtTime(29) - 30 then 
+		Animation_AddFull(Alan, 28, 27, 2, 3, adInstant);
+		
+	If GT = Dialog_IndexAtTime(29) + 10 then 
+		A.UnitKill(Alan, true);
+		
+	If GT = Dialog_IndexAtTime(29) + 20 then 
+		Animation_AddRotation(Teth, 0, 3, adBackward);
+		
+end;
+
+
+procedure OnMissionStart;
+begin		
+	Teth := S.UnitAt(23, 28);
+	Alan := S.UnitAt(25, 30);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(23, 20);		
+	Dialog_Add(50, 62, Teth );
+	Dialog_Add(51, 50, Alan );
+	Dialog_Add(52, 43, Teth );
+	Dialog_Add(53, 20, Alan );
+	Dialog_Add(54, 73, Teth );
+	Dialog_Add(55, 68, Teth );
+	Dialog_Add(56, 46, Alan );
+	Dialog_Add(57, 55, Teth );
+	Dialog_Add(58, 24, Alan );
+	Dialog_Add(59, 25, Teth );
+	Dialog_Add(60, 28, Teth );
+	Dialog_Add(61, 20, Alan );
+	Dialog_Add(62, 43, Teth );
+	Dialog_Add(63, 28, Teth );
+	Dialog_Add(64, 20, Alan );
+	Dialog_Add(65, 29, Teth );
+	Dialog_Add(66, 56, Alan );
+	Dialog_Add(67, 34, Teth );
+	Dialog_Add(68, 39, Alan );
+	Dialog_Add(69, 20, Teth );
+	Dialog_Add(70, 23, Alan );
+	Dialog_Add(71, 50, Teth );
+	Dialog_Add(72, 29, Teth );
+	Dialog_Add(73, 46, Teth );
+	Dialog_Add(74, 20, Alan );
+	Dialog_Add(75, 53, Teth );
+	Dialog_Add(76, 26, Alan );
+	Dialog_Add(77, 52, Teth );
+	Dialog_Add(78, 26, Alan );
+	Dialog_Add(79, 34, Teth );
+
+	Dialog_SetVictoryAfter;
+end;

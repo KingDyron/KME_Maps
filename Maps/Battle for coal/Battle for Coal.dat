@@ -10,6 +10,8 @@
 !CENTER_SCREEN 16 94
 !CLEAR_UP 16 94 8
 
+!ADD_GOAL 3 1 0 1 0 1
+!ADD_LOST_GOAL 3 0 0 0 0 1
 
 !SET_AI_START_POSITION 16 95
 !SET_AI_FEATURES
@@ -91,6 +93,8 @@
 !CENTER_SCREEN 143 35
 !CLEAR_UP 143 35 8
 
+!ADD_GOAL 3 1 0 0 0 1
+!ADD_LOST_GOAL 3 0 0 1 0 1
 
 !SET_AI_START_POSITION 143 35
 !SET_AI_FEATURES
@@ -218,4 +222,4 @@
 !ADD_ANIMAL_TYPE_TO_SPAWNER 67
 !ADD_ANIMAL_TYPE_TO_SPAWNER 70
 
-//This mission was made with KaM Remake Map Editor version KaM Expansion: Explore the Cultures at 30.12.2025 11:08:40
+//This mission was made with KaM Remake Map Editor version KaM Expansion: KamStar United at 23.12.2026 10:09:19

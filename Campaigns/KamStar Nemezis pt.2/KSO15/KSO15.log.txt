@@ -1,0 +1,22 @@
+2026.11.25 17:40:33.852   Script compile errors: 
+[Error] Semicolon (';') expected in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [34:19]
+2026.11.25 17:41:30.154   Script compile errors: 
+[Error] Class type expected in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [74:16]
+2026.11.25 17:41:30.158   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [38:5]
+2026.11.25 17:41:52.765   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [44:5]
+2026.11.25 17:42:47.469   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [44:5]
+2026.11.25 17:44:33.901   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [44:5]
+2026.12.17 17:55:53.483   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [44:5]
+2026.12.17 17:56:05.304   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [44:5]
+2026.12.17 17:56:40.547   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [44:5]
+2026.12.17 17:56:54.434   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [44:5]
+2026.12.17 18:31:46.957   Script compile hints: 
+[Hint] Variable 'J' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO15\KSO15.script' at [44:5]

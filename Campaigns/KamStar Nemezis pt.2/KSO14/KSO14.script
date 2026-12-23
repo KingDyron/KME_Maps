@@ -1,0 +1,205 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+	
+type TKDSpot = (taDesert, taCave);
+
+var Teleportation : record
+		X, Y : Integer;
+		Time : Integer;
+	end;
+	
+	MalcolmSpot, DyronSpot : TKDSpot;
+	gStore : Integer;
+
+procedure OnCustomCursorClick(aPlayer, aX, aY, Tag : Integer);
+begin
+	If (aX <= 1) or (aY <= 1) then 
+		Exit;
+	If not S.FogRevealed(aPlayer, aX, aY) then 
+		Exit;
+		
+	SpaceShip_DoPortalFlash(aX, aY);
+	A.CursorCustomSet(PLAYER, crtNone, 0, 0);
+	
+	Teleportation.X := aX;
+	Teleportation.Y := aY;
+	Teleportation.Time := GT;
+end;
+
+procedure RevealDesert;
+begin
+	RevealRect(1, 1, 62, 119);
+end;
+
+
+procedure RevealCave;
+begin
+	RevealRect(72, 1, 164, 44);
+end;
+
+var CaveDialogSet : Boolean;
+procedure CheckReveal;
+var P : TKMPoint;
+begin
+	CoverAll;
+	If (MalcolmSpot = taDesert) or (DyronSpot = taDesert) then 
+		RevealDesert;
+		
+	If (MalcolmSpot = taCave) or (DyronSpot = taCave) then 
+		RevealCave;
+		
+	If not CaveDialogSet then 
+		If (MalcolmSpot = taCave) and (DyronSpot = taCave) then 
+		begin
+			P := Hero_Pos('Malcolm');
+			
+			Dialog_SetStartTime(1);
+			Dialog_Loc(P.X, P.Y);
+			Dialog_Add(58, 34, Hero_IDByName('Malcolm') );
+			Dialog_Add(59, 94, Hero_IDByName('Dyron') );
+			Dialog_Add(60, 62, Hero_IDByName('Dyron') );
+			Dialog_Add(61, 25, Hero_IDByName('Malcolm') );
+			Dialog_Add(62, 21, Hero_IDByName('Dyron') );
+			Dialog_SetEndMsg(63);
+			CaveDialogSet := true;
+		end;
+end;
+
+procedure OnHousePlanPlaced(aPlayer, X, Y, aType : Integer);
+begin
+	If not (U.InRangeI(X, 72, 164) and U.InRangeI(Y, 1, 44)) or (MalcolmSpot <> taCave) then
+		A.PlanRemove(aPlayer, X, Y);
+	
+end;
+
+procedure OnFieldPlanPlaced(aPlayer, X, Y: Integer; aFieldType: TKMLockFieldType);
+begin
+	If not (U.InRangeI(X, 72, 164) and U.InRangeI(Y, 1, 44)) or (MalcolmSpot <> taCave) then
+		A.PlanRemove(aPlayer, X, Y);	
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If (Teleportation.Time = 0) and (GT = 600) then 
+		A.PlayerDefeat(PLAYER);
+		
+	If not CaveDialogSet then 
+		If Teleportation.Time > 0 then
+			If GT = Teleportation.Time + 3 then 
+			begin
+			
+				Hero_AddGroup(A.GiveGroup(PLAYER, 26, Teleportation.X, Teleportation.Y, 0, 1, 1), 16, 'Dyron', false)
+				Hero_AddGroup(A.GiveGroup(PLAYER, 16, Teleportation.X + 1, Teleportation.Y + 1, 0, 1, 1), 16, 'Malcolm', false);	
+			
+				Hero_SetStats('Malcolm', 10, 220, 100, 12, 26, 10, 12, 50);	
+				Hero_SetStats('Dyron', 40, 220, 100, 52, 28, 9, 20, 250);	
+				A.UnitSetFlagColor(Hero_IDByName('Malcolm'), $FFFFFF);
+				SetUpDyronID(Hero_IDByName('Dyron'));
+				Dialog_SetStartTime(1);
+				Dialog_Loc(Teleportation.X, Teleportation.Y);
+				Dialog_Add(50, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(51, 46, Hero_IDByName('Dyron') );
+				Dialog_Add(52, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(53, 38, Hero_IDByName('Dyron') );
+				Dialog_Add(54, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(55, 28, Hero_IDByName('Dyron') );
+				Dialog_Add(56, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(57, 45, Hero_IDByName('Dyron') );
+				Dialog_SetEndMsg(64);
+				CoverAll;
+				RevealDesert;
+				Dyron.Damage := 3;
+				
+			end else
+			If (GT > Teleportation.Time + 3) then 
+			begin
+				If GT = Dialog_IndexAtTime(4) + 10 then 
+					A.CinematicPanTo(PLAYER, 36, 56, 0);
+				If GT = Dialog_IndexAtTime(7) then 
+					A.CinematicPanTo(PLAYER, Teleportation.X, Teleportation.Y, 0);
+			end;
+		
+	If (Teleportation.Time = 0) and (GT mod 10 = 0) then 
+		A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+	
+	If GT mod 10 = 0 then 
+		If Teleportation.Time > 0 then
+		begin
+			If (DyronSpot = taDesert) and Hero_IsCloseTo('Dyron', 38, 44, 1) then 
+			begin
+				Hero_Teleport('Dyron', 111, 17, 0);
+				DyronSpot := taCave;
+				CheckReveal;
+				SetUpDyronID(Hero_IDByName('Dyron'));
+				Dyron.Damage := 3;
+			end else
+			If (DyronSpot = taCave) and Hero_IsCloseTo('Dyron', 112, 20, 1) then 
+			begin
+				Hero_Teleport('Dyron', 37, 41, 0);
+				DyronSpot := taDesert;				
+				CheckReveal;
+				SetUpDyronID(Hero_IDByName('Dyron'));
+				Dyron.Damage := 3;
+			end;
+			
+			If (MalcolmSpot = taDesert) and Hero_IsCloseTo('Malcolm', 38, 44, 1) then 
+			begin
+				Hero_Teleport('Malcolm', 112, 17, 0);
+				A.UnitSetFlagColor(Hero_IDByName('Malcolm'), $FFFFFF);
+				MalcolmSpot := taCave;
+				CheckReveal;
+			end else
+			If (MalcolmSpot = taCave) and Hero_IsCloseTo('Malcolm', 112, 20, 1) then 
+			begin
+				Hero_Teleport('Malcolm', 38, 41, 0);
+				A.UnitSetFlagColor(Hero_IDByName('Malcolm'), $FFFFFF);
+				MalcolmSpot := taDesert;				
+				CheckReveal;
+			end;
+		
+		end;
+	
+	
+	
+end;
+
+
+procedure OnMissionStart;
+begin		
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	
+	SendMsg(30);
+	A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+	
+	NoFog;
+	CoverAll;
+	A.FogRevealCircle(PLAYER, 31, 94, 22);
+	MalcolmSpot := taDesert;
+	DyronSpot := taDesert;
+	
+	gStore := S.HouseAt(128, 15);
+end;
+
+procedure OnPlayerVictory(aPlayer : Integer);
+begin
+	CampaignData.Mission14Bitin := S.HouseResourceAmount(gStore, 28);
+	CampaignData.Mission14BitinPlate := S.HouseResourceAmount(gStore, 34);
+end;

@@ -1,0 +1,6 @@
+2026.12.17 18:06:49.667   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN20\KSN20.script' at [23:5]
+2026.12.17 18:08:31.364   Invalid parameter(s) passed to States.UnitsGroup: -1
+2026.12.17 18:08:31.369   Invalid parameter(s) passed to Actions.GroupOrderWalk: -1, 28, 22, 4
+2026.12.17 19:10:21.450   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN20\KSN20.script' at [23:5]

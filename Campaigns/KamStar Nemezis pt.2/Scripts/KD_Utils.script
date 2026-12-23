@@ -1,0 +1,97 @@
+
+
+procedure CoverAll;
+begin
+	A.FogCoverAll(PLAYER);
+end;
+
+procedure NoFog;
+var I : Integer;
+begin
+	for I := 0 to S.LocationCount - 1 do 
+		A.PlayerShareFogCompliment(PLAYER, I, false);
+end;
+
+procedure DoFog;
+begin
+	A.PlayerShareFogCompliment(PLAYER, PLAYER, true);
+end;
+
+procedure DontShareFog;
+var I : Integer;
+begin
+	for I := 0 to S.LocationCount - 1 do 
+		If I <> PLAYER then 
+		begin
+			A.FogCoverAll(I);
+			A.PlayerShareFogCompliment(PLAYER, I, false);
+		end;
+end;
+
+procedure ShareFog;
+var I : Integer;
+begin
+	for I := 0 to S.LocationCount - 1 do 
+		If I <> PLAYER then 
+		begin
+			A.FogCoverAll(I);
+			A.PlayerShareFogCompliment(PLAYER, I, true);
+		end;
+end;
+
+procedure SetAllyToAll;
+var I : Integer;
+begin
+	for I := 0 to S.LocationCount - 1 do 
+		If I <> PLAYER then 
+		begin
+			A.FogCoverAll(I);
+			A.PlayerAllianceChange(PLAYER, I, true, true);
+		end;
+end;
+
+
+procedure RevealRect(aX, aY, aX2, aY2 : Integer);
+begin
+	A.FogRevealRect(PLAYER, aX, aY, aX2, aY2);
+end;
+
+procedure SendMsg(aMsg : Integer);
+begin
+	A.ShowMsg(PLAYER, IntToMsg(aMsg));
+end;
+
+
+function SpawnHero(aType, aX, aY, aDir : Integer; aColor : Cardinal) : Integer;
+begin
+	Result := S.GroupMember(A.GiveGroup(PLAYER, aType, aX, aY, aDir, 1, 1), 0);
+	If aColor > 0 then
+		A.UnitSetFlagColor(Result, aColor);
+end;
+
+
+function SpawnPlayerHero(aPlayer, aType, aX, aY, aDir : Integer; aColor : Cardinal) : Integer;
+begin
+	Result := S.GroupMember(A.GiveGroup(aPlayer, aType, aX, aY, aDir, 1, 1), 0);
+	If aColor > 0 then
+		A.UnitSetFlagColor(Result, aColor);
+end;
+
+function GroupPosition(aGroup : Integer) : TKMPoint;
+var Leader : Integer;
+begin
+	Leader := S.GroupMember(aGroup, 0);
+	Result := S.UnitPosition(Leader);
+end;
+
+function GetDistance(aX1, aY1, aX2, aY2 : Integer) : Single;
+begin
+	Result := U.Power( U.Power(aX2 - aX1, 2) + U.Power(aY2 - aY1, 2), 0.5);
+end;
+
+procedure GroupSetStats(aGroup: Integer; aStats : TKMUnitStats);
+var I : integer;
+begin
+	for I := 0 to S.GroupMemberCount(aGroup) - 1 do 
+		A.UnitSetStats(S.GroupMember(aGroup, I), aStats);
+end;

@@ -1,0 +1,368 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+var CatapultStats  : TKMUnitStats;
+	AttackID : Integer;
+	LastAttackTime : Integer;
+	
+	PirateShip : record
+		Spawned : Boolean;
+		Unloaded : Boolean;
+		Time, StoppedTime : Integer;
+		ID : Integer;
+	end;
+
+procedure SetUpPlayerArmy;
+var I : Integer;
+	arr : array of Integer;
+begin
+	arr := S.PlayerGetAllUnits(0);
+	for I := 0 to high(arr) do 
+		If S.UnitTypeEx(arr[I]) = utCatapult then 
+		begin
+			A.UnitSetStats(arr[I], CatapultStats);			
+		end;
+
+end;
+
+procedure OnWarriorEquipped(aUnit, aGroup : Integer);
+begin
+	If S.UnitTypeEx(aUnit) = utCatapult then 
+		A.UnitSetStats(aUnit, CatapultStats);		
+
+end;
+
+procedure CheckArmy;
+begin
+	If S.StatArmyCount(1) < 1320 then 
+		A.GiveGroup(1, 39, 125, 3, 4, 1, 1);
+	If S.StatArmyCount(2) < 64 then 
+		A.GiveGroup(2, 40, 125, 3, 4, 1, 1);
+end;
+
+procedure UnlockDialogArea;
+var X, Y : Integer;
+begin
+	for X := 108 to 115 do
+	for Y := 107 to 115 do 
+		A.MapTileOverlaySet(X, Y, 0, true);
+end;
+
+procedure SendAttack;
+begin
+
+	If GT <= LastAttackTime then 
+		Exit;
+	If AttackID >= 15 then 	
+		Exit;
+	case AttackID of 
+		0:	begin		
+				A.GiveGroup(3, 39, 96, 41, 4, 15, 5);
+				A.GiveGroup(3, 39, 175, 34, 4, 15, 5);
+			end;
+		1:	begin		
+				A.GiveGroup(3, 39, 96, 41, 4, 15, 5);
+				A.GiveGroup(3, 39, 96, 37, 4, 15, 5);
+				A.GiveGroup(3, 39, 175, 34, 4, 15, 5);
+			end;
+		2:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 15, 5);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+			end;
+		3:	begin		
+				A.GiveGroup(3, 39, 96, 41, 4, 15, 5);
+				A.GiveGroup(3, 39, 175, 34, 4, 15, 5);
+			end;
+		4:	begin		
+				A.GiveGroup(3, 39, 96, 41, 4, 15, 5);
+				A.GiveGroup(3, 39, 96, 37, 4, 15, 5);
+				A.GiveGroup(3, 39, 175, 34, 4, 15, 5);
+			end;
+		5:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 15, 5);
+				A.GiveGroup(3, 39, 96, 37, 4, 15, 5);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+			end;
+		6:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 39, 175, 37, 4, 20, 5);
+			end;
+		7:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 39, 175, 37, 4, 20, 5);
+			end;
+		8:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 39, 175, 37, 4, 20, 5);
+				A.GiveGroup(3, 39, 175, 37, 4, 20, 5);
+			end;
+		9:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 39, 96, 37, 4, 20, 5);
+				A.GiveGroup(3, 39, 175, 37, 4, 20, 5);
+				A.GiveGroup(3, 39, 175, 37, 4, 20, 5);
+			end;
+		10:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 107, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 147, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 39, 107, 58, 4, 15, 5);
+				A.GiveGroup(3, 39, 147, 58, 4, 15, 5);
+				A.GiveGroup(3, 39, 181, 52, 4, 20, 5);
+			end;
+		11:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 107, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 147, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 39, 107, 58, 4, 15, 5);
+				A.GiveGroup(3, 39, 147, 58, 4, 15, 5);
+				A.GiveGroup(3, 39, 181, 52, 4, 20, 5);
+			end;
+		12:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 107, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 147, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 39, 107, 58, 4, 20, 5);
+				A.GiveGroup(3, 39, 147, 58, 4, 20, 5);
+				A.GiveGroup(3, 39, 181, 52, 4, 20, 5);
+			end;
+		13:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 107, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 147, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 39, 107, 58, 4, 20, 5);
+				A.GiveGroup(3, 39, 147, 58, 4, 20, 5);
+				A.GiveGroup(3, 39, 181, 52, 4, 20, 5);
+			end;
+		14:	begin		
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 96, 41, 4, 1, 1);
+				A.GiveGroup(3, 40, 107, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 147, 58, 4, 1, 1);
+				A.GiveGroup(3, 40, 175, 34, 4, 1, 1);
+				A.GiveGroup(3, 39, 107, 58, 4, 30, 5);
+				A.GiveGroup(3, 39, 147, 58, 4, 30, 5);
+				A.GiveGroup(3, 39, 181, 52, 4, 30, 5);
+			end;
+	end;
+	
+	
+	
+	LastAttackTime := GT + 7200 - AttackID * 200;
+	Inc(AttackID);
+end;
+
+var DialogSet1 : Boolean;
+
+procedure OnTick;
+var G : Integer;
+begin
+	GT := S.GameTime;	
+	
+	If GT mod 50 = 0 then
+		CheckArmy;
+		
+		
+	If GT mod 10 = 0 then
+	begin
+		SendAttack;
+	
+		If not DialogSet1 and Hero_IsCloseTo('Malcolm', 111, 111, 10) then 
+		begin
+			Dialog_Loc(111, 111);
+			Dialog_SetStartTime(1);
+			Dialog_Add(50, 31, Hero_IDByName('Attylia') );
+			Dialog_Add(51, 42, Hero_IDByName('Tank') );
+			Dialog_Add(52, 23, Hero_IDByName('Malcolm') );
+			Dialog_Add(53, 29, Hero_IDByName('Attylia') );
+			Dialog_Add(54, 20, Hero_IDByName('Tank') );
+			Dialog_Add(55, 50, Hero_IDByName('Malcolm') );
+			Dialog_Add(56, 38, Hero_IDByName('Tank') );
+			Dialog_Add(57, 41, Hero_IDByName('Malcolm') );
+			Dialog_Add(58, 20, Hero_IDByName('Attylia') );
+			DialogSet1 := true;
+			Hero_BlockOrders('Attylia', false);
+			Hero_BlockOrders('Malcolm', false);
+			Hero_BlockOrders('Tank', false);
+			UnlockDialogArea;
+			DoFog;
+			ShareFog;
+		end;
+		
+		If GT = PirateShip.Time then 
+		begin
+			PirateShip.Spawned := true;
+			
+			A.CinematicStart(PLAYER);
+			A.CinematicPanTo(PLAYER, 208, 174, 0);
+			A.CinematicPanTo(PLAYER, 196, 158, 200);
+			
+			PirateShip.ID := A.GiveGroup(5, 59, 208, 172, 0, 1, 1);
+			A.GroupOrderWalk(PirateShip.ID, 196, 158, 6);
+		end;
+		If PirateShip.Spawned and (PirateShip.StoppedTime = 0) and S.GroupIdle(PirateShip.ID) then 
+			PirateShip.StoppedTime := GT + 20;
+		
+		If not PirateShip.Unloaded then
+			If PirateShip.StoppedTime > 0 then
+			begin
+				If GT = PirateShip.StoppedTime then 
+				begin
+					G := A.GiveGroup(PLAYER, 26, 193, 159, 6, 1, 1);
+					
+					Hero_AddGroup(G, 16, 'Dyron', false);
+					Hero_SetStats('Dyron', 40, 220, 100, 42, 28, 9, 20, 250);	
+					SetUpDyronID(Hero_IDByName('Dyron'));				
+					Hero_WalkTo('Dyron', 187, 159, 6);
+					A.UnitSetFlagColor(Hero_IDByName('Dyron'), $CC1800)
+					
+					
+					Hero_Teleport('Malcolm', 178, 155, 1);
+					Hero_WalkTo('Malcolm', 185, 159, 2);
+					
+					Hero_Teleport('Attylia', 178, 154, 1);
+					Hero_WalkTo('Attylia', 185, 158, 2);
+					gAttilia := Hero_IDByName('Attylia');
+					
+					Dialog_Loc(185, 159);
+					Dialog_SetStartTime(10);
+					Dialog_Add(59, 20, Hero_IDByName('Malcolm') );
+					Dialog_Add(60, 20, Hero_IDByName('Malcolm') );
+					Dialog_Add(61, 44, Hero_IDByName('Dyron') );
+					Dialog_Add(62, 41, Hero_IDByName('Malcolm') );
+				end;
+				
+				If GT = PirateShip.StoppedTime + 50 then 
+					A.GiveGroup(4, 15, 194, 159, 6, 12, 4);
+				If GT = PirateShip.StoppedTime + 100 then 
+					A.GiveGroup(4, 77, 194, 159, 6, 12, 4);
+				If GT = PirateShip.StoppedTime + 150 then 
+					A.GiveGroup(4, 77, 194, 159, 6, 12, 4);
+				If GT = PirateShip.StoppedTime + 200 then 
+					A.GiveGroup(4, 15, 194, 159, 6, 12, 4);
+				If GT = PirateShip.StoppedTime + 250 then 
+					A.GiveGroup(4, 15, 194, 159, 6, 12, 4);
+				If GT = PirateShip.StoppedTime + 250 then 
+					PirateShip.Unloaded := true;
+			
+			end;
+		If PirateShip.Unloaded then 
+		begin
+			If GT mod 6000 = 0 then 
+				If S.StatUnitTypeCount(4, 77) <= 36 then 
+					A.GiveGroup(4, 77, 194, 159, 6, 12, 4);
+					
+			If (GT + 50) mod 6000 = 0 then 
+				If S.StatUnitTypeCount(4, 15) <= 36 then 
+					A.GiveGroup(4, 15, 194, 159, 6, 12, 4);
+		end;
+	end;
+	
+	
+end;
+
+
+procedure OnMissionStart;
+begin		
+	//Hero_AddFromLoc(105, 73, 16, 'Dyron', false);
+	//Hero_SetStats('Dyron', 40, 220, 100, 42, 28, 9, 20, 250);	
+	Hero_AddFromLoc(7, 11, 3, 'Malcolm', false);
+	Hero_SetStats('Malcolm', 10, 220, 100, 12, 26, 10, 12, 50);	
+	Hero_AddFromLoc(101, 149, 14, 'Attylia', false);
+	Hero_SetStats('Attylia', 5, 370, 80, 4, 26, 9, 5, 1);
+	
+	Hero_AddFromLoc(103, 149, 27, 'Tank', false);
+	Hero_SetStats('Tank', 4, 60, 5, 4, 26, 8, 2, 0);
+	
+	
+	Hero_BlockOrders('Attylia', true);
+	Hero_BlockOrders('Malcolm', true);
+	Hero_BlockOrders('Tank', true);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	CatapultStats.Attack := 500;
+	CatapultStats.AttackHorse := 0;
+	CatapultStats.Defence := 2;
+	CatapultStats.HP := 6;
+	CatapultStats.MaxHP := 6;
+	CatapultStats.Speed := 12;
+	CatapultStats.Sight := 6;
+	CatapultStats.Condition := 27000;
+	CatapultStats.DamageHouse := 50;
+	CatapultStats.DamageUnits := 4;
+	CatapultStats.Ammo := 75;
+	
+	SetUpPlayerArmy;
+	
+	gTank := Hero_IDByName('Tank');
+	gAttilia := Hero_IDByName('Attylia');
+	gArrowPenetrationChance := 42;
+	
+	A.GiveWaresEx(PLAYER, wtBitin, U.MaxI(CampaignData.Mission14Bitin, 40) );
+	A.GiveWaresEx(PLAYER, wtBitinE, U.MaxI(CampaignData.Mission14BitinPlate, 40) );
+	A.GiveWaresEx(PLAYER, wtBitinArmor, 21);
+	
+	NoFog;
+	
+	A.FogCoverCircle(PLAYER, 7, 11, 20);
+	
+	LastAttackTime := 7200;
+	
+	PirateShip.Time := 37200;
+end;

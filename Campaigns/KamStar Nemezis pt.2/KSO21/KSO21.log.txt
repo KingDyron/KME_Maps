@@ -1,0 +1,116 @@
+2026.11.26 19:37:43.688   Script compile errors: 
+[Error] Unknown identifier 'I' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO21\KSO21.script' at [21:6]
+2026.11.26 19:42:21.243   Script compile errors: 
+[Error] Invalid number of parameters in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO21\KSO21.script' at [25:56]
+2026.11.26 19:42:30.311   Invalid parameter(s) passed to States.UnitAt: 104, 110
+2026.11.26 19:42:30.316   Invalid parameter(s) passed to States.UnitAt: 104, 110
+2026.11.26 19:42:30.320   Invalid parameter(s) passed to States.UnitAt: 103, 111
+2026.11.26 19:42:30.325   Invalid parameter(s) passed to States.UnitAt: 108, 109
+2026.11.26 19:42:30.342   Invalid parameter(s) passed to States.UnitAt: 108, 109
+2026.11.26 19:42:30.345   Invalid parameter(s) passed to States.UnitAt: 108, 109
+2026.11.26 19:42:30.347   Invalid parameter(s) passed to States.UnitAt: 108, 109
+2026.11.26 19:42:30.351   Invalid parameter(s) passed to States.UnitAt: 108, 109
+2026.11.26 19:42:30.361   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:30.420   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:30.519   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:30.618   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:30.718   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:30.821   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:30.918   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.019   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.118   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.218   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.319   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.418   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.519   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.620   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.718   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.819   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:31.919   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:32.018   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:32.119   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:32.219   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:41.719   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:41.819   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:41.919   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.019   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.119   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.219   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.320   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.447   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.519   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.619   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.718   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.819   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 74, Array length = 33 raised in game code called by script event handler 'OnTick''
+in method 'DIALOG_INDEXATTIME'
+
+2026.11.26 19:42:42.987   Invalid parameter(s) passed to States.UnitAt: 104, 110
+2026.11.26 19:42:42.991   Invalid parameter(s) passed to States.UnitAt: 104, 110
+2026.11.26 19:42:42.996   Invalid parameter(s) passed to States.UnitAt: 103, 111
+2026.11.26 19:42:43.001   Invalid parameter(s) passed to States.UnitAt: 108, 109
+2026.11.26 19:42:43.004   Invalid parameter(s) passed to States.UnitAt: 108, 109
+2026.11.26 19:42:43.008   Invalid parameter(s) passed to States.UnitAt: 108, 109
+2026.11.26 19:42:43.012   Invalid parameter(s) passed to States.UnitAt: 108, 109
+2026.11.26 19:42:43.016   Invalid parameter(s) passed to States.UnitAt: 108, 109

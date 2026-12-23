@@ -1,0 +1,6 @@
+2026.12.17 19:07:27.991   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN13\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN13\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN13\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN13\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN13\KSN13.script' at [87:5]

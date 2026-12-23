@@ -1,0 +1,66 @@
+2026.11.25 20:57:51.262   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:00:55.885   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:02:10.265   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:03:19.473   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:03:50.317   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:05:25.072   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:05:59.861   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:06:39.559   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:07:55.139   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:08:08.176   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:10:13.901   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:10:52.083   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:11:30.277   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:12:39.099   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:15:16.502   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:16:16.828   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.25 21:16:50.621   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.11.28 17:18:58.919   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.12.02 20:34:14.046   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.12.12 08:54:06.675   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.12.13 20:55:16.956   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+2026.12.17 18:06:02.455   Script compile hints: 
+[Hint] Variable 'GMALCOLM' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]
+[Hint] Variable 'GDYRON' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO19\KSO19.script' at [18:5]

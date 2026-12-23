@@ -1,0 +1,226 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{$DEFINE TANK}
+{$I KD_HeroAbilities.script}
+	
+var HologramsSpec :array[0..9] of record	
+		Dialog : KD_Dialog;
+		Pos : TKMPoint;
+		Dir : Integer;
+		HType : TKDHologramType;
+		HPos : TKMPoint;
+		Activated : Boolean;
+	end;
+	TankTeleportationTime : Integer;
+
+procedure BeginMessage(aID : Integer);
+var pos : TKMpoint;
+begin	
+	Pos := Hero_Pos('Tank');
+	Dialog_Loc(Pos.X, Pos.Y);
+	Dialog_SetStartTime(1);
+	Dialog_Add(HologramsSpec[aID].Dialog.ID, HologramsSpec[aID].Dialog.Duration, gTank);	
+end;
+
+procedure AttackTank;
+begin
+	A.GroupOrderAttackUnit(S.GroupAt(185, 125), gTank);
+	A.GroupOrderAttackUnit(S.GroupAt(180, 124), gTank);
+	A.GroupOrderAttackUnit(S.GroupAt(186, 121), gTank);
+end;
+
+
+procedure CheckHolograms;
+var I : Integer;
+begin
+
+	//check main
+	If TankTeleportationTime = 0 then
+		If Hero_IsCloseTo('Tank', 65, 44, 1) then
+		begin
+			Hero_WalkTo('Tank', 65, 44, 0);	
+			Dialog_Clear;
+			Dialog_Loc(65, 44);
+			Dialog_SetStartTime(1);
+			Dialog_Add(57, 227, Hero_IDByName('Tank') );
+			Dialog_Add(58, 61, Hero_IDByName('Tank') );
+			Dialog_Add(59, 109, Hero_IDByName('Tank') );
+			Dialog_Add(60, 20, Hero_IDByName('Tank') );
+			TankTeleportationTime := Dialog_EndTime;
+			Dialog_AddEmpty(20);
+			Dialog_Add(61, 43, Hero_IDByName('Tank') );
+			Dialog_SetEndMsg(75);
+		end;
+	
+	
+	
+	for I := 0 to high(HologramsSpec) do
+	If not HologramsSpec[I].Activated
+	and Hero_IsCloseTo('Tank', HologramsSpec[I].Pos.X, HologramsSpec[I].Pos.Y, 1) then 
+	begin
+		Hero_WalkTo('Tank', HologramsSpec[I].Pos.X, HologramsSpec[I].Pos.Y, HologramsSpec[I].Dir);
+		BeginMessage(I);
+		HologramsSpec[I].Activated := true;
+		If HologramsSpec[I].HType <> hthNone then
+			SpaceShip_SpawnHologram(HologramsSpec[I].HPos.X, HologramsSpec[I].HPos.Y, HologramsSpec[I].HType);
+		If I = 9 then 
+			AttackTank;
+	end;
+end;
+
+
+
+var msgShown1 : Boolean;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+		
+	If GT = Dialog_IndexAtTime(9) then 
+	begin
+		Dialog_MoveCamera(112, 108);
+		A.GroupOrderWalk(Hero_GroupIDByName('Teth2'), 112, 108, 0);
+	end;
+	If GT mod 10 = 0 then 
+		CheckHolograms;
+		
+	If GT = TankTeleportationTime then 
+	begin
+		A.FogCoverAll(PLAYER);
+		Hero_Teleport('Tank', 236, 132, 0);
+		
+		gTank := Hero_IDByName('Tank');
+		SpaceShip_DoPortalFlash(236, 132);
+		Dialog_MoveCamera(236, 132);
+	end;
+	If not msgShown1 then
+		If S.FogRevealed(PLAYER, 52, 217) 
+		or S.FogRevealed(PLAYER, 91, 166) then
+		begin
+			A.GroupOrderHalt(Hero_GroupIDByName('Tank'));
+			Dialog_Loc(S.UnitPositionX(gTank), S.UnitPositionY(gTank));
+			Dialog_SetStartTime(1);
+			Dialog_Add(67, 93, Hero_IDByName('Tank') );
+			Dialog_SetEndMsg(74);
+			msgShown1 := true;
+		end;
+end;
+
+
+procedure OnMissionStart;
+begin	
+	gAddSpaceShipArtifacts := true;
+	gShipCenter := U.KMPoint(65, 36);
+	//SpaceShip_AddKartoreptor(49, 59)
+	
+	Hero_Add(S.UnitAt(89, 37), -1, 'Tank', false);
+	Hero_SetStats('Tank', 4, 60, 5, 4, 26, 8, 2, 0);
+	gTank := Hero_IDByName('Tank');
+	
+	OverlayDialogSetup;
+	Dialog_Loc(89, 37);
+	Dialog_SetStartTime(1);
+	Dialog_Add(50, 98, Hero_IDByName('Tank') );
+	
+	
+	with HologramsSpec[0] do 
+	begin
+		Dialog := CombineDialog(51, 183, gTank );
+		Pos := U.KMPoint(69, 52);
+		Dir := 6;
+		HPos := U.KMPoint(68, 52);
+		HType := htRight;
+	end;
+	
+	
+	with HologramsSpec[1] do 
+	begin
+		Dialog := CombineDialog(52, 227, gTank );
+		Pos := U.KMPoint(41, 49);
+		Dir := 6;
+		HPos := U.KMPoint(40, 49);
+		HType := htRight;
+	end;
+	
+	with HologramsSpec[2] do 
+	begin
+		Dialog := CombineDialog(53, 225, gTank );
+		Pos := U.KMPoint(40, 32);
+		Dir := 0;
+		HPos := U.KMPoint(40, 31);
+		HType := htTop;
+	end;
+	
+	with HologramsSpec[3] do 
+	begin
+		Dialog := CombineDialog(54, 153, gTank );
+		Pos := U.KMPoint(12, 48);
+		Dir := 6;
+		HPos := U.KMPoint(11, 48);
+		HType := htRight;
+	end;
+	
+	with HologramsSpec[4] do 
+	begin
+		Dialog := CombineDialog(55, 128, gTank );
+		Pos := U.KMPoint(47, 27);
+		Dir := 6;
+		HPos := U.KMPoint(46, 27);
+		HType := htRight;
+	end;
+	
+	with HologramsSpec[5] do 
+	begin
+		Dialog := CombineDialog(70, 128, gTank );
+		Pos := U.KMPoint(83, 27);
+		Dir := 2;
+		HPos := U.KMPoint(84, 27);
+		HType := htLeft;
+	end;
+	with HologramsSpec[6] do 
+	begin
+		Dialog := CombineDialog(72, 120, gTank );
+		Pos := U.KMPoint(59, 16);
+		Dir := 0;
+		HPos := U.KMPoint(59, 15);
+		HType := htTop;
+	end;
+	with HologramsSpec[7] do 
+	begin
+		Dialog := CombineDialog(73, 120, gTank );
+		Pos := U.KMPoint(71, 16);
+		Dir := 0;
+		HPos := U.KMPoint(71, 15);
+		HType := htTop;
+	end;
+	with HologramsSpec[8] do 
+	begin
+		Dialog := CombineDialog(56, 80, gTank );
+		Pos := U.KMPoint(97, 41);
+		Dir := 2;
+		HPos := U.KMPoint(71, 15);
+		HType := hthNone;
+	end;
+	
+	with HologramsSpec[9] do 
+	begin
+		Dialog := CombineDialog(62, 60, S.UnitAt(202, 128) );
+		Pos := U.KMPoint(209, 128);
+		Dir := 6;
+		HPos := U.KMPoint(71, 15);
+		HType := hthNone;
+	end;
+	gTankTransformationTime := -1800;
+end;

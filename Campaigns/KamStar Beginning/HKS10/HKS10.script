@@ -82,7 +82,7 @@ begin
 	
 	Hero_AddFromLoc(21, 37, 5, 'Tyrio', false);
 	Hero_AddFromLoc(22, 39, 6, 'Tamaio', false);
-	Hero_SetStats('Tyrio', 5, 145, 0, 3, 24, 9, 7, 1);
+	Hero_SetStats('Tyrio', 5, 145, 0, 3, 36, 9, 7, 1);
 	Hero_SetStats('Tamaio', 15, 190, 0, 7, 24, 0, 7, 4);
 	
 	OverlayDialogSetup;	

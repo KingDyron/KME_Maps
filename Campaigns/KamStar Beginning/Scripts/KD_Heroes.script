@@ -197,7 +197,8 @@ begin
 		end else
 		If aID = gHero[I].ControlHintID then 
 		begin
-			A.ShowMsg(PLAYER, IntToMsg(gHero[I].InfoID));
+			If gHero[I].InfoID >= 0 then
+				A.ShowMsg(PLAYER, IntToMsg(gHero[I].InfoID));
 			Exit;
 		end;
 				

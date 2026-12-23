@@ -1,0 +1,110 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+	
+var gGiant : Integer;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	If GT = 800 then
+		A.UnitKill(gGiant, false);
+	If GT = 2 then 
+		A.CinematicPanTo(PLAYER, 62, 45, 500);
+		
+	If GT = 810 then 
+	begin
+		A.CinematicPanTo(PLAYER, 45, 31, 100);
+		Hero_WalkTo('Malcolm', 77, 25, 4)
+	end;
+	If GT = 910 then 
+		A.CinematicPanTo(PLAYER, 50, 15, 200);
+	If GT = 1110 then 
+		A.CinematicPanTo(PLAYER, 71, 14, 200);
+	If GT = 1310 then 
+		A.CinematicPanTo(PLAYER, 75, 24, 100);
+	
+	
+	If GT = Dialog_IndexAtTime(22) then 
+		A.UnitDirectionSet(Hero_IDByName('Dyron'), 1)
+	else
+	If GT = Dialog_IndexAtTime(22) + 2 then 
+		A.UnitDirectionSet(Hero_IDByName('Dyron'), 2)
+	else
+	If GT = Dialog_IndexAtTime(22) + 4 then 
+		A.UnitDirectionSet(Hero_IDByName('Dyron'), 3)
+	else
+	If GT = Dialog_IndexAtTime(22) + 6 then 
+		A.UnitDirectionSet(Hero_IDByName('Dyron'), 4);
+		
+	If GT = Dialog_IndexAtTime(29) then 
+		A.UnitDirectionSet(Hero_IDByName('Dyron'), 0);
+end;
+
+
+procedure OnMissionStart;
+begin	
+	Hero_AddFromLoc(9, 45, -1, 'Malcolm', false);	
+	Hero_AddFromLoc(77, 28, -1, 'Dyron', false);	
+	gGiant := S.UnitAt(3, 48);
+	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(9, 45);		
+	Dialog_Add(50, 48, Hero_IDByName('Malcolm') );
+	Dialog_Add(51, 20, Hero_IDByName('Malcolm') );
+	Dialog_AddEmpty(250);
+	Dialog_Add(52, 34, Hero_IDByName('Malcolm') );
+	Dialog_AddEmpty(450);
+	Dialog_Add(53, 32, Hero_IDByName('Malcolm') );
+	Dialog_Add(54, 36, Hero_IDByName('Malcolm') );
+	Dialog_Add(55, 78, Hero_IDByName('Malcolm') );
+	Dialog_AddEmpty(450);
+	Dialog_Add(56, 47, Hero_IDByName('Malcolm') );
+	Dialog_AddEmpty(100);
+	Dialog_Add(57, 45, Hero_IDByName('Malcolm') );
+	Dialog_Add(58, 62, Hero_IDByName('Dyron') );
+	Dialog_Add(59, 50, Hero_IDByName('Malcolm') );
+	Dialog_Add(60, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(61, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(62, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(63, 113, Hero_IDByName('Malcolm') );
+	Dialog_Add(64, 43, Hero_IDByName('Malcolm') );
+	Dialog_Add(65, 43, Hero_IDByName('Dyron') );
+	Dialog_Add(66, 60, Hero_IDByName('Malcolm') );//20
+	Dialog_Add(67, 42, Hero_IDByName('Malcolm') );
+	Dialog_Add(68, 21, Hero_IDByName('Dyron') );
+	Dialog_Add(69, 42, Hero_IDByName('Malcolm') );
+	Dialog_Add(70, 109, Hero_IDByName('Dyron') );
+	Dialog_Add(71, 31, Hero_IDByName('Malcolm') );
+	Dialog_Add(72, 106, Hero_IDByName('Malcolm') );
+	Dialog_Add(73, 38, Hero_IDByName('Malcolm') );
+	Dialog_Add(74, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(75, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(76, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(77, 42, Hero_IDByName('Malcolm') );
+	Dialog_SetVictoryAfter;
+	
+	A.WatchTowerRangeSet(S.HouseAt(70, 53), 0, 9);//Sets tower range
+	A.WatchTowerCyclesSet(S.HouseAt(70, 53), 1);//Sets the delay of throwing stone/bolts from the tower
+	
+	A.WatchTowerRangeSet(S.HouseAt(72, 45), 0, 9);//Sets tower range
+	A.WatchTowerCyclesSet(S.HouseAt(72, 45), 1);//Sets the delay of throwing stone/bolts from the tower
+end;

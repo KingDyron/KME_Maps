@@ -1,0 +1,295 @@
+const	
+	PLAYER = 12;
+var GT : Cardinal;
+{$I KD_Animation.script}
+{$I KD_SpaceShip.script}
+{$I KD_Dialog.script}
+{$I KD_Utils.script}
+
+
+type TKDTextFadeType = (tftNone, tftIn, tftOut);
+	TKDFadeText = record
+		StartTime : Cardinal;
+		FadeType : TKDTextFadeType;
+		Duration : Integer;
+	end;
+	TKDRevealArea = record
+		X1, Y1, X2, Y2 : Integer;
+		MX1, MY1, MX2, MY2 : Integer;
+	end;
+	
+var FadeText : TKDFadeText;
+	Area : array[0..11] of TKDRevealArea;
+	gMalcolm, gDyron : Integer;
+	FadeMap : TKDFadeText;
+	NightTime : array of Single;
+
+procedure SetTextFadeOutEffect(aDuration : Integer);
+begin
+	FadeText.StartTime := GT;
+	FadeText.Duration := aDuration;
+	FadeText.FadeType := tftOut;	
+	A.OverlayTextSetFontColor(PLAYER, $FFFFFFFF);	
+end;
+
+procedure SetTextFadeInEffect(aDuration : Integer);
+begin
+	FadeText.StartTime := GT;
+	FadeText.Duration := aDuration;
+	FadeText.FadeType := tftIn;	
+	A.OverlayTextSetFontColor(PLAYER, $00FFFFFF);	
+end;
+
+procedure UpdateFadeEffect;
+var delta : Integer;
+	factor : Integer;
+	alpha : Cardinal;
+	col : Cardinal;
+begin
+	If FadeText.FadeType = tftNone then 
+		Exit;
+		
+	delta := GT - FadeText.StartTime;
+	
+	factor := delta * 255 div FadeText.Duration;
+	
+	If factor >= 255 then 
+	begin
+		If FadeText.FadeType = tftIn then
+			A.OverlayTextSetFontColor(PLAYER, $FFFFFFFF)
+		else
+			A.OverlayTextSetFontColor(PLAYER, $00FFFFFF);		
+		FadeText.FadeType := tftNone;
+	end else
+	If factor > 0 then 
+	begin
+	
+		alpha := U.EnsureRangeI(factor, 1, 255);
+		if FadeText.FadeType = tftOut then
+			alpha := 255 - alpha;
+		
+		col := (alpha shl 24) or $00FFFFFF;
+		A.OverlayTextSetFontColor(PLAYER, col);		
+	end;
+	
+end;
+
+//5 = night
+//7.5 = light
+procedure SetMapFadeOutEffect(aDuration : Integer);
+begin
+	FadeMap.StartTime := GT;
+	FadeMap.Duration := aDuration;
+	FadeMap.FadeType := tftOut;	
+	A.MapSetMinNightDarkness(1);	
+end;
+
+procedure SetMapFadeInEffect(aDuration : Integer);
+begin
+	FadeMap.StartTime := GT;
+	FadeMap.Duration := aDuration;
+	FadeMap.FadeType := tftIn;	
+	A.MapSetMinNightDarkness(0);
+end;
+
+procedure UpdateMapFadeEffect;
+var delta : Integer;
+	factor : Integer;
+	night : Single;
+begin
+	If FadeMap.FadeType = tftNone then 
+		Exit;
+	delta := GT - FadeMap.StartTime;
+	factor := delta * 101 div FadeMap.Duration;
+	
+	If factor >= 100 then 
+	begin
+		If FadeMap.FadeType = tftIn then 
+			A.MapSetMinNightDarkness(1)	
+		else
+			A.MapSetMinNightDarkness(0);	
+		
+	
+		FadeMap.FadeType := tftNone;
+	end else
+	begin
+		If FadeMap.FadeType = tftIn then 
+			A.MapSetMinNightDarkness(NightTime[factor])	
+		else
+			A.MapSetMinNightDarkness(NightTime[101 - factor]);
+	end;
+
+	
+end;
+
+procedure RevealArea(aID, aDuration : Integer);
+begin
+	CoverAll;
+	RevealRect(Area[aID].X1 + 1, Area[aID].Y1 + 1, Area[aID].X2 - 1, Area[aID].Y2 - 1);
+	A.CinematicPanTo(PLAYER, Area[aID].MX1, Area[aID].MY1, 0);
+	A.CinematicPanTo(PLAYER, Area[aID].MX2, Area[aID].MY2, aDuration);
+	SetMapFadeInEffect(aDuration div 10 + 10);
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	UpdateFadeEffect;	
+	UpdateMapFadeEffect;	
+		
+{
+21
+34
+46
+54
+68
+78
+86
+95
+105
+112
+}
+
+		
+	If GT = 40 then
+		RevealArea(0, 170);
+	If GT = 190 then
+		SetMapFadeOutEffect(20);
+	If GT = 210 then
+		RevealArea(1, 130);
+	
+	If GT = 320 then
+		SetMapFadeOutEffect(20);
+		
+	If GT = 340 then
+		RevealArea(2, 120);
+	
+	If GT = 440 then
+		SetMapFadeOutEffect(20);
+	If GT = 460 then
+		RevealArea(3, 80);
+	
+	If GT = 520 then
+		SetMapFadeOutEffect(20);
+	If GT = 540 then
+		RevealArea(4, 140);
+	If GT = 660 then
+		SetMapFadeOutEffect(20);
+	If GT = 680 then
+		RevealArea(5, 100);
+	If GT = 760 then
+		SetMapFadeOutEffect(20);
+	If GT = 780 then
+		RevealArea(6, 80);
+	If GT = 840 then
+		SetMapFadeOutEffect(20);
+	If GT = 860 then
+		RevealArea(7, 90);
+	If GT = 930 then
+		SetMapFadeOutEffect(20);
+	If GT = 950 then
+		RevealArea(8, 100);
+	If GT = 1030 then
+		SetMapFadeOutEffect(20);
+	If GT = 1050 then
+		RevealArea(9, 120);
+	If GT = 1130 then
+		SpaceShip_DoPortalFlash(gShipCenter.X, gShipCenter.Y);
+	If GT = 1133 then
+		A.GiveGroup(0, 53, gShipCenter.X, gShipCenter.Y, 4, 1, 1);
+	If GT = 1150 then
+		SetMapFadeOutEffect(20);
+	If GT = 1170 then
+		RevealArea(10, 200);
+		
+	If GT = 1330 then
+		SetMapFadeOutEffect(30);
+	If GT = 1370 then
+		CoverAll;
+	//valtaria
+	If GT = 1395 then
+	begin
+		RevealArea(11, 240);
+		Animation_AddFull(gMalcolm, 47, 26, 2, 2, adInstant);
+		Animation_AddFull(gDyron, 48, 26, 6, 2, adInstant);
+	end;
+	
+	
+	
+	
+	//final
+	
+	If GT = 1505 then
+		SetMapFadeOutEffect(30);
+	If GT = 1505 then
+		SetTextFadeOutEffect(30);
+	If GT = 1535 then 
+	begin
+		CoverAll;
+		A.CinematicPanTo(PLAYER, 128, 128, 0);
+	end;
+		
+	If GT = 1555 then 
+	begin
+		A.OverlayTextSet(PLAYER, '<$51>');	
+		SetTextFadeInEffect(16);
+		A.OverlayTextSetScrollSpeed(PLAYER, 999);		
+	end;	
+	
+	
+	If GT = 1660 then 
+		SetTextFadeOutEffect(16);
+	If GT = 1675 then 
+		A.OverlayTextSet(PLAYER, '');	
+	If GT = 1676 then 
+		A.PlayerWin([PLAYER], true);
+	
+end;
+
+procedure OnMissionStart;
+var I : Integer;
+	DP : TKMDefencePositionInfo;
+begin
+	A.CinematicStart(PLAYER);
+	A.OverlayTextSetAlignToCenter(PLAYER, true);
+	A.OverlayTextSetWordWrap(PLAYER, false);
+	A.OverlayTextSetAddBevel(PLAYER, true);
+	A.OverlayTextSetFont(PLAYER, fntGrey);
+	A.OverlayTextSet(PLAYER, '<$50>');
+	A.OverlayTextSetScroll(PLAYER, true);
+	A.OverlayTextSetScrollSpeed(PLAYER, 3.8);
+	gDialog.Player := PLAYER;
+	A.PlayOGGFadeMusic(PLAYER, 'Victory', 1);
+	A.GameSpeedChangeAllowed(false);
+	
+	NoFog;
+	CoverAll;
+	gAddSpaceShipArtifacts := true;
+	gShipCenter := U.KMPoint(37, 197);
+	
+	for I := 0 to high(Area) do
+	begin
+		DP := S.AIDefencePositionGetByIndex(PLAYER, I * 4 + 0);
+		Area[I].X1 := DP.X;
+		Area[I].Y1 := DP.Y;
+		DP := S.AIDefencePositionGetByIndex(PLAYER, I * 4 + 1);
+		Area[I].X2 := DP.X;
+		Area[I].Y2 := DP.Y;
+		DP := S.AIDefencePositionGetByIndex(PLAYER, I * 4 + 2);
+		Area[I].MX1 := DP.X;
+		Area[I].MY1 := DP.Y;
+		DP := S.AIDefencePositionGetByIndex(PLAYER, I * 4 + 3);
+		Area[I].MX2 := DP.X;
+		Area[I].MY2 := DP.Y;
+	end;
+	
+	gMalcolm := S.UnitAt(44, 25);
+	gDyron := S.UnitAt(51, 27);
+	A.MapSetNightTime(11);
+	A.MapSetMinNightDarkness(0);
+//5 = night
+//7.5 = light
+	SetLength(NightTime, 101);
+	for I := 0 to 100 do
+		NightTime[I] := 0.02 * I;
+end;

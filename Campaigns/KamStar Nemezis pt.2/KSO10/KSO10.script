@@ -1,0 +1,186 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+var gDyron, gTristian, gItis, gMalcolm, gHarion, gAttylia : Integer;
+	gShips : array of Integer;
+	ShipsSentBack : Boolean;
+	
+
+procedure OnTick;
+var G, I : integer;
+	P : TKMPoint;
+begin
+	GT := S.GameTime;
+	
+	
+	If GT = Dialog_IndexAtTime(8) then 
+	begin
+		SetLength(gShips, 8);
+		gShips[0] := A.GiveGroup(0, 47, 55, 55, 0, 1, 1); A.GroupOrderWalk(gShips[0], 56, 49, 0);
+		gShips[1] := A.GiveGroup(0, 59, 26, 55, 0, 1, 1); A.GroupOrderWalk(gShips[1], 27, 43, 0);
+		gShips[2] := A.GiveGroup(0, 47, 19, 55, 0, 1, 1); A.GroupOrderWalk(gShips[2], 17, 44, 7);
+		gShips[3] := A.GiveGroup(0, 47, 12, 55, 0, 1, 1); A.GroupOrderWalk(gShips[3], 11, 47, 0);
+		
+		gShips[4] := A.GiveGroup(0, 47, 6, 55, 0, 1, 1); A.GroupOrderWalk(gShips[4], 5, 49, 0);
+		
+		gShips[5] := A.GiveGroup(0, 47, 34, 55, 0, 1, 1); A.GroupOrderWalk(gShips[5], 38, 45, 1);
+		
+		gShips[6] := A.GiveGroup(0, 47, 42, 55, 0, 1, 1); A.GroupOrderWalk(gShips[6], 45, 48, 0);
+		gShips[7] := A.GiveGroup(0, 47, 49, 55, 0, 1, 1); A.GroupOrderWalk(gShips[7], 50, 49, 0);
+	end;
+	If GT = Dialog_IndexAtTime(8) + 80 then
+	begin
+		A.GiveGroup(0, 16, 4, 46, 0, 9, 3);
+		A.GiveGroup(0, 16, 45, 45, 0, 9, 3);
+		A.GiveGroup(0, 16, 50, 46, 0, 9, 3);
+		A.GiveGroup(0, 16, 56, 46, 0, 9, 3);
+	end;
+	
+	If GT = Dialog_IndexAtTime(8) + 130 then
+	begin
+		A.GiveGroup(0, 16, 38, 42, 0, 9, 3);
+		A.GiveGroup(0, 16, 10, 44, 0, 9, 3);
+	end;
+	
+	If GT = Dialog_IndexAtTime(8) + 150 then
+		A.GiveGroup(0, 16, 17, 41, 0, 9, 3);
+		
+	If GT = Dialog_IndexAtTime(8) + 170 then
+	begin
+		G := A.GiveGroup(0, 16, 28, 41, 0, 1, 1); A.GroupOrderWalk(G, 29, 38, 0);
+		gTristian := S.GroupMember(G, 0);
+		Dialog_ReplaceUnit(1, gTristian);
+	end;
+	If GT = Dialog_IndexAtTime(8) + 190 then
+	begin
+		G := A.GiveGroup(0, 16, 27, 41, 0, 1, 1); A.GroupOrderWalk(G, 27, 36, 0);
+		gItis := S.GroupMember(G, 0);
+		Dialog_ReplaceUnit(2, gItis);
+	end;
+	
+	If GT = Dialog_IndexAtTime(39) then
+	begin
+		Animation_AddFull(gItis, 27, 41, 4, 2, adInstant);
+		Animation_AddFull(gTristian, 28, 41, 4, 2, adInstant);
+	end;
+	
+	If GT = Dialog_IndexAtTime(39) + 20 then
+		A.GroupKillAll(S.GroupAt(17, 41), true);
+	If GT = Dialog_IndexAtTime(39) + 25 then
+		A.GroupKillAll(S.GroupAt(38, 42), true);
+	If GT = Dialog_IndexAtTime(39) + 30 then
+		A.GroupKillAll(S.GroupAt(10, 44), true);
+	If GT = Dialog_IndexAtTime(39) + 40 then
+		A.GroupKillAll(S.GroupAt(45, 45), true);
+	If GT = Dialog_IndexAtTime(39) + 50 then
+		A.GroupKillAll(S.GroupAt(50, 46), true);
+	If GT = Dialog_IndexAtTime(39) + 55 then
+		A.GroupKillAll(S.GroupAt(56, 46), true);
+	If GT = Dialog_IndexAtTime(39) + 60 then
+		A.GroupKillAll(S.GroupAt(4, 46), true);
+		
+	If GT = Dialog_IndexAtTime(39) + 60 then
+		A.UnitKill(gItis, true);
+	If GT = Dialog_IndexAtTime(39) + 70 then
+		A.UnitKill(gTristian, true);
+	If GT = Dialog_IndexAtTime(39) + 90 then
+	begin
+		for I := 0 to high(gShips) do 
+		begin
+			P := GroupPosition(gShips[I]);
+			A.GroupOrderWalk(gShips[I], P.X, 55, 4);
+		end;
+		ShipsSentBack := true;
+	end;
+	
+	If GT mod 10 = 0 then 	
+		If ShipsSentBack then
+			for I := 0 to high(gShips) do 
+				If S.GroupIdle(gShips[I]) then 
+					A.GroupKillAll(gShips[I], true);
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gDyron := S.UnitAt(37, 10);
+	gMalcolm := S.UnitAt(38, 10);
+	gHarion := S.UnitAt(26, 22);
+	gAttylia := S.UnitAt(27, 22);
+	//gTristian := S.UnitAt(46, 7);
+	//gItis := S.UnitAt(47, 5);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(27, 36);
+	Dialog_Add(50, 20, gHarion );
+	Dialog_Add(51, 44, gAttylia );
+	Dialog_Add(52, 31, gHarion );
+	Dialog_Add(53, 35, gAttylia );
+	Dialog_AddEmpty(90);
+	Dialog_Add(54, 20, gMalcolm );
+	Dialog_Add(55, 20, gAttylia );
+	Dialog_Add(56, 20, gDyron );
+	Dialog_Add(57, 45, gMalcolm );
+	Dialog_Add(58, 20, gHarion );
+	Dialog_AddEmpty(100 );
+	Dialog_Add(59, 33, 1 );
+	Dialog_Add(60, 24, 2 );
+	Dialog_Add(61, 42, gMalcolm );
+	Dialog_Add(62, 38, 2 );
+	Dialog_Add(63, 21, gDyron );
+	Dialog_Add(64, 27, 2 );
+	Dialog_Add(65, 20, gAttylia );
+	Dialog_Add(66, 50, 2 );
+	Dialog_Add(67, 27, gDyron );
+	Dialog_Add(68, 43, gHarion );
+	Dialog_Add(69, 57, 2 );
+	Dialog_Add(70, 22, gDyron );
+	Dialog_Add(71, 55, gHarion );
+	Dialog_Add(72, 22, gHarion );
+	Dialog_Add(73, 41, 2 );
+	Dialog_Add(74, 20, gMalcolm );
+	Dialog_Add(75, 40, gHarion );
+	Dialog_Add(76, 36, 2 );
+	Dialog_Add(77, 32, gDyron );
+	Dialog_Add(78, 47, gHarion );
+	Dialog_Add(79, 81, 2 );
+	Dialog_Add(80, 36, gHarion );
+	Dialog_Add(81, 48, gMalcolm );
+	Dialog_Add(82, 90, 2 );
+	Dialog_Add(83, 90, gHarion );
+	Dialog_Add(84, 48, 2 );
+	Dialog_Add(85, 36, 2 );
+	Dialog_Add(86, 33, gHarion );
+	Dialog_Add(87, 74, 2 );
+	Dialog_Add(88, 23, gDyron );
+	Dialog_Add(89, 29, gHarion );
+	Dialog_Add(90, 50, gDyron );
+	Dialog_Add(91, 20, gDyron );
+	Dialog_Add(92, 20, gMalcolm );
+	Dialog_Add(93, 22, gAttylia );
+	Dialog_Add(94, 41, gHarion );
+
+
+	Dialog_SetVictoryAfter;
+	
+	
+	
+	
+	NoFog;
+	A.FogRevealAll(PLAYER);
+end;

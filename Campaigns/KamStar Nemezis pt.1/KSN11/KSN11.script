@@ -1,0 +1,56 @@
+﻿const	
+	PLAYER = 0;
+var GT : Cardinal;
+	DialogEnd : Integer;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+	
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT mod 10 = 0 then 
+	begin
+		Hero_WalkTo('Alan', 43, 29, 6);
+		Hero_WalkTo('Drein', 38, 29, 2);
+	end;
+	If GT = DialogEnd then 
+		A.PlayerWin([PLAYER], true);
+end;
+
+
+procedure OnMissionStart;
+begin
+	Hero_AddFromLoc(22, 29, -1, 'Drein', false);
+	Hero_AddFromLoc(62, 29, -1, 'Alan', false);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(40, 29);
+	Dialog_Add(50, 20, Hero_IDByName('Alan') );
+	Dialog_Add(51, 20, Hero_IDByName('Drein') );
+	Dialog_Add(52, 56, Hero_IDByName('Alan') );
+	Dialog_Add(53, 129, Hero_IDByName('Drein') );
+	Dialog_Add(54, 24, Hero_IDByName('Alan') );
+	Dialog_Add(55, 85, Hero_IDByName('Drein') );
+	Dialog_Add(56, 77, Hero_IDByName('Alan') );
+	Dialog_Add(57, 72, Hero_IDByName('Drein') );
+	Dialog_Add(58, 50, Hero_IDByName('Alan') );
+	Dialog_Add(59, 39, Hero_IDByName('Drein') );
+	Dialog_Add(60, 95, Hero_IDByName('Alan') );
+	Dialog_Add(61, 48, Hero_IDByName('Drein') );
+	DialogEnd := Dialog_EndTime;
+end;

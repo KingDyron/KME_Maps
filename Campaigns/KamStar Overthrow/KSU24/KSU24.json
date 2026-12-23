@@ -2,6 +2,7 @@
 	"SmallDescLIBX" : -1, 
 	"BigDescLibx" : -1, 
 	"NameLIBX" : -1, 
+	"CanContinue" : true, 
 	"IsCoop" : false, 
 	"IsSpecial" : false, 
 	"IsRMG" : false, 
@@ -13,9 +14,9 @@
 	"Weather": 
 	{
 		"Enabled" : false, 
-		"NightTime" : 0, 
+		"NightTime" : 14, 
 		"NightSpeed" : 0, 
-		"DynamicLight" : false, 
+		"DynamicLight" : true, 
 		"DynamicShadow" : false
 	}
 }

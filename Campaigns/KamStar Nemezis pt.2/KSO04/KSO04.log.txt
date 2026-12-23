@@ -1,0 +1,10 @@
+2026.11.21 16:45:10.254   Script compile errors: 
+[Error] Unknown identifier 'I' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO04\KSO04.script' at [75:6]
+2026.11.21 16:45:18.468   Invalid parameter(s) passed to Actions.OverlayTextSetMaxWidth: 5, 800
+2026.11.21 16:45:18.472   Invalid parameter(s) passed to Actions.OverlayTextSetAlignToCenter: 5, 0
+2026.11.21 16:45:18.475   Invalid parameter(s) passed to Actions.OverlayTextSetAddBevel: 5, -1
+2026.11.21 16:45:18.479   Invalid parameter(s) passed to Actions.OverlayTextSetFromBottom: 5, -1
+2026.11.21 16:45:18.483   Invalid parameter(s) passed to Actions.OverlayTextSetWordWrap: 5, -1
+2026.11.21 16:45:18.487   Invalid parameter(s) passed to Actions.CinematicStart: 5
+2026.11.21 16:45:26.088   Invalid parameter(s) passed to Actions.CinematicStart: 5
+2026.11.21 16:45:26.094   Invalid parameter(s) passed to Actions.OverlayTextSet: <$50>: 5, <$50>

@@ -1,0 +1,58 @@
+const	
+	PLAYER = 6;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If S.StatArmyCount(PLAYER) >= 200 then 
+		A.PlayerWin([PLAYER], true);
+end;
+
+
+procedure OnMissionStart;
+begin	
+	Hero_AddFromLoc(39, 27, -1, 'Harion', false);	
+	Hero_AddFromLoc(40, 29, -1, 'Attylia', false);	
+	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(43, 25);		
+	Dialog_Add(50, 76, Hero_IDByName('Harion') );
+	Dialog_Add(51, 62, Hero_IDByName('Attylia') );
+	Dialog_Add(52, 46, Hero_IDByName('Harion') );
+	Dialog_Add(53, 20, Hero_IDByName('Attylia') );
+	Dialog_Add(54, 95, Hero_IDByName('Harion') );
+	Dialog_Add(55, 41, Hero_IDByName('Attylia') );
+	Dialog_Add(56, 61, Hero_IDByName('Harion') );
+	Dialog_Add(57, 20, Hero_IDByName('Attylia') );
+	Dialog_Add(58, 46, Hero_IDByName('Harion') );
+	Dialog_SetEndMsg(59);
+end;
+
+procedure OnPlayerVictory(aPlayer : Integer);
+var I : Integer;
+begin	
+	CampaignData.Mission18ArmySaved := true;
+	for I := 14 to 81 do 
+		If not (I in [30, 31, 32, 33, 34, 35, 36, 37, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]) then
+			CampaignData.Mission18Army[I] := S.StatUnitTypeCount(PLAYER, I);
+end;

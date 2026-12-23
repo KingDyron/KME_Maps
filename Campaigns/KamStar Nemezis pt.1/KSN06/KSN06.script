@@ -1,0 +1,88 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	dialogEnd : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+	
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT = 2 then 	
+		A.CinematicPanTo(PLAYER, 194, 206, 120);
+	If GT = dialogEnd then 
+		A.PlayerWin([PLAYER], true);
+		
+	If GT = Dialog_IndexAtTime(9) then 
+	begin
+		Dialog_MoveCamera(112, 100);
+		A.GroupOrderWalk(Hero_GroupIDByName('Teth2'), 112, 108, 0);
+	end;
+end;
+
+procedure OnMissionStart;
+begin	
+	Hero_Add(S.UnitAt(195, 226), -1, 'Teth', true);
+	Hero_Add(S.UnitAt(195, 186), -1, 'Alan', true);
+	Hero_Add(S.UnitAt(113, 115), -1, 'Teth2', true);
+	Hero_Add(S.UnitAt(111, 97), -1, 'Alan2', true);
+	
+	OverlayDialogSetup;
+	A.CinematicStart(PLAYER);
+	Dialog_Loc(195, 222);
+	Dialog_SetStartTime(1);
+	
+	Dialog_Add(50, 29, Hero_IDByName('Teth') );
+	Dialog_Add(51, 94, Hero_IDByName('Alan') );
+	Dialog_Add(52, 38, Hero_IDByName('Teth') );
+	Dialog_Add(53, 24, Hero_IDByName('Alan') );
+	Dialog_Add(54, 42, Hero_IDByName('Teth') );
+	Dialog_Add(55, 20, Hero_IDByName('Alan') );
+	Dialog_Add(86, 34, Hero_IDByName('Teth') );
+	Dialog_Add(87, 27, Hero_IDByName('Alan') );
+	Dialog_Add(88, 48, Hero_IDByName('Teth') );
+	
+	Dialog_Add(56, 72, Hero_IDByName('Teth2') );
+	Dialog_Add(57, 29, Hero_IDByName('Teth2') );
+	Dialog_Add(58, 24, Hero_IDByName('Alan2') );
+	Dialog_Add(59, 40, Hero_IDByName('Teth2') );
+	Dialog_Add(60, 27, Hero_IDByName('Alan2') );
+	Dialog_Add(61, 46, Hero_IDByName('Teth2') );
+	Dialog_Add(62, 20, Hero_IDByName('Alan2') );
+	Dialog_Add(63, 61, Hero_IDByName('Teth2') );
+	Dialog_Add(64, 48, Hero_IDByName('Alan2') );
+	Dialog_Add(65, 27, Hero_IDByName('Teth2') );
+	Dialog_Add(66, 43, Hero_IDByName('Alan2') );
+	Dialog_Add(67, 57, Hero_IDByName('Teth2') );
+	Dialog_Add(68, 46, Hero_IDByName('Teth2') );
+	Dialog_Add(69, 28, Hero_IDByName('Alan2') );
+	Dialog_Add(70, 75, Hero_IDByName('Teth2') );
+	Dialog_Add(71, 20, Hero_IDByName('Alan2') );
+	Dialog_Add(72, 34, Hero_IDByName('Teth2') );
+	Dialog_Add(73, 52, Hero_IDByName('Alan2') );
+	Dialog_Add(74, 74, Hero_IDByName('Teth2') );
+	Dialog_Add(75, 43, Hero_IDByName('Alan2') );
+	Dialog_Add(76, 29, Hero_IDByName('Teth2') );
+	Dialog_Add(77, 56, Hero_IDByName('Alan2') );
+	Dialog_Add(78, 49, Hero_IDByName('Teth2') );
+	Dialog_Add(79, 40, Hero_IDByName('Alan2') );
+	Dialog_Add(80, 60, Hero_IDByName('Teth2') );
+	Dialog_Add(81, 87, Hero_IDByName('Alan2') );
+	Dialog_Add(82, 20, Hero_IDByName('Teth2') );
+	Dialog_Add(83, 30, Hero_IDByName('Alan2') );
+	Dialog_Add(84, 89, Hero_IDByName('Teth2') );
+	Dialog_Add(85, 45, Hero_IDByName('Teth2') );
+	dialogEnd := Dialog_EndTime;
+
+	
+end;

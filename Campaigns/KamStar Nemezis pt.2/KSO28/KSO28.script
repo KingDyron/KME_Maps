@@ -1,0 +1,135 @@
+const	
+	PLAYER = 1;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$DEFINE DYRON}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+type TKDGroupToSpawn = record
+		aType, Count, Columns : Integer;
+	end;
+	
+var Spawners : array of record
+		X, Y, Dir : Integer;
+		Pace, Last : Integer;
+	end;
+	
+var LastSpawned, GroupsToSpawnCount : Integer;
+	GroupsToSpawn : array of TKDGroupToSpawn;
+
+
+procedure AddGroupToSpawn(aType, aCount, aMax : integer);
+var C, K : Integer;
+begin
+	C := aCount;
+	while C > 0 do 
+	begin
+		K := U.MinI(C, aMax);
+		C := C - K;
+		
+		If GroupsToSpawnCount >= length(GroupsToSpawn) then 
+			SetLength(GroupsToSpawn, GroupsToSpawnCount + 16);
+		
+		GroupsToSpawn[GroupsToSpawnCount].aType := aType;
+		GroupsToSpawn[GroupsToSpawnCount].Count := K;
+		GroupsToSpawn[GroupsToSpawnCount].Columns := Round(U.Power(K, 0.5)) + 1;
+		Inc(GroupsToSpawnCount);
+	end;
+end;
+
+procedure ShuffleGroups;
+var I, R : integer;
+	tmp : TKDGroupToSpawn;
+begin
+	for I := GroupsToSpawnCount - 1 downto 0 do
+	begin
+		R := S.KaMRandomI(I);
+		tmp := GroupsToSpawn[I];
+		GroupsToSpawn[I] := GroupsToSpawn[R];
+		GroupsToSpawn[R] := tmp;
+	end;
+		
+end;
+
+procedure SetUpSpawners;
+var I : Integer;
+	DP : TKMDefencePositionInfo;
+begin
+	SetLength(Spawners, S.StatAIDefencePositionsCount(0));
+	
+	for I := 0 to high(Spawners) do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(0, I);
+		
+		Spawners[I].X := DP.X;
+		Spawners[I].Y := DP.Y;
+		Spawners[I].Dir := Byte(DP.Dir) - 1;
+		Spawners[I].Pace := S.KaMRandomI(100) * 10 + 400;
+		Spawners[I].Last := Spawners[I].Pace;
+	end;
+
+
+	A.AIDefencePositionRemoveAll(0);
+end;
+
+procedure CheckArmy;
+var I, J : Integer;
+	G : integer;	
+begin
+	If LastSpawned >= GroupsToSpawnCount then 
+	begin
+		If S.StatArmyCount(0) <= 2 then 	
+			A.PlayerWin([PLAYER], true);
+		Exit;
+	end;
+	for I := 0 to high(Spawners) do 
+	with Spawners[I] do
+		If GT >= Last then 		
+		begin
+			G := A.GiveGroup(0, GroupsToSpawn[LastSpawned].aType, X, Y, Dir, GroupsToSpawn[LastSpawned].Count, GroupsToSpawn[LastSpawned].Columns);			
+			Inc(LastSpawned);
+			Last := GT + Pace;
+			If LastSpawned >= GroupsToSpawnCount then 
+				Exit;
+		end;
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+	If GT mod 10 = 0 then 
+		CheckArmy;
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	
+	LastSpawned := 0;
+	GroupsToSpawnCount := 0;
+	AddGroupToSpawn(39, 30, S.KaMRandomI(8) + 4);
+	AddGroupToSpawn(39, 30, S.KaMRandomI(12) + 4);
+	AddGroupToSpawn(39, 30, S.KaMRandomI(10) + 5);
+	AddGroupToSpawn(40, 3, 1);
+	
+	ShuffleGroups;
+	
+	SetUpSpawners;
+	SendMsg(50);
+	
+end;

@@ -1,3 +1,15 @@
 2026.04.08 20:32:52.109   Script compile hints: 
 [Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.2.2\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_Heroes.script' at [86:5]
 [Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\remake\backup\KaM Expansion v1.2.2\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.12.20 15:45:32.972   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_Heroes.script' at [86:5]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.12.20 15:46:01.433   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_Heroes.script' at [86:5]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.12.20 15:47:04.103   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_Heroes.script' at [86:5]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.12.20 16:57:02.957   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_Heroes.script' at [86:5]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS04\..\Scripts\KD_CustomPanel.script' at [13:2]

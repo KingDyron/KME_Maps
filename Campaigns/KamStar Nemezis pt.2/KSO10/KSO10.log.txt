@@ -1,0 +1,15 @@
+2026.11.22 08:26:15.054   Script compile errors: 
+[Error] Identifier expected in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO10\KSO10.script' at [17:30]
+[Error] Duplicate identifier '' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO10\KSO10.script' at [17:30]
+2026.11.22 08:26:26.615   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:26:26.620   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:26:42.849   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:26:42.853   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:27:50.017   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:27:50.021   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:28:14.585   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:28:14.589   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:28:21.763   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:28:21.768   Invalid parameter(s) passed to States.UnitAt: 66, 91
+2026.11.22 08:38:45.764   Script compile errors: 
+[Error] Invalid number of parameters in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO10\KSO10.script' at [104:40]

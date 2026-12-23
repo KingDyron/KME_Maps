@@ -1,0 +1,103 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+var gDyron, gTeryton, gMalcolm : Integer;
+
+procedure OnTick;
+var J : integer;
+begin
+	GT := S.GameTime;
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gDyron := S.UnitAt(15, 28);
+	gMalcolm := S.UnitAt(17, 28);
+	gTeryton := S.UnitAt(16, 12);
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(16, 14);
+	Dialog_Add(50, 55, Hero_IDByName('Teryton') );
+	Dialog_Add(51, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(52, 38, Hero_IDByName('Dyron') );
+	If CampaignData.Mission5Destroyed then 
+		Dialog_Add(53, 98, Hero_IDByName('Teryton') )
+	else
+		Dialog_Add(54, 70, Hero_IDByName('Teryton') );
+	
+	Dialog_Add(55, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(56, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(57, 50, Hero_IDByName('Teryton') );
+	Dialog_Add(58, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(59, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(60, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(61, 26, Hero_IDByName('Dyron') );
+	Dialog_Add(62, 41, Hero_IDByName('Teryton') );
+	Dialog_Add(63, 28, Hero_IDByName('Dyron') );
+	Dialog_Add(64, 30, Hero_IDByName('Teryton') );
+	Dialog_Add(65, 53, Hero_IDByName('Dyron') );
+	Dialog_Add(66, 88, Hero_IDByName('Dyron') );
+	Dialog_Add(67, 70, Hero_IDByName('Dyron') );
+	Dialog_Add(68, 26, Hero_IDByName('Teryton') );
+	Dialog_Add(69, 92, Hero_IDByName('Teryton') );
+	Dialog_Add(70, 103, Hero_IDByName('Teryton') );
+	Dialog_Add(71, 57, Hero_IDByName('Teryton') );
+	Dialog_Add(72, 57, Hero_IDByName('Malcolm') );
+	Dialog_Add(73, 25, Hero_IDByName('Teryton') );
+	Dialog_Add(74, 37, Hero_IDByName('Dyron') );
+	Dialog_Add(75, 61, Hero_IDByName('Teryton') );
+	Dialog_Add(76, 85, Hero_IDByName('Teryton') );
+	Dialog_Add(77, 47, Hero_IDByName('Teryton') );
+	Dialog_Add(78, 56, Hero_IDByName('Teryton') );
+	Dialog_Add(79, 24, Hero_IDByName('Malcolm') );
+	Dialog_Add(80, 59, Hero_IDByName('Teryton') );
+	Dialog_Add(81, 120, Hero_IDByName('Teryton') );
+	Dialog_Add(82, 95, Hero_IDByName('Teryton') );
+	Dialog_Add(83, 67, Hero_IDByName('Malcolm') );
+	Dialog_Add(84, 32, Hero_IDByName('Teryton') );
+	Dialog_Add(85, 41, Hero_IDByName('Malcolm') );
+	Dialog_Add(86, 58, Hero_IDByName('Teryton') );
+	Dialog_Add(87, 42, Hero_IDByName('Dyron') );
+	Dialog_Add(88, 48, Hero_IDByName('Teryton') );
+	Dialog_Add(89, 53, Hero_IDByName('Teryton') );
+	Dialog_Add(90, 58, Hero_IDByName('Teryton') );
+	Dialog_Add(91, 80, Hero_IDByName('Teryton') );
+	Dialog_Add(92, 96, Hero_IDByName('Teryton') );
+	Dialog_Add(93, 95, Hero_IDByName('Teryton') );
+	Dialog_Add(94, 32, Hero_IDByName('Teryton') );
+	Dialog_Add(95, 24, Hero_IDByName('Malcolm') );
+	Dialog_Add(96, 82, Hero_IDByName('Teryton') );
+	Dialog_Add(97, 53, Hero_IDByName('Dyron') );
+	Dialog_Add(98, 76, Hero_IDByName('Teryton') );
+	Dialog_Add(99, 32, Hero_IDByName('Dyron') );
+	Dialog_Add(100, 43, Hero_IDByName('Teryton') );
+	Dialog_Add(101, 73, Hero_IDByName('Teryton') );
+	Dialog_Add(102, 48, Hero_IDByName('Malcolm') );
+	Dialog_Add(103, 120, Hero_IDByName('Teryton') );
+	Dialog_Add(104, 69, Hero_IDByName('Malcolm') );
+	Dialog_Add(105, 58, Hero_IDByName('Teryton') );
+	Dialog_Add(106, 99, Hero_IDByName('Teryton') );
+	Dialog_Add(107, 82, Hero_IDByName('Teryton') );
+	Dialog_Add(108, 50, Hero_IDByName('Dyron') );
+	Dialog_Add(109, 102, Hero_IDByName('Teryton') );
+	Dialog_Add(110, 38, Hero_IDByName('Dyron') );
+	Dialog_Add(111, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(112, 47, Hero_IDByName('Dyron') );
+	Dialog_Add(113, 21, Hero_IDByName('Teryton') );
+	Dialog_SetVictoryAfter;
+end;

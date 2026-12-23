@@ -1,0 +1,92 @@
+50:[$FFB1B9]Harion[$FFFFFF]: Jesteœmy na miejscu.
+51:[$00EDB1]Attylia[$FFFFFF]: Twierdza Kó³eczko? Nie rozumiem. Mieliœmy odbiæ Valtariê.
+52:[$FFB1B9]Harion[$FFFFFF]: Tak, ale do tego przyda siê ma³e wsparcie. Przekonajmy ilu siê da, a nam siê uda. Nie mo¿emy wkroczyæ z pe³n¹ armi¹. Bêdzie to za bardzo podejrzane, a musimy byæ przy tym dyskretni.
+53:[$00EDB1]Attylia[$FFFFFF]: Zobaczê co da siê zrobiæ.
+54:[$FFB1B9]Harion[$FFFFFF]: Nie zwlekaj za d³ugo. O zmierzchu musimy ruszaæ.
+
+55:Stra¿nik: Staæ! Kim jesteœcie i co was u sprowadza? Mówiæ prêdko.
+56:[$FFB1B9]Harion[$FFFFFF]: Kto jest w³aœcicielem tej twierdzy?
+57:Stra¿nik: Powiem wam te informacje, jak wpierw odpowiecie na moje pytania.
+58:[$FFB1B9]Harion[$FFFFFF]: Jestem Harion, syn Kato. A to jest...
+59:Stra¿nik: Harion?? Wybacz mi królu. Nie by³em œwiadomy z kim rozmawiam. Twierdz¹ rz¹dzi Baron Ari. Znajdziecie go przy warowni.
+
+60:Baron Ari: Nie mogê w to uwierzyæ. Król Harion we w³asnej osobie. Oraz ksiê¿niczka Attylia. K³aniam siê.
+61:[$00EDB1]Attylia[$FFFFFF]: Witaj baronie. Potrzebujemy armii do walki o Valtariê.
+62:Baron Ari: Wybaczcie, ale nie mogê poœwiêciæ ca³ego wojska. Sami ledwo dajemy sobie radê odpieraæ ataki golemów. Czêœæ naszych machin zosta³o przez nie zniszczone.
+63:[$FFB1B9]Harion[$FFFFFF]: Potrzebujê tylko niewielkiego oddzia³u. Przejêcie Valtarii musi byæ szybkie i bezszelestne.
+64:Baron Ari: Nie mogê niczego obiecaæ. Porozmawiajcie z ¿o³nierzami i operatorami machin. Byæ mo¿e przekonacie ich, by opóœcili twierdzê.
+65:Porozmawiaj z wojskiem podchodz¹c do ka¿dego oddzia³u z osobna.||PodpowiedŸ: Harion posiada pos³uch w ludziach, ze wzglêdu na kr¹¿¹ce o nim legendy.
+
+
+66:¯o³nierze: Wybaczcie, ale musimy broniæ twierdzy. Nie wspomo¿emy was w walce z Valtari¹.
+67:Oddzia³: Nie! Stanowcze nie!
+68:Trepi: Tutaj jesteœmy bezpieczni. Nasza odpowiedŸ to: NIE!
+69:Wojsko: Kr¹¿¹ plotki, i¿ jak opóœcimy to miejsce to zginiemy przez golemy. Nie chcê jeszcze gin¹æ.
+70:¯o³nierze: Walka z Valtari¹?? Proszê ciê. Nie ma szans.
+71:Oddzia³: Po moim trupie!
+72:Trepi: Szukajcie wsparcia w Andaro...
+73:Wojsko: PojedŸcie do Garnizonu. Mo¿e tam wam pomog¹. A zapomnia³em... Garnizon zosta³ zniszczony haha :5_00135
+74:Przywódca: Ty te¿ potrafisz walczyæ. Wiêc idŸ i walcz.
+75:Stra¿: Bia³y ryczerz w bia³ej zbroi nie wystarczy aby pokonaæ Valtarii??
+76:¯o³nierze: Tutaj jest nasze miejsce.
+77:Trepi: Won mi z oczu, albo rozkarzê was zabiæ.
+78:¯o³nierze: Wola barona, to obrona Kó³eczka. Nie pomo¿emy wam.
+
+79:[$00EDB1]Attylia[$FFFFFF]: Witajcie wiejska cho³oto. Kto chce walczyæ o s³uszn¹ sprawê? Bêdziemy walczyæ o nasz¹ stolicê!
+80:[$00EDB1]Attylia[$FFFFFF]: Uszanowanie ¿o³nierzu. Potrzebujê pomocy w przejêciu Valtarii.
+81:[$00EDB1]Attylia[$FFFFFF]: ¯o³nierzu! Czy zechcecie mi towarzyszyæ w podboju Valtarii?
+82:[$00EDB1]Attylia[$FFFFFF]: Wyruszymy jak najszybciej poza te mury i podbijemy Valtariê przed jutrzejszym zmrokiem.
+83:[$00EDB1]Attylia[$FFFFFF]: Musimy odbiæ Valtariê!
+84:[$00EDB1]Attylia[$FFFFFF]: Jestem ksiê¿niczka Attylia. Nakazujê wam wyruszyæ ze mn¹ aby odbiæ Valtariê z r¹k wroga.
+85:[$00EDB1]Attylia[$FFFFFF]: Wasza królowa rozkazujê wam wyruszyæ wraz ze mn¹ do Stolicy!
+86:[$00EDB1]Attylia[$FFFFFF]: Twierdza kó³eczko to jedna z legend tego kontynentu. Potrzebujê pomocy tej¿e legendy.
+87:[$00EDB1]Attylia[$FFFFFF]: Potrzebujê silnych wojów do wielkiej i chwalebnej walki.
+88:[$00EDB1]Attylia[$FFFFFF]: Musimy wyruszyæ do stolicy. Król Alan musi zap³aciæ za swe czyny.
+89:[$00EDB1]Attylia[$FFFFFF]: Jako przysz³a królowa tronu Valtarii, rozkazujê ci ze mn¹ wyruszyæ!
+90:[$00EDB1]Attylia[$FFFFFF]: Czeœæ i czo³em wojacy. 
+91:[$00EDB1]Attylia[$FFFFFF]: Ruszajmy jak najprêdzej.
+
+92:[$FFB1B9]Harion[$FFFFFF]: Uszanowanie. Valtaria... 
+93:[$FFB1B9]Harion[$FFFFFF]: Valtaria potrzebuje naszej pomocy.
+94:[$FFB1B9]Harion[$FFFFFF]: Jesteœmy w stanie wkroczyæ do stolicy niepostrze¿enie i j¹ odbiæ.
+95:[$FFB1B9]Harion[$FFFFFF]: Witajcie ¿o³nierze. Musimy rozgromiæ pozycjê Valtarii.
+96:[$FFB1B9]Harion[$FFFFFF]: Jestem Harion, syn Kato, króla stolicy Artidram. Przyby³em aby odbiæ j¹ z r¹k wroga.
+97:[$FFB1B9]Harion[$FFFFFF]: Jeœli nie wyruszycie ze mn¹, œmieræ jest tutaj nie unikniona.
+98:[$FFB1B9]Harion[$FFFFFF]: Wsparcie... Tego potrzebujê od was szlachetny ¿o³nierzu.
+99:[$FFB1B9]Harion[$FFFFFF]: Twierdza kó³eczko zosta³a zbudowana w ci¹gu siedmiu dni. Po tym czasie pokona³a najwiêksz¹ armiê, która by³aby w stanie zniszczyæ Hanrain. Gdyby nie legendarny Malcolm, wy i wasze rodziny nie mog³yby mieæ chwili odpoczynku od walki. Dziêki jego odwadze i taktyce przejêto najwiêksz¹ zbrojownie w Artidram, Andaro. Niespe³na rok temu zbudowano dziêki niemu balisty, które okaza³y siê kluczowe do pokonania Barona Ratlinga. Teraz proszê was o pomoc ponownie w walce.
+100:[$FFB1B9]Harion[$FFFFFF]: Wygl¹dasz na takiego co potrafi walczyæ. Zechcesz mi towarzyszyæ w podró¿y jak i w walce?
+101:[$FFB1B9]Harion[$FFFFFF]: Witajcie.
+102:[$FFB1B9]Harion[$FFFFFF]: Golemy zniszcz¹ ca³¹ t¹ twierdzê jeœli nam nie pomo¿ecie.
+103:[$FFB1B9]Harion[$FFFFFF]: Ja, Attylia i wy, przeciwko tronie Valtarii. Co powiecie?
+104:[$FFB1B9]Harion[$FFFFFF]: Walczymy o wolnoœæ.
+
+
+105:¯o³nierze: Cho³oto??? No to teraz przegiê³aœ. Poka¿emy na co nas staæ! Do boju!
+106:Oddzia³: Siê robi królowo.
+107:Trepi: Czy zechcemy? Ruszajmy natychmiast.
+108:Wojsko: To nie jest misja, to samobójstwo. Czego siê nie robi za wolnoœæ.
+109:¯o³nierze: Valtaria... Zbyt d³ugo stojê bez odwagi przeciwko golemom. Zgoda.
+110:Oddzia³: Masz nasze s³owo ksiê¿niczko.
+111:Trepi: Na rozkaz!
+112:Wojsko: Legenda ciê nie zawiedzie, Królowo Attylio
+113:Przywódca: Wszak¿e silnych wojów otrzymasz.
+114:Stra¿: Król Alan... Jeœli gin¹c lub umieraj¹c mogê ci pomóc, to dotrzymamy ci towarzystwa.
+115:¯o³nierze: Królowa?? W takim razie do boju!
+116:Trepi: Kluski z roso³em. Ale bym zjad³ teraz kluski z roso³em. W Valtarii najlepsze podaj¹. Mo¿emy tam wyruszyæ, co sobie zjemy.
+117:¯o³nierze: Tak. Tak! Do Valtarii mówi królowa.
+
+118:¯o³nierze: Król Harion. Masz nasze oddanie.
+119:Oddzia³: A wiêc pomoc otrzyma!
+120:Trepi: Panie mój... Nie musisz o nic prosiæ. Valtaria zawsze by³a dla wszystkich.
+121:Wojsko: Valtarii? Ponowna zmiana w³adzy nie przyjdzie nam na rêkê, ale chyba gorzej byæ nie mo¿e.
+122:¯o³nierze: Nic wiêcej nie mów królu. Ruszamy z tob¹.
+123:Trepi: Na rozkaz!
+124:Oddzia³: Nazwa³ nas szlachetnym... Na boginiê. Co za dzieñ... Król Harion nazwa³ nas szlachetnymi. To zaszczyt bêdzie walczyæ u twego boku.
+125:Wojsko: Dobrze, ju¿ dobrze. Pojedziemy z tob¹, bo jeszcze nas zanudzisz na œmieræ tym opowiadaniem.
+126:Przywódca: Do tego zosta³em stworzony królu.
+127:Stra¿: Król Harion... Nie mogê w to uwierzyæ. Jestem na twe rozkazy.
+128:¯o³nierze: A wiêc legenda jest prawdziwa i ¿ywa jak widaæ. Ruszamy z tob¹ królu.
+129:Trepi: Król Harion, ksiê¿niczka Attylia i my. Przeciwko Valtarii.
+130:¯o³nierze: Za WOLNOŒÆ!!
+131:Porozmawiaj z w³adc¹ twierdzy Kó³eczko.
+132:Przekonaj jak najwiêcej ¿o³nierzy. Masz na to nieca³e 10 minut.

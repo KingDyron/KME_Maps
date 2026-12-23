@@ -1,0 +1,72 @@
+50:[$00EDB1]Attilia[$FFFFFF]: Ever since you spoke to that woman, you've been in such high spirits.
+51:[$00FF7F]Malcolm[$FFFFFF]: What do you mean?:5_00155
+52:[$00EDB1]Attilia[$FFFFFF]: Did you take a liking to her? I suspect you haven't stopped thinking about her.
+53:[$00FF7F]Malcolm[$FFFFFF]: Are you jealous?:5_00154
+54:[$00EDB1]Attilia[$FFFFFF]: So, it's true-you *do* like her. What must I do to be better than her? Should I dress differently, or perhaps start treating life as a joke, just like you do?
+55:[$00FF7F]Malcolm[$FFFFFF]: Listen. It's been a year since I first met you. There is no one else I care about more than you. You are the one I proposed to, and you are the only person I intend to spend the rest of my life with-even if we don't make it to the wedding day.
+56:[$00EDB1]Attilia[$FFFFFF]: I'm sorry. It's just... all of this has been dragging on for so long. I wish it were finally over, so we could have some time for ourselves.
+57:[$00FF7F]Malcolm[$FFFFFF]: Once this is all finished-this entire war with Teth-we'll leave Valtaria for a month, stay in a little cottage somewhere, and have time just for each other. I promise. 
+58:[$00EDB1]Attilia[$FFFFFF]: Fine.:5_00156
+59:[$00EDB1]Attilia[$FFFFFF]: So, are you going to tell me why you're so pleased after talking to that woman?
+60:[$00FF7F]Malcolm[$FFFFFF]: Have you ever heard of Harion?:5_00150
+61:[$00EDB1]Attilia[$FFFFFF]: Are you kidding me? The man's a legend. So many battles fought, so many victories. They say he used to kill barbarians with his bare hands, and enemy blows didn't even faze him. He's the founder of Hanrain and a good ruler.
+62:[$00FF7F]Malcolm[$FFFFFF]: And did you know he's Dyron's father?
+63:[$00EDB1]Attilia[$FFFFFF]: Now you're just pulling my leg. Well, obviously-he's my cousin, after all.
+64:[$00FF7F]Malcolm[$FFFFFF]: Right. Keeping track of all your family connections isn't exactly easy:5_00157. Anyway, according to that local woman, he lives to the north of here. And that's where we're headed.
+
+65:[$00EDB1]Attilia[$FFFFFF]: I still can't believe I'm actually going to see him.
+66:[$FFB1B9]Harion[$FFFFFF]: Welcome. How can I help you?
+67:Malcolm: Greetings, King.
+68:[$FFB1B9]Harion[$FFFFFF]: Malcolm! How glad I am to see you. And you too, Attilia. It's been a long time-my, how you've grown! Come in.
+69:[$FFB1B9]Harion[$FFFFFF]: Miren, bring us the best wine we have. A reunion like this calls for a toast!
+70:[$00EDB1]Attilia[$FFFFFF]: I've heard so much about your deeds. You're a hero to us. It's a pity I saw so little of you when I was younger.
+71:Malcolm: Why did you leave and pass the throne to your son?
+72:[$FFB1B9]Harion[$FFFFFF]: Unfortunately, there were certain risks I had to take-matters that needed attending to, for the good of us all.
+73:[$FFB1B9]Harion[$FFFFFF]: Besides, I'm old; I wanted a rest from being king. I heard that Dyron did an excellent job ruling Hanrain-and his son, too.
+74:Malcolm: Tyrio was murdered a year ago.
+75:[$FFB1B9]Harion[$FFFFFF]: Is that so...
+76:[$FFB1B9]Miren[$FFFFFF]: If I may ask, what brings you here, exactly?
+77:Malcolm: Word has it that there's a man living on Kartaria who possesses the Book of Truth. However, we don't know where-though someone told us that King Harion lives nearby.
+78:[$00EDB1]Attilia[$FFFFFF]: We decided to drop by for a visit. To ask a few questions. Perhaps the King knows something.
+79:Malcolm: Dyron often spoke of powerful artifacts-and it was you who told him about them.
+80:[$FFB1B9]Harion[$FFFFFF]: Those were just fairy tales, legends. Many parents told them to their children.
+81:Malcolm: But you were the only one who told them so convincingly that Dyron actually believed them.
+82:[$FFB1B9]Miren[$FFFFFF]: He always believed they were real.
+83:Malcolm: And yet, he was the only one who managed to find Truth's armor and axes.
+84:[$FFB1B9]Harion[$FFFFFF]: Yes. He found them.
+85:[$00EDB1]Attilia[$FFFFFF]: And not just those. He also found the Gauntlet of Destruction.
+86:[$FFB1B9]Harion[$FFFFFF]: That's not good. I never gave away any clues-certainly not for the Labyrinth of Death.
+87:[$00EDB1]Attilia[$FFFFFF]: The Labyrinth of Death??
+88:Malcolm: Now I'm certain.
+89:[$00EDB1]Attilia[$FFFFFF]: Huh?
+90:Malcolm: He is the one who possesses Truth's book.
+91:[$00EDB1]Attilia[$FFFFFF]: Is that true? My father should be the one to have it. It was passed down from generation to generation-the King of Valtaria would hand it to his son, and so on. You stole it from the capital, Artidram.
+92:[$FFB1B9]Harion[$FFFFFF]: You are mistaken.
+93:Malcolm: Explain.
+94:[$FFB1B9]Harion[$FFFFFF]: Truth wanted to keep his secrets hidden at all costs, known to as few people as possible. That is why he ordered his servant-one upon whom time itself holds no sway-to ensure that no more than one heir would exist in any single generation. This curse persisted for five hundred years, until, eventually, my father, Kato, managed to have two sons.
+95:[$FFB1B9]Harion[$FFFFFF]: He named one Harion, and the other Karion.
+96:[$00EDB1]Attilia[$FFFFFF]: I had no idea there was such a strict rule governing the generations.
+97:[$FFB1B9]Harion[$FFFFFF]: Because Karion was more adept at wielding power than I was, he was promised the throne of Valtaria. As for me, I was entrusted with Truth's book, with the charge to guard it at all costs. Once he finally ascended to the throne, I decided to leave Valtaria and establish my own kingdom, Hanrain. Things went well for him for ten years, but then, after an encounter with the goddess Immo, he changed completely.
+98:[$FFB1B9]Harion[$FFFFFF]: He ceased his control over the other kingdoms. I feared he would come for the book. That is why I handed over power to my son and vanished. I changed my location every two years. Thirteen years ago, I heard that Karion had died, so I stayed here.
+99:Malcolm: Karion was a magnificent ruler. I built alongside him and fought by his side. No other ruler managed the capital as well as he did.
+100:[$FFB1B9]Harion[$FFFFFF]: You saw his outward virtues. I am his brother, so I saw much more.
+101:[$FFB1B9]Harion[$FFFFFF]: This is the book you asked for.
+102:[$00EDB1]Attilia[$FFFFFF]: If you are the guardian of this book, then how does one defeat someone wearing the gauntlets?
+103:[$FFB1B9]Harion[$FFFFFF]: I do not know.
+104:Malcolm: Because the answer isn't in here. This contains everything from the moment he took power in Valtaria-nothing from before that.
+105:[$FFB1B9]Harion[$FFFFFF]: Are you certain this is what you were looking for?
+106:Malcolm: Wait a minute. Truth didn't use this book. It's quite large, with no pages added to it. He must have had something smaller. I recall Dyron mentioning that you had spoken to him about "Truth's Journal."
+107:[$FFB1B9]Harion[$FFFFFF]: Well done. I like that-deduction. Much like how you unraveled the entire plan for the attack on Andaro and Valtaria. Here it is: Truth's Journal. 
+108:[$00EDB1]Attilia[$FFFFFF]: Well, we have what we came for. We can head back to Valtaria now.
+109:[$FFB1B9]Harion[$FFFFFF]: Not quite. I am the guardian of these two items. I won't let you leave with them.
+110:[$00EDB1]Attilia[$FFFFFF]: We need to know how to fight Teth.
+111:Malcolm: It's impossible. Whoever holds the Gauntlet of Creation can control all the artifacts-including the Gauntlet of Destruction.
+112:[$FFB1B9]Harion[$FFFFFF]: Don't lose faith, young man. You defied the will of Truth and Protor themselves by building those ballistae in Andaro; surely, you can handle this, too.
+113:Malcolm: How do you know about the ballistae?!
+114:[$FFB1B9]Harion[$FFFFFF]: Set off for Akrium. Explore the Frozen Abyss-you'll recognize the place. Then, meet up with Dyron.
+115:Malcolm: Dyron? On Akrium? How do you know that?
+116:[$FFB1B9]Harion[$FFFFFF]: I have my ways.
+117:Malcolm: You sly fox... I suppose Urno was sent by you, too.
+118:[$FFB1B9]Harion[$FFFFFF]: A fair deduction. As for you, young lady-you're coming with me.
+119:[$00EDB1]Attilia[$FFFFFF]: Where to?
+120:[$FFB1B9]Harion[$FFFFFF]: We must reclaim Valtaria.

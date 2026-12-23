@@ -1,0 +1,12 @@
+50:[$FF58E4]Drein[$FFFFFF]: Tunele na Citland zosta³y zawalone. Nie ma stoczni, a musimy siê tam dostaæ jak najszybciej.
+51:[$00FF7F]Budowniczy Gryt[$FFFFFF]: To jaki jest plan?
+52:[$FF58E4]Drein[$FFFFFF]: Zbudujemy most.
+53:[$00FF7F]Budowniczy Loko[$FFFFFF]: To jakiœ ¿art? To jest niemo¿liwe. Miêdzy nami a Citland jest sporo wody.
+54:[$FF58E4]Drein[$FFFFFF]: Malcolm czêsto powtarza[$FFFFFF]: "Niewiele jest rzeczy niemo¿liwych".
+55:[$00FF7F]Budowniczy Gryt[$FFFFFF]: Po pierwsze nie ma go tu, a po drugie to nie jest budowa przez ka³u¿ê. Nawet jeœli zaczniemy, zajmie to nam lata.
+56:[$FF58E4]Drein[$FFFFFF]: Jesteœcie najlepszymi z najlepszych, postawicie to w tydzieñ.
+57:[$00FF7F]Budowniczy Gryt[$FFFFFF]: Nie wierzê... Most bêdzie musia³ wytrzymaæ ogromne wichury.
+58:[$00FF7F]Budowniczy Loko[$FFFFFF]: Dobrze, postaramy siê, ale niech inni zabior¹ siê za zbieranie surowców. Bêdziemy potrzebowaæ sporo kamienia, desek i belek. Najpier kamieñ ma podstawê
+59:|Zbierz potrzebne surowce w g³ównym spichlerzu do zbudowania mostu.| Zbudowanie jednej czêœci sk³ada siê z kilku etapów, które bêd¹ kosztowaæ:|   Etap 1[$FFFFFF]: 120 kamienia (tylko raz)|   Etap 2[$FFFFFF]: 45 belek|   Etap 3[$FFFFFF]: 160 kamienia|   Etap 4[$FFFFFF]: 73 deski||Surowce z nowych spichlerzy bêd¹ automatycznie przenoszone do g³ównego spichlerza.
+60:[$FF58E4]Drein[$FFFFFF]: Most ukoñczony. Prêdko! Do Citland!
+61:Dotrzyj do Citland.

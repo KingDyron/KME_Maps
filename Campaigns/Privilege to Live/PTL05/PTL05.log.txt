@@ -1,0 +1,402 @@
+2025.02.10 23:42:47.540   Script preprocessing errors:
+Unable to find file 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL04Attacks.script' used from 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script'
+2025.02.10 23:43:16.369   Script preprocessing errors:
+Unable to find file 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL04Attacks.script' used from 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script'
+2025.02.10 23:43:36.991   Script preprocessing errors:
+Unable to find file 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL04Attacks.script' used from 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script'
+2025.02.10 23:48:49.015   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [60:5]
+2025.02.10 23:48:49.139   MISSION 4 BEGIN
+2025.02.10 23:48:49.633   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:48:50.635   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:48:51.639   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:48:52.637   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:48:53.644   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:48:54.641   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:48:55.634   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:01.461   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [60:5]
+2025.02.10 23:49:01.578   MISSION 4 BEGIN
+2025.02.10 23:49:02.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:03.136   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:04.152   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:05.145   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:06.138   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:07.143   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:08.135   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:09.139   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:10.133   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:11.135   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:11.149   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:12.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:12.147   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:13.135   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:13.150   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:14.137   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:14.152   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:15.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:15.148   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:16.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:16.148   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:17.139   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:17.154   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:18.136   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:18.149   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:19.142   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:19.165   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:20.138   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:20.156   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:21.136   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:21.150   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:21.165   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:22.133   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:22.147   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:23.143   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:23.157   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:24.133   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:24.148   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:25.141   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:25.162   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:26.133   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:26.145   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:27.133   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:27.146   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:28.136   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:28.153   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:29.132   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:29.145   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:30.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:30.146   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:31.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:31.147   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:31.159   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:32.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:32.147   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:33.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:33.147   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:34.140   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:34.155   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:35.142   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:35.158   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:36.135   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:36.150   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:37.142   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:37.158   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:38.136   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:38.148   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:39.158   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:39.193   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:40.133   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:40.145   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:41.137   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:41.149   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:41.162   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:42.175   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:42.217   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:43.068   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:43.113   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:44.088   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:44.117   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:45.081   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:45.132   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:46.070   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:46.114   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:47.076   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:47.133   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:48.065   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:48.116   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:49.063   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:49.109   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:50.060   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:50.109   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:51.069   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:51.109   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:51.163   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:52.088   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:52.137   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:53.070   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:53.127   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:54.080   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:54.130   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:55.068   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:55.113   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:56.079   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:56.115   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:57.068   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:57.114   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:58.072   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:58.124   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:59.101   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:49:59.153   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:00.079   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:00.127   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:01.075   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:01.114   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:01.149   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:02.060   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:02.102   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:03.063   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:03.122   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:04.060   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:04.102   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:05.077   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:05.130   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:06.084   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:06.146   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:07.075   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:07.127   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:08.080   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:08.145   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:09.061   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:09.096   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:10.059   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:10.111   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:11.063   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:11.114   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:11.157   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:12.079   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:12.118   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:13.064   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:13.107   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:14.071   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:14.117   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:15.081   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:15.133   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:16.078   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:16.118   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:17.069   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:17.131   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:18.064   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:18.126   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:19.075   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:19.114   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:20.068   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:20.121   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:21.072   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:21.120   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:21.167   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:22.071   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:22.125   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:23.069   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:23.115   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:24.072   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:24.117   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:25.057   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:25.089   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:26.089   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:26.131   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:27.075   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:27.143   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:28.058   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:28.095   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:29.062   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:29.104   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:30.084   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:30.132   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:31.083   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:31.121   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:31.167   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:32.066   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:32.112   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:33.053   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:33.084   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:34.065   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:34.102   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:35.078   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:35.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:36.075   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:36.132   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:37.058   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:37.103   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:38.080   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:38.136   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:39.075   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:39.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:40.071   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:40.130   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:41.062   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:41.117   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:41.187   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:42.078   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:42.140   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:43.069   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:43.122   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:44.059   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:44.096   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:45.057   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:45.102   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:46.084   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:46.134   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:47.077   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:47.141   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:48.070   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:48.125   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:49.075   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:49.141   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:50.067   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:50.130   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:51.065   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:51.125   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:51.184   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:52.061   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:52.095   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:53.075   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:53.110   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:54.085   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:54.127   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:55.063   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:55.113   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:56.075   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:56.146   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:57.087   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:57.131   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:58.070   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:58.113   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:59.061   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:50:59.114   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:00.080   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:00.129   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:01.079   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:01.124   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:01.177   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:02.078   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:02.136   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:03.083   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:03.145   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:04.065   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:04.125   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:05.070   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:05.125   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:06.074   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:06.125   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:07.085   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:07.144   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:08.059   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:08.097   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:09.062   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:09.104   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:10.059   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:10.106   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:11.053   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:11.092   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:11.144   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:12.069   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:12.125   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:13.065   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:13.107   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:14.065   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:14.114   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:15.078   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:15.145   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:16.033   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:16.049   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:17.038   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:17.054   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:18.035   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:18.049   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:19.037   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:19.052   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:20.034   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:20.049   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:21.040   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:21.054   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:21.068   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:22.056   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:22.073   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:23.035   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:51:23.054   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:58:11.980   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [60:5]
+2025.02.10 23:58:12.092   MISSION 5 BEGIN
+2025.02.10 23:58:12.637   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:58:13.632   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:58:14.637   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:58:15.639   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:58:16.634   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.10 23:58:17.634   Invalid parameter(s) passed to States.PlayerGetAllGroups: 5
+2025.02.11 19:39:19.504   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.02.11 19:39:19.627   MISSION 5 BEGIN
+2025.02.11 19:43:11.618   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.02.11 19:43:11.747   MISSION 5 BEGIN
+2025.02.11 19:53:08.797   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.02.11 19:53:08.916   MISSION 5 BEGIN
+2025.02.11 19:53:45.915   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.02.11 19:53:46.035   MISSION 5 BEGIN
+2025.02.12 21:55:19.202   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.02.12 21:55:19.328   MISSION 5 BEGIN
+2025.02.12 22:00:52.535   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 5, Array length = 5 raised in game code called by script event handler 'OnTick__Mission5_Attacks''
+in method 'CREATERANDOMATTACKAIPLAYER4__MISSION5_ATTACKS'
+
+2025.02.12 22:01:08.542   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:02:07.690   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.02.12 22:02:07.807   MISSION 5 BEGIN
+2025.02.12 22:06:47.747   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 3, mountedGroupCount 2
+2025.02.12 22:07:06.822   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:07:23.727   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 2, mountedGroupCount 3
+2025.02.12 22:07:51.305   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:07:51.413   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:07:51.443   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:16:34.917   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.02.12 22:16:35.046   MISSION 5 BEGIN
+2025.02.12 22:21:28.491   attack player 2 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 2
+2025.02.12 22:21:34.498   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2025.02.12 22:21:51.017   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:21:51.034   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:21:51.050   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:21:59.866   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:21:59.897   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:21:59.914   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:21:59.929   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:21:59.944   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:21:59.959   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:21:59.976   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:22:00.007   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.12 22:22:40.510   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 3
+2025.02.28 17:47:01.333   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.02.28 17:47:01.461   MISSION 5 BEGIN
+2025.02.28 17:51:14.302   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 2
+2025.02.28 17:51:26.279   attack player 2 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 2
+2025.02.28 17:51:29.608   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.28 17:51:29.663   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.28 17:51:29.724   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.28 17:52:14.305   attack player 3 group types: meleeGroupCount 0, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 3
+2025.02.28 18:17:15.333   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.02.28 18:17:15.457   MISSION 5 BEGIN
+2025.02.28 19:02:15.042   attack player 2 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 2
+2025.02.28 19:03:15.036   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 2
+2025.02.28 19:06:03.131   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.28 19:06:03.627   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.28 19:06:03.730   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.28 19:06:03.743   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.28 19:06:04.227   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.02.28 19:13:15.037   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 2
+2025.02.28 19:21:15.026   attack player 1 group types: meleeGroupCount 0, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 0
+2025.03.01 13:23:34.636   attack player 2 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 2
+2025.03.01 13:26:34.645   attack player 4 group types: meleeGroupCount 0, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 2
+2025.03.01 13:29:45.232   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.03.01 13:33:47.479   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.03.01 13:33:47.595   MISSION 5 BEGIN
+2025.03.02 11:29:06.697   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.03.02 11:29:06.814   MISSION 5 BEGIN
+2025.03.02 11:33:30.532   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 3, mountedGroupCount 2
+2025.03.02 11:33:48.543   attack player 2 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 2, mountedGroupCount 2
+2025.03.02 12:00:56.967   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.03.02 12:00:57.083   MISSION 5 BEGIN
+2025.03.08 16:36:00.235   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15122\Maps\PTL05\PTL05.script' at [53:5]
+2025.03.08 16:36:00.365   MISSION 5 BEGIN
+2025.06.21 15:06:05.659   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL05\PTL05.script' at [53:5]
+2025.06.21 15:06:05.820   MISSION 5 BEGIN

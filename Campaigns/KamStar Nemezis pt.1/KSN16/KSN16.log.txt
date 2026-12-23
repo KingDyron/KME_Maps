@@ -1,0 +1,16 @@
+2026.11.12 06:53:24.052   Script compile errors: 
+[Error] Unknown identifier 'aFisherman' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN16\KSN16.script' at [62:10]
+2026.11.12 18:11:15.610   Script compile errors: 
+[Error] Invalid number of parameters in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN16\KSN16.script' at [84:20]
+2026.11.12 21:30:21.332   Script compile hints: 
+[Hint] Variable 'WARESTOPICKUP' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN16\KSN16.script' at [34:2]
+2026.11.12 21:49:06.909   Script compile errors: 
+[Error] Assignment expected in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN16\KSN16.script' at [124:12]
+2026.11.13 06:37:31.236   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is -1, Array length = 3 raised in game code called by script event handler 'OnTick''
+in method 'ONTICK'
+
+2026.11.13 06:41:10.701   Script compile errors: 
+[Error] Unknown identifier 'InDialog' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN16\KSN16.script' at [312:5]
+2026.11.13 06:49:37.048   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 13, Array length = 13 raised in game code called by script event handler 'OnTick''
+in method 'SETUPSECONDWARES'
+

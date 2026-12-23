@@ -1,0 +1,160 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+var gDyron, gTristian, gItis, gCzech, gMalcolm, oldD, oldM : Integer;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT = Dialog_IndexAtTime(42) then
+		Animation_AddFull(gDyron, 47, 11, 2, 3, adInstant);
+	
+	If GT = Dialog_IndexAtTime(42) + 30 then
+		Animation_AddRotation(gMalcolm, 6, 3, adBackward);
+		
+	
+	If GT = Dialog_IndexAtTime(45) then
+		SpaceShip_DoPortalFlash(47, 11);
+		
+	If GT = Dialog_IndexAtTime(45) + 2 then
+	begin
+		oldM := gMalcolm;
+		oldD := gDyron;
+		A.UnitKill(gMalcolm, true);
+		A.UnitKill(gDyron, true);
+	end;
+		
+	If GT = Dialog_IndexAtTime(45) + 10 then
+	begin
+		oldM := gMalcolm;
+		oldD := gDyron;
+		A.CinematicPanTo(PLAYER, 65, 83, 0);
+		CoverAll;
+		RevealRect(6, 45, 121, 127);
+	end;
+	
+	If GT = Dialog_IndexAtTime(45) + 13 then
+		SpaceShip_DoPortalFlash(65, 83);
+		
+	If GT = Dialog_IndexAtTime(45) + 16 then
+	begin
+		gMalcolm := SpawnHero(16, 66, 83, 6, $FFFFFF);
+		gDyron := SpawnHero(26, 65, 83, 2, 0);
+		
+		A.CinematicPanTo(PLAYER, 65, 83, 0);
+		CoverAll;
+		RevealRect(6, 45, 121, 127);
+		
+		Animation_AddFull(gDyron, 69, 89, 5, 3, adInstant);
+		Animation_AddFull(gMalcolm, 70, 90, 5, 3, adInstant);
+		Animation_AddFull(gCzech, 68, 91, 1, 3, adInstant);
+		
+		Dialog_ReplaceUnit(oldM, gMalcolm);
+		Dialog_ReplaceUnit(oldD, gDyron);
+	end;
+	If GT = Dialog_IndexAtTime(53) then
+	begin
+		A.CinematicPanTo(PLAYER, 16, 14, 0);
+		RevealRect(32, 1, 62, 31);
+	end;
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gDyron := S.UnitAt(46, 28);
+	gMalcolm := S.UnitAt(48, 28);
+	gItis := S.UnitAt(47, 5);
+	gCzech := S.UnitAt(66, 91);
+	gTristian := S.UnitAt(46, 7);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(46, 14);
+	Dialog_Add(50, 39, gItis );
+	Dialog_Add(51, 21, gMalcolm );
+	Dialog_Add(52, 73, gItis );
+	Dialog_Add(53, 94, gDyron );
+	Dialog_Add(54, 27, gItis );
+	Dialog_Add(55, 30, gDyron );
+	Dialog_Add(56, 29, gItis );
+	Dialog_Add(57, 20, gMalcolm );
+	Dialog_Add(58, 54, gItis );
+	Dialog_Add(59, 24, gDyron );
+	Dialog_Add(60, 80, gMalcolm );
+	Dialog_Add(61, 20, gItis );
+	Dialog_Add(62, 39, gDyron );
+	Dialog_Add(63, 90, gItis );
+	Dialog_Add(64, 46, gMalcolm );
+	Dialog_Add(65, 36, gItis );
+	Dialog_Add(66, 122, gDyron );
+	Dialog_Add(67, 54, gDyron );
+	Dialog_Add(68, 66, gTristian );
+	Dialog_Add(69, 65, gDyron );
+	Dialog_Add(70, 34, gDyron );
+	Dialog_Add(71, 32, gItis );
+	Dialog_Add(72, 50, gMalcolm );
+	Dialog_Add(73, 20, gItis );
+	Dialog_Add(74, 42, gItis );
+	Dialog_Add(75, 20, gDyron );
+	Dialog_Add(76, 74, gItis );
+	Dialog_Add(77, 20, gMalcolm );
+	Dialog_Add(78, 62, gItis );
+	Dialog_Add(79, 31, gDyron );
+	Dialog_Add(80, 38, gItis );
+	Dialog_Add(81, 20, gDyron );
+	Dialog_Add(82, 20, gMalcolm );
+	Dialog_Add(83, 25, gDyron );
+	Dialog_Add(84, 30, gMalcolm );
+	Dialog_Add(85, 20, gDyron );
+	Dialog_Add(86, 38, gMalcolm );
+	Dialog_Add(87, 20, gDyron );
+	Dialog_Add(88, 20, gMalcolm );
+	Dialog_Add(89, 25, gItis );
+	Dialog_Add(90, 20, gDyron );
+	Dialog_Add(91, 20, gItis );
+	Dialog_Add(92, 20, gDyron );
+	Dialog_Add(93, 20, gItis );
+	Dialog_Add(94, 20, gMalcolm );
+	Dialog_Add(95, 20, gDyron );
+	Dialog_Add(96, 20, gItis );
+	Dialog_AddEmpty(20);
+	Dialog_Add(97, 20, gCzech );
+	Dialog_Add(98, 44, gMalcolm );
+	Dialog_Add(99, 21, gDyron );
+	Dialog_Add(100, 21, gMalcolm );
+	Dialog_Add(101, 20, gCzech );
+	Dialog_Add(102, 23, gTristian );
+	Dialog_Add(103, 20, gItis );
+	Dialog_Add(104, 24, gTristian );
+	Dialog_Add(105, 52, gItis );
+	Dialog_Add(106, 20, gTristian );
+	Dialog_Add(107, 24, gItis );
+
+	Dialog_SetVictoryAfter;
+	
+	
+	
+	
+	NoFog;
+	CoverAll;
+	RevealRect(32, 1, 61, 30);
+	
+	gAddSpaceShipArtifacts := true;
+	gShipCenter := U.KMPoint(65, 83);
+end;

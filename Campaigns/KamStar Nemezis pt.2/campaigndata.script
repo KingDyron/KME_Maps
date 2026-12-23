@@ -1,0 +1,5 @@
+﻿record
+	Mission5Destroyed : Boolean;
+	Mission14BitinPlate : Integer;
+	Mission14Bitin : Integer;
+end;

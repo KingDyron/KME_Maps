@@ -1,0 +1,239 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+var gMalcolm, gDyron: Integer;
+
+procedure KillUnits;
+var I, U : Integer;
+begin
+	for I := 23 to 25 do 
+	begin
+		U := S.UnitAt(4, I);
+		If U > 0 then 
+			A.UnitKill(U, true);
+	end;
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT mod 5 = 0 then 
+		KillUnits;
+	
+	If GT = 60 then 
+		Hero_WalkTo('Alan', 30, 22, 4);
+		
+	If GT = Dialog_IndexAtTime(39) + 10 then 
+	begin
+		Hero_WalkTo('Malcolm', 4, 23, 6);
+		Hero_WalkTo('Drein', 4, 25, 6);
+		Hero_WalkTo('Merin', 4, 24, 6);
+		Hero_WalkTo('Czech', 4, 23, 6);
+	end;
+		
+	If GT = Dialog_IndexAtTime(39) + 20 then 
+	begin
+		Hero_WalkTo('Attylia', 4, 24, 6);
+		Hero_WalkTo('Alan', 4, 23, 6);
+		
+		Hero_WalkTo('Dyron', 4, 23, 6);
+		Hero_WalkTo('Itis', 30, 25, 6);
+		
+		
+		Hero_WalkTo('Teryton', 6, 24, 6);
+	end;
+	
+	If GT = Dialog_IndexAtTime(39) + 30 then 
+		Hero_WalkTo('Harion', 4, 25, 6);
+		
+	If GT = Dialog_IndexAtTime(39) + 35 then 
+	begin
+		Hero_WalkTo('Dyron', 4, 23, 6);
+		Hero_WalkTo('Itis', 30, 25, 6);
+	end;
+	
+	
+	If GT = Dialog_IndexAtTime(40) + 10 then 
+		Hero_WalkTo('Dyron', 28, 25, 2);
+		
+	If GT = Dialog_IndexAtTime(47) + 20 then 
+		Hero_WalkTo('Teryton', 13, 11, 0);
+		
+	If GT = Dialog_IndexAtTime(63) then 
+		Hero_WalkTo('Dyron', 4, 24, 6);
+	
+	//teth comes here
+	If GT = Dialog_IndexAtTime(63) + 10 then 
+	begin
+		Hero_WalkTo('Itis', 47, 34, 2);
+		Hero_WalkTo('Teth', 49, 34, 6);
+		A.CinematicPanTo(PLAYER, 48, 34, 100);
+	end;
+	
+	If GT = Dialog_IndexAtTime(70) then 
+		Hero_WalkTo('Teryton', 39, 6, 2);
+	
+	If GT = Dialog_IndexAtTime(79) then 
+		Hero_WalkTo('Teth', 83, 46, 4);
+		
+	If GT = Dialog_IndexAtTime(80) then 
+	begin
+		A.CinematicPanTo(PLAYER, 31, 24, 140);
+		Hero_WalkTo('Itis', 31, 24, 7);
+	end;
+		
+	//Teryton and Itis
+	If GT = Dialog_IndexAtTime(80) + 30 then 
+		Hero_WalkTo('Teryton', 29, 22, 3);
+	If GT = Dialog_IndexAtTime(101) then 
+		Hero_WalkTo('Teryton', 4, 25, 3);
+	
+end;
+
+
+procedure OnMissionStart;
+begin		
+	Hero_AddFromLoc(27, 24, -1, 'Malcolm', true);
+	Hero_AddFromLoc(27, 26, -1, 'Attylia', true);
+	Hero_AddFromLoc(28, 23, -1, 'Dyron', true);
+	Hero_AddFromLoc(32, 23, -1, 'Drein', true);
+	Hero_AddFromLoc(33, 24, -1, 'Teryton', true);
+	Hero_AddFromLoc(33, 26, -1, 'Itis', true);
+	Hero_AddFromLoc(32, 27, -1, 'Merin', true);
+	Hero_AddFromLoc(30, 28, -1, 'Harion', true);
+	Hero_AddFromLoc(28, 28, -1, 'Czech', true);
+	Hero_AddFromLoc(33, 1, -1, 'Alan', true);
+	Hero_AddFromLoc(68, 41, -1, 'Teth', true);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(30, 25);
+	Dialog_Add(50, 58, Hero_IDByName('Harion') );
+	Dialog_Add(51, 57, Hero_IDByName('Teryton') );
+	Dialog_Add(52, 43, Hero_IDByName('Attylia') );
+	Dialog_Add(53, 31, Hero_IDByName('Merin') );
+	Dialog_Add(54, 28, Hero_IDByName('Harion') );
+	Dialog_Add(55, 20, Hero_IDByName('Drein') );
+	Dialog_Add(56, 24, Hero_IDByName('Alan') );
+	Dialog_Add(57, 38, Hero_IDByName('Drein') );
+	Dialog_Add(58, 24, Hero_IDByName('Harion') );
+	Dialog_Add(59, 55, Hero_IDByName('Drein') );
+	Dialog_Add(60, 25, Hero_IDByName('Harion') );
+	Dialog_Add(61, 25, Hero_IDByName('Harion') );
+	Dialog_Add(62, 86, Hero_IDByName('Alan') );
+	Dialog_Add(63, 91, Hero_IDByName('Alan') );
+	Dialog_Add(64, 80, Hero_IDByName('Alan') );
+	Dialog_Add(65, 24, Hero_IDByName('Attylia') );
+	Dialog_Add(66, 89, Hero_IDByName('Harion') );
+	Dialog_Add(67, 27, Hero_IDByName('Harion') );
+	Dialog_Add(68, 20, Hero_IDByName('Drein') );
+	Dialog_Add(69, 79, Hero_IDByName('Alan') );
+	Dialog_Add(70, 72, Hero_IDByName('Alan') );
+	Dialog_Add(71, 46, Hero_IDByName('Malcolm') );
+	Dialog_Add(72, 65, Hero_IDByName('Harion') );
+	Dialog_Add(73, 43, Hero_IDByName('Teryton') );
+	Dialog_Add(74, 76, Hero_IDByName('Dyron') );
+	Dialog_Add(75, 41, Hero_IDByName('Dyron') );
+	Dialog_Add(76, 48, Hero_IDByName('Merin') );
+	Dialog_Add(77, 36, Hero_IDByName('Harion') );
+	Dialog_Add(78, 49, Hero_IDByName('Drein') );
+	Dialog_Add(79, 37, Hero_IDByName('Harion') );
+	Dialog_Add(80, 56, Hero_IDByName('Teryton') );
+	Dialog_Add(81, 23, Hero_IDByName('Czech') );
+	Dialog_Add(82, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(83, 97, Hero_IDByName('Czech') );
+	Dialog_Add(84, 43, Hero_IDByName('Attylia') );
+	Dialog_Add(85, 38, Hero_IDByName('Itis') );
+	Dialog_Add(86, 25, Hero_IDByName('Teryton') );
+	Dialog_Add(87, 63, Hero_IDByName('Merin') );
+	Dialog_Add(88, 29, Hero_IDByName('Harion') );
+	Dialog_Add(89, 39, Hero_IDByName('Harion') );
+	
+	Dialog_Add(90, 31, Hero_IDByName('Itis') );
+	Dialog_Add(91, 36, Hero_IDByName('Dyron') );
+	Dialog_Add(92, 20, Hero_IDByName('Itis') );
+	Dialog_Add(93, 101, Hero_IDByName('Dyron') );
+	Dialog_Add(94, 80, Hero_IDByName('Dyron') );
+	Dialog_Add(95, 43, Hero_IDByName('Itis') );
+	Dialog_Add(96, 25, Hero_IDByName('Dyron') );
+	Dialog_Add(97, 98, Hero_IDByName('Itis') );
+	Dialog_Add(98, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(99, 106, Hero_IDByName('Itis') );
+	Dialog_Add(100, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(101, 55, Hero_IDByName('Itis') );
+	Dialog_Add(102, 27, Hero_IDByName('Itis') );
+	Dialog_Add(103, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(104, 31, Hero_IDByName('Itis') );
+	Dialog_Add(105, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(106, 29, Hero_IDByName('Itis') );
+	Dialog_Add(107, 34, Hero_IDByName('Itis') );
+	Dialog_Add(108, 64, Hero_IDByName('Itis') );
+	Dialog_Add(109, 51, Hero_IDByName('Itis') );
+	Dialog_Add(110, 48, Hero_IDByName('Itis') );
+	Dialog_Add(111, 71, Hero_IDByName('Itis') );
+	Dialog_Add(112, 71, Hero_IDByName('Itis') );
+	
+	Dialog_AddEmpty(130);
+	
+	Dialog_Add(113, 31, Hero_IDByName('Itis') );
+	Dialog_Add(114, 68, Hero_IDByName('Teth') );
+	Dialog_Add(115, 35, Hero_IDByName('Itis') );
+	Dialog_Add(116, 32, Hero_IDByName('Teth') );
+	Dialog_Add(117, 46, Hero_IDByName('Itis') );
+	Dialog_Add(118, 48, Hero_IDByName('Teth') );
+	Dialog_Add(119, 61, Hero_IDByName('Itis') );
+	Dialog_Add(120, 20, Hero_IDByName('Teth') );
+	Dialog_Add(121, 70, Hero_IDByName('Itis') );
+	Dialog_Add(122, 27, Hero_IDByName('Teth') );
+	Dialog_Add(123, 34, Hero_IDByName('Itis') );
+	Dialog_Add(124, 34, Hero_IDByName('Itis') );
+	Dialog_Add(125, 24, Hero_IDByName('Teth') );
+	Dialog_Add(126, 80, Hero_IDByName('Itis') );
+	Dialog_Add(127, 72, Hero_IDByName('Itis') );
+	Dialog_Add(128, 29, Hero_IDByName('Teth') );
+	
+	Dialog_Add(129, 27, Hero_IDByName('Itis') );
+	Dialog_AddEmpty(150);
+	
+	Dialog_Add(130, 26, Hero_IDByName('Itis') );
+	Dialog_Add(131, 24, Hero_IDByName('Teryton') );
+	Dialog_Add(132, 36, Hero_IDByName('Itis') );
+	Dialog_Add(133, 39, Hero_IDByName('Teryton') );
+	Dialog_Add(134, 79, Hero_IDByName('Itis') );
+	Dialog_Add(135, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(136, 20, Hero_IDByName('Itis') );
+	Dialog_Add(137, 45, Hero_IDByName('Teryton') );
+	Dialog_Add(138, 54, Hero_IDByName('Itis') );
+	Dialog_Add(139, 22, Hero_IDByName('Teryton') );
+	Dialog_Add(140, 52, Hero_IDByName('Itis') );
+	Dialog_Add(141, 68, Hero_IDByName('Teryton') );
+	Dialog_Add(142, 40, Hero_IDByName('Itis') );
+	Dialog_Add(143, 26, Hero_IDByName('Itis') );
+	Dialog_Add(144, 59, Hero_IDByName('Teryton') );
+	Dialog_Add(145, 28, Hero_IDByName('Itis') );
+	Dialog_Add(146, 41, Hero_IDByName('Teryton') );
+	Dialog_Add(147, 77, Hero_IDByName('Itis') );
+	Dialog_Add(148, 84, Hero_IDByName('Itis') );
+	Dialog_Add(149, 20, Hero_IDByName('Itis') );
+	Dialog_Add(150, 35, Hero_IDByName('Teryton') );
+
+
+
+	Dialog_SetVictoryAfter;
+end;

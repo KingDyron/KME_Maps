@@ -1,0 +1,311 @@
+const	
+	PLAYER = 6;
+	
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{$DEFINE ATTILIA}
+{$DEFINE TANK}
+{$I KD_HeroAbilities.script}
+
+type 
+	TKDHouseToBuild = record
+		HouseType : Integer;
+		Pos : TKMPoint;
+		Built : Boolean;
+	end;
+	
+var 
+	HousesToBuildCount : Integer;
+	HousesToBuild : array of TKDHouseToBuild;
+	
+	PanelID : Integer;
+	HousesList : array of record
+		HT : Integer;
+		ToBuild, Built : Integer;
+		ControlID : Integer;
+	end;
+	
+	GolemAttackTime, GolemAttackDelay : Integer;
+	
+	MissionFinished : Boolean;
+	dialogEndTime : Integer;
+	gMalcolm : Integer;
+	
+	
+procedure MarkHouseArea(aHouseType : Integer; aX, aY : Integer; Marked : Boolean);
+var
+	X, Y, dx, dy: integer;
+	entOff : TKMPoint;
+	area : TKMHouseAreaNew;
+begin
+	area := S.HouseArea(aHouseType);
+	entOff := S.HouseEntranceOffset(aHouseType);
+	
+	for Y := 1 to 5 do 
+	for X := 1 to 5 do 
+	If area[Y][X] > 0 then 
+	begin
+		dx := aX + X - entOff.X - 3;
+		dY := aY + Y - entOff.Y - 4;
+		
+		If (dX > 1) and (dY > 1) then
+			A.MapTileSelect(dx, dy, Marked);
+	end;
+	
+	
+end;
+
+procedure SetUpHouses;
+var arr : array of Integer;
+	pos : TKMPoint;
+	I, J, C: integer;
+	HT : TKMHouseType;
+	addNew : Boolean;
+begin
+
+	arr := S.PlayerGetAllHouses(PLAYER);
+	
+	for I := 0 to high(arr) do
+	begin
+		HT := S.HouseTypeEx(arr[I]);
+		If (HT in [htCoalMine, htGoldMine, htIronMine, htIronSmithy, htQuarry, htPottery, htMetallurgists, htWoodcutters, 
+					htSawmill, htSwine, htMill, htBakery, htFarm, htVineyard, htFishermans])
+		and (S.KaMRandom <= 0.5) then
+		begin
+		
+			If HousesToBuildCount >= length(HousesToBuild) then 
+				SetLength(HousesToBuild, HousesToBuildCount + 30);
+			pos := S.HousePosition(arr[I]);
+			HousesToBuild[HousesToBuildCount].HouseType := S.HouseTypeToID(HT);
+			HousesToBuild[HousesToBuildCount].Pos := pos;
+			HousesToBuild[HousesToBuildCount].Built := false;
+			MarkHouseArea(HousesToBuild[HousesToBuildCount].HouseType, HousesToBuild[HousesToBuildCount].Pos.X, HousesToBuild[HousesToBuildCount].Pos.Y, true);
+			
+			Inc(HousesToBuildCount);
+			
+			A.HouseDestroy(arr[I], true);
+		
+		end;
+	end;
+	SetLength(HousesToBuild, HousesToBuildCount);
+	C := 0;
+	SetLength(HousesList, 20);
+	for I := 0 to HousesToBuildCount - 1 do 
+	begin
+		addNew := true;
+		for J := 0 to C - 1 do
+			If HousesList[J].HT = HousesToBuild[I].HouseType then
+			begin
+				Inc(HousesList[J].ToBuild);
+				AddNew := false;
+				Break;
+			end;
+		If not addNew then 
+			Continue;
+		HousesList[C].HT := HousesToBuild[I].HouseType;
+		HousesList[C].ToBuild := 1;
+		HousesList[C].Built := 0;
+		Inc(C);
+	end;
+	HousesList[C].HT := 30;
+	HousesList[C].ToBuild := 50;
+	HousesList[C].Built := 0;
+	Inc(C);
+	SetLength(HousesList, C);
+	A.PlayerAddWorkers(PLAYER, true);
+end;
+
+procedure CreateNewPanel;
+var I : Integer;
+begin
+	PanelID := AddPanel(260, 90, 200, 100 + 36*length(HousesList), 39, 26);
+	AddLabel(PanelID, 5, 5, 150, 20, 26);
+	for I := 0 to high(HousesList) do
+	begin	
+		AddButtonFlat(PanelID, 5, 30 + I * 36, 33, 33, 0, 0, S.HouseTypeGuiIcon(HousesList[I].HT));
+		HousesList[I].ControlID := AddLabel(PanelID, 43, 40 + I * 36, 100, 20, 1);
+		A.PanelControlCaption(PLAYER, HousesList[I].ControlID, IntToStr(HousesList[I].Built) + ' / ' + IntToStr(HousesList[I].ToBuild));
+	end;
+	PanelShow(PanelID);
+end;
+
+procedure SpawnGolems;
+begin	
+	If MissionFinished then 
+		Exit;
+	
+	If GolemAttackDelay > 500 then 
+		GolemAttackDelay := GolemAttackDelay - 100;
+	GolemAttackTime := GT + S.KaMRandomI(GolemAttackDelay) + 100;
+	
+	If S.KaMRandomI(100) <= 15 then 	
+	begin
+		A.GiveGroup(0, 40, 107, 179, 0, 1, 4);
+		If S.KaMRandomI(8) >= 7 then 
+			A.GiveGroup(0, 40, 117, 179, 0, 1, 4);
+	end
+	else
+		A.GiveGroup(0, 39, 107, 179, 0,  1 + S.KaMRandomI(12), 4);
+end;
+
+procedure SpawnMalcolm;
+var I : integer;
+begin
+	gMalcolm := S.GroupMember(A.GiveGroup(PLAYER, 16, 114, 86, 3, 1, 1), 0);	
+	SpaceShip_DoPortalFlash(114, 86);
+	
+	for I := 0 to gDialog.Count - 1 do 
+		gDialog.Messages[I].UnitID := gMalcolm;
+end;
+
+procedure CheckObjectives;
+var I : integer;
+begin
+
+	for I := 0 to high(HousesList) do 
+		If HousesList[I].Built < HousesList[I].ToBuild then
+			Exit;
+	If MissionFinished then 
+		Exit;
+	If S.UnitType(gTank) = 23 then 
+		Exit;
+		
+	MissionFinished := true;
+	Hero_Teleport('Attylia', 118, 95, 0);
+	Hero_Teleport('Tank', 98, 91, 0);
+	A.GroupOrderWalk(Hero_GroupIDByName('Tank'), 115, 89, 0);
+	A.GroupOrderWalk(Hero_GroupIDByName('Attylia'), 117, 87, 6);
+	Dialog_Loc(116, 88);
+	Dialog_SetStartTime(1);
+	Dialog_Add(60, 82, Hero_IDByName('Attylia') );
+	Dialog_Add(61, 31, Hero_IDByName('Attylia') );
+	Dialog_Add(62, 76, -1 );
+	Dialog_Add(63, 22, Hero_IDByName('Attylia') );
+	Dialog_Add(64, 29, -1 );
+	Dialog_Add(65, 20, Hero_IDByName('Tank') );
+	Dialog_Add(66, 62, -1 );
+	Dialog_Add(67, 167, Hero_IDByName('Tank') );
+	Dialog_Add(68, 32, Hero_IDByName('Attylia') );
+	Dialog_Add(69, 122, -1 );
+	Dialog_Add(70, 25, Hero_IDByName('Attylia') );	
+	dialogEndTime := Dialog_EndTime;
+end;
+
+procedure OnHousePlanPlaced(aPlayer, aX, aY, aHouseType : Integer);
+var I : Integer;
+	notFound : Boolean;
+begin
+	notFound := true;
+	
+	for I := 0 to HousesToBuildCount - 1 do 
+		If (HousesToBuild[I].HouseType = aHouseType) and not HousesToBuild[I].Built 
+			and (HousesToBuild[I].Pos.X = aX) and (HousesToBuild[I].Pos.Y = aY) then 
+		begin
+			notFound := false;
+			Exit;
+		end;		
+		
+	//allow building walls above the gate
+	If aHouseType in [30, 31, 32, 33, 34] then
+		If U.InAreaI(aX, aY, 76, 116, 154, 166) then
+			notFound := false;
+	If notFound then 
+		A.PlanRemove(aPlayer, aX, aY);
+end;
+
+procedure OnHouseBuilt(aHouse : Integer);
+var HT : Byte;
+	Pos : TKMPoint;
+	I : Integer;
+begin
+	Pos := S.HousePosition(aHouse);
+	HT := S.HouseType(aHouse);
+	If HT in [30, 31, 32, 33, 34] then
+			HT := 30;
+	for I := 0 to HousesToBuildCount - 1 do
+		If (HousesToBuild[I].HouseType = HT) and not HousesToBuild[I].Built 
+			and (HousesToBuild[I].Pos.X = Pos.X) and (HousesToBuild[I].Pos.Y = Pos.Y) then 
+		begin
+			HousesToBuild[I].Built := true;
+			MarkHouseArea(HT, Pos.X, Pos.Y, false);
+			Break;
+		end;	
+	for I := 0 to high(HousesList) do
+		If HousesList[I].HT = HT then 
+		begin
+			Inc(HousesList[I].Built);
+			If HousesList[I].Built >= HousesList[I].ToBuild then 
+				A.PanelControlCaption(PLAYER, HousesList[I].ControlID, '[$00FF00]' + IntToStr(HousesList[I].Built) + ' / ' + IntToStr(HousesList[I].ToBuild))
+			else
+				A.PanelControlCaption(PLAYER, HousesList[I].ControlID, IntToStr(HousesList[I].Built) + ' / ' + IntToStr(HousesList[I].ToBuild));
+			Break;
+		end;
+	
+end;
+
+
+procedure OnTick;
+begin
+	GT := S.GameTime;		
+	If GT = 1 then 
+		CreateNewPanel;
+	If GT = 1000 then
+		A.ShowMsg(-1, IntToMsg(55));
+	If GT = GolemAttackTime then 
+		SpawnGolems;
+	If GT mod 20 = 0 then 
+		CheckObjectives;
+		
+		
+	If MissionFinished then 
+	begin
+		If GT = Dialog_IndexAtTime(1) then 
+			SpawnMalcolm;
+			
+			
+		If GT = dialogEndTime then 
+			A.PlayerWin([PLAYER], true);
+	end;
+end;
+
+procedure OnMissionStart;
+begin	
+	Hero_AddFromLoc(117, 88, 14, 'Attylia', false);
+	Hero_AddFromLoc(115, 87, 15, 'Tank', false);
+	
+	gTank := Hero_IDByName('Tank');
+	gAttilia := Hero_IDByName('Attylia');
+	gArrowPenetrationChance := 30;
+	
+	Hero_SetStats('Attylia', 5, 340, 80, 3, 26, 9, 5, 1);
+	Hero_SetStats('Tank', 4, 60, 5, 4, 26, 8, 2, 0);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	Dialog_Loc(116, 88);
+	Dialog_SetStartTime(1);
+	Dialog_Add(50, 72, Hero_IDByName('Attylia') );
+	Dialog_Add(51, 74, Hero_IDByName('Attylia') );
+	Dialog_Add(53, 160, Hero_IDByName('Attylia') );
+	Dialog_Add(54, 48, Hero_IDByName('Tank') );
+	Dialog_Add(56, 82, Hero_IDByName('Attylia') );
+	Dialog_Add(57, 89, Hero_IDByName('Tank') );
+	Dialog_SetEndMsg(59);
+
+	SetUpHouses;
+	
+	GolemAttackDelay := 3600;
+	GolemAttackTime := 3600;
+	
+	gMalcolm := -1;
+end;

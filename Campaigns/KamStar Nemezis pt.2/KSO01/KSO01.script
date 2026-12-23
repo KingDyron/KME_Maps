@@ -1,0 +1,136 @@
+const	
+	PLAYER = 5;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+	
+var gAttylia, gMalcolm, gHarion, gDyron, gTristian : Integer;
+
+procedure OnTick;
+var old : Integer;
+begin
+	GT := S.GameTime;
+	
+	If GT = Dialog_IndexAtTime(17) then 
+		A.FogCoverAll(PLAYER);
+		
+	If GT = Dialog_IndexAtTime(18) then 
+	begin
+		A.FogRevealRect(PLAYER, 29, 73, 109, 159);
+		Dialog_ReplaceUnit(gMalcolm, S.UnitAt(48, 119));
+		gMalcolm := S.UnitAt(48, 119);
+		A.GroupOrderWalk(S.UnitsGroup(gMalcolm), 61, 121, 4);
+		A.CinematicPanTo(PLAYER, 52, 118, 0);
+	end;
+	If GT = Dialog_IndexAtTime(18) + 1 then 
+		A.CinematicPanTo(PLAYER, 60, 121, 100);
+		
+	If GT = Dialog_IndexAtTime(19) then 
+		A.GroupOrderWalk(S.UnitsGroup(gTristian), 70, 133, 0);
+	If GT = Dialog_IndexAtTime(21) then 
+		A.CinematicPanTo(PLAYER, 70, 143, 0);
+		
+	If GT = Dialog_IndexAtTime(22) then 
+	begin
+		A.CinematicPanTo(PLAYER, 68, 112, 0);
+		A.CinematicPanTo(PLAYER, 68, 125, 120);
+		
+		old := gMalcolm;
+		A.UnitKill(gMalcolm, true);
+		gMalcolm := S.GroupMember(A.GiveGroup(0, 16, 67, 107, 4, 1, 1), 0);
+		Dialog_ReplaceUnit(old, gMalcolm);
+		
+		old := gAttylia;
+		gAttylia := S.GroupMember(A.GiveGroup(0, 16, 68, 107, 4, 1, 1), 0);
+		Dialog_ReplaceUnit(old, gAttylia);
+		
+		old := gHarion;
+		gHarion := S.GroupMember(A.GiveGroup(1, 16, 69, 107, 4, 1, 1), 0);
+		Dialog_ReplaceUnit(old, gHarion);
+		
+		old := gDyron;
+		gDyron := S.GroupMember(A.GiveGroup(1, 26, 70, 107, 4, 1, 1), 0);
+		Dialog_ReplaceUnit(old, gDyron);
+		
+		A.GroupOrderWalk(S.UnitsGroup(gMalcolm), 67, 119, 4);
+		A.GroupOrderWalk(S.UnitsGroup(gAttylia), 68, 119, 4);
+		A.GroupOrderWalk(S.UnitsGroup(gHarion), 69, 119, 4);
+		A.GroupOrderWalk(S.UnitsGroup(gDyron), 70, 119, 4);		
+		
+	end;
+	
+	
+end;
+
+
+procedure OnMissionStart;
+var I : Integer;
+begin	
+	gTristian := S.UnitAt(70, 145);
+	gDyron := S.UnitAt(72, 53);
+	gMalcolm := S.UnitAt(73, 37);
+	gAttylia := S.UnitAt(72, 37);
+	gHarion := S.UnitAt(79, 38);
+	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(72, 40);		
+	Dialog_Add(50, 20, gDyron );
+	Dialog_Add(51, 22, gAttylia );
+	Dialog_Add(52, 35, gAttylia );
+	Dialog_Add(53, 47, gAttylia );
+	Dialog_Add(54, 46, gAttylia );
+	Dialog_Add(55, 37, gAttylia );
+	Dialog_Add(56, 54, gAttylia );
+	Dialog_Add(57, 36, gAttylia );
+	Dialog_Add(58, 20, gMalcolm );
+	Dialog_Add(59, 38, gAttylia );
+	Dialog_Add(60, 44, gAttylia );
+	Dialog_Add(61, 87, gAttylia );
+	Dialog_Add(62, 34, gAttylia );
+	Dialog_Add(63, 20, gAttylia );
+	Dialog_Add(64, 33, gDyron );
+	Dialog_Add(65, 74, gAttylia );
+	Dialog_Add(66, 20, gMalcolm );
+	Dialog_Add(67, 30, -1 );
+	Dialog_Add(68, 42, gMalcolm );
+	Dialog_Add(69, 97, gMalcolm );
+	Dialog_Add(70, 40, gMalcolm );
+	Dialog_AddEmpty(40);
+	Dialog_Add(71, 41, gAttylia );
+	Dialog_Add(72, 20, gDyron );
+	Dialog_Add(73, 30, gHarion );
+	Dialog_Add(74, 20, gMalcolm );
+	Dialog_Add(75, 27, gHarion );
+	Dialog_Add(76, 30, gTristian );
+	Dialog_Add(77, 78, gTristian );
+	Dialog_Add(78, 41, gMalcolm );
+	Dialog_Add(79, 49, gTristian );
+	Dialog_Add(80, 72, gAttylia );
+	Dialog_Add(81, 86, gHarion );
+	Dialog_Add(82, 27, gMalcolm );
+	Dialog_Add(83, 60, gTristian );
+	Dialog_Add(84, 24, gMalcolm );
+	Dialog_SetVictoryAfter;
+	
+	
+	A.FogCoverAll(PLAYER);
+	A.FogRevealRect(PLAYER, 55, 24, 90, 59);
+	for I := 0 to 6 do 
+		A.PlayerShareFogCompliment(PLAYER, I, false);
+end;

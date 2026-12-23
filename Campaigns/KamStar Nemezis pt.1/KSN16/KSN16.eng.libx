@@ -1,0 +1,64 @@
+50:Malcolm: I see a village not far from here, to the east. Perhaps I'll find someone there who can tell me something about the Frozen Abyss.
+51:[$FFFFE4]Fisherman[$FFFFFF]: Greetings, stranger. What brings you here?
+52:Malcolm: Do you happen to know where the Frozen Abyss is located?
+53:[$FFFFE4]Fisherman[$FFFFFF]: I have no idea. But my brother-he used to take an interest in the lay of the land. He lives to the southwest of here.
+54:[$FFFFE4]Fisherman[$FFFFFF]: Your colors suggest you're from Valtaria.
+55:Malcolm: Greetings, observant fisherman. I am searching for the Frozen Abyss.
+56:[$FFFFE4]Fisherman[$FFFFFF]: Another fool from Artidram. Go talk to my brother; he lives in the eastern part of this region.
+57:Malcolm: Perhaps you, at least, could tell me where the Frozen Abyss is?
+58:[$FFFFE4]Fisherman[$FFFFFF]: Ahhh. Yet another one.
+59:Malcolm: What do you mean?
+60:[$FFFFE4]Fisherman[$FFFFFF]: You aren't the first person to venture into the Frozen Abyss.
+61:Malcolm: How many have there been?
+62:[$FFFFE4]Fisherman[$FFFFFF]: I don't recall, but not everyone who went in came back-and those who did, returned with nothing. If there's anything there, it certainly isn't easy to obtain.
+63:Malcolm: Do you know where the entrance is?
+64:[$FFFFE4]Fisherman[$FFFFFF]: Follow the mountain range toward the northeast. 
+65:Go and talk to the villagers whose village lies to the east.
+66:Malcolm: It's so dark in here. I should have brought a torch. Hardly any sunlight reaches this place.
+67:Malcolm: Well, would you look at that... No turning back now:5_00157
+68:Find a way out of the glacier.
+
+
+69:Malcolm: A dead end... Ugh, as if things couldn't get any more complicated.
+70:[$FFFFFF]Voice: Welcome to your challenge, Malcolm.
+71:Malcolm: Great, now I'm starting to hear voices out of nowhere.
+72:Voice: You still have a long way to go. Soon, hunger will begin to take its toll.
+73:Malcolm: Don't you worry-assuming you even have a head to worry with! I've already had some fremon juice. It's got an interesting taste. It also warmed me up quite nicely; I don't even feel the cold anymore.
+74:Voice: You always look ahead. It's the trait I've admired most in you-and I've been watching you for a very long time.
+75:Malcolm: You've been watching me?? For a long time? Are you some kind of god?
+76:Voice: What you desire most lies just beyond these rocks.
+77:Malcolm: Which rocks?? Everywhere I look, there are rocks...
+78:Malcolm: Hello??
+79:---S I L E N C E---
+80:Malcolm: Fantastic... I just hope these "hallucinations" are actually some kind of message from the beyond.
+
+81:Malcolm: A human didn't build this...
+82:Malcolm: A strange platform...
+83:[$FFFFFF]Voice: That which you desire most...
+84:Malcolm: It's just a hammer. I have plenty of hammers. This isn't what I desire most.
+85:[$FFFFFF]Voice: What you desire most is to solve every problem. This artifact is that very solution...
+86:Malcolm: I wonder, which problem? It's a hammer, not some weapon of mass destruction.
+87:[$FFFFFF]Voice: In time, you shall know the truth.
+88:Malcolm: That's not even remotely helpful. Thanks for your "help" Voice. As always, I can count on you.
+
+89:Malcolm: Great... Someone's put up a wall here... Alright, I've got an idea, but first I need to get a fire going in this dark pit. Come on, player-get me moving and find some wood and coal.
+90:Malcolm: Ooh, Fremons. I'll have a drink. Might be hard to come by food later on.
+
+91:Malcolm: Got the wood.
+92:Malcolm: This coal is going to burn nicely. I can already feel the warmth.
+93:Find a snow-covered cave where Malcolm can light a fire.
+
+94:Malcolm: This is completely useless.
+95:Malcolm: Who do you take me for? This is all rotted through.
+96:Malcolm: Too wet. Keep looking.
+97:Malcolm: Listen, friend. If you want to build something beautiful, you need good materials-not this junk. Keep searching.
+98:Malcolm: Click... Click... Click... There we go... Ahhh, that's nice and warm. Right, now I need to find parts for the machines.
+99:Search the caves for parts for the siege machines.
+
+100:Malcolm: This will work.
+101:Malcolm: Beautiful.
+102:Malcolm: Excellent.
+103:Malcolm: That's everything I need. I should head back to the campfire and continue my work there.
+104:Malcolm: Building, building, we're building...
+105:Malcolm: And there it is... Thank you very much.
+106:Destroy the wall and leave the cave.

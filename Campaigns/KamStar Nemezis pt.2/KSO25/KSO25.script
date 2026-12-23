@@ -1,0 +1,119 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+var oldT, oldD : Integer;
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	
+	If GT = Dialog_IndexAtTime(1) then 
+		Animation_AddRotation(Hero_IDByName('Teth'), 2, 2, adForward);
+		
+	If GT = Dialog_IndexAtTime(4) then 
+		Hero_WalkTo('Dyron', 16, 16, 6);
+	If GT = Dialog_IndexAtTime(4) + 5 then 
+		A.GroupOrderStorm(Hero_GroupIDByName('Teth'));
+	If GT = Dialog_IndexAtTime(4) + 40 then 
+		A.SpecialAnimAddFront(15, 16, [1571, 1572, 1573, 1574, 1575, 1576, 1577], 1);
+		
+		
+	If GT = Dialog_IndexAtTime(4) + 42 then 
+		Hero_Teleport('Dyron', 17, 16, 6);
+		
+		
+	If GT = Dialog_IndexAtTime(4) + 44 then 
+		Hero_Teleport('Dyron', 19, 16, 7);
+		
+	If GT = Dialog_IndexAtTime(4) + 46 then 
+	begin
+		Hero_Teleport('Dyron', 22, 16, 1);
+		Dialog_ReplaceUnit(oldD, Hero_IDByName('Dyron'));
+	end;
+		
+	If GT = Dialog_IndexAtTime(4) + 41 then 
+		Hero_Teleport('Teth', 14, 16, 2);
+	If GT = Dialog_IndexAtTime(4) + 43 then 
+		Hero_Teleport('Teth', 12, 16, 1);
+	If GT = Dialog_IndexAtTime(4) + 45 then 
+	begin
+		Hero_Teleport('Teth', 10, 16, 6);
+		Dialog_ReplaceUnit(oldT, Hero_IDByName('Teth'));
+	end;
+	
+	If GT = Dialog_IndexAtTime(7) then 
+		Hero_WalkTo('Dyron', 19, 16, 6);
+		
+	If GT = Dialog_IndexAtTime(8) then 
+		Animation_AddRotation(Hero_IDByName('Teth'), 2, 2, adBackward);
+		
+	If GT = Dialog_IndexAtTime(19) - 1 then 
+		Hero_Teleport('Dyron', 20, 16, 6);
+	If GT = Dialog_IndexAtTime(19) then 
+		Hero_Teleport('Dyron', 21, 16, 6);
+	If GT = Dialog_IndexAtTime(19) + 1 then 
+		Hero_Teleport('Dyron', 22, 16, 6);
+	If GT = Dialog_IndexAtTime(19) + 2 then 
+		Hero_Teleport('Dyron', 23, 16, 6);
+	If GT = Dialog_IndexAtTime(19) + 3 then 
+		Hero_Teleport('Dyron', 24, 16, 6);
+	If GT = Dialog_IndexAtTime(19) + 4 then 
+		Hero_Teleport('Dyron', 25, 16, 6);
+	If GT = Dialog_IndexAtTime(19) + 5 then 
+		Hero_Teleport('Dyron', 26, 16, 6);
+	If GT = Dialog_IndexAtTime(19) + 6 then 
+		Hero_Teleport('Dyron', 27, 16, 6);
+	If GT = Dialog_IndexAtTime(19) + 7 then 
+		A.UnitKill(Hero_IDByName('Dyron'), true);
+		
+	If GT = Dialog_IndexAtTime(19) - 2 then 
+		A.SpecialAnimAddFront(18, 16, [1571, 1572, 1573, 1574, 1575, 1576, 1577], 1);
+end;
+
+
+procedure OnMissionStart;
+begin		
+	Hero_AddFromLoc(31, 16, -1, 'Dyron', false);
+	Hero_AddFromLoc(10, 16, -1, 'Teth', false);
+	oldT := Hero_IDByName('Teth');
+	oldD := Hero_IDByName('Dyron');
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(16, 16);
+	Dialog_Add(50, 31, Hero_IDByName('Teth') );
+	Dialog_Add(51, 46, Hero_IDByName('Teth') );
+	Dialog_Add(52, 27, Hero_IDByName('Dyron') );
+	Dialog_Add(53, 52, Hero_IDByName('Teth') );
+	Dialog_Add(54, 20, Hero_IDByName('Dyron') );
+	Dialog_AddEmpty(30);
+	Dialog_Add(55, 20, Hero_IDByName('Teth') );
+	Dialog_Add(56, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(57, 20, Hero_IDByName('Teth') );
+	Dialog_Add(58, 24, Hero_IDByName('Dyron') );
+	Dialog_Add(59, 50, Hero_IDByName('Dyron') );
+	Dialog_Add(60, 75, Hero_IDByName('Teth') );
+	Dialog_Add(61, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(62, 73, Hero_IDByName('Teth') );
+	Dialog_Add(63, 22, Hero_IDByName('Dyron') );
+	Dialog_Add(64, 35, Hero_IDByName('Teth') );
+	Dialog_Add(65, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(66, 77, Hero_IDByName('Teth') );
+	Dialog_Add(67, 92, Hero_IDByName('Teth') );
+	Dialog_Add(67, 7, -1 );
+	Dialog_SetVictoryAfter;
+end;

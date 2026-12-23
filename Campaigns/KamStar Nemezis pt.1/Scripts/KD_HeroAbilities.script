@@ -1,0 +1,103 @@
+
+{$DEFINE ATTILIA}
+{$DEFINE TANK}
+
+
+var
+	gAttilia : Integer;
+	gArrowPenetrationChance : Integer;
+	
+	gTank : Integer;
+	gTankTransformationTime : Integer;
+	
+	
+procedure Special_KillNotAllied(aX, aY, aOwner : Integer);
+var U : Integer;
+begin
+	U := S.UnitAt(aX, aY);
+	If U <= 0 then 
+		Exit;
+	If S.PlayerAllianceCheck(S.UnitOwner(U), aOwner) then 
+		Exit;
+	A.UnitKill(U, false);
+end;
+{$IFDEF ATTILIA}	
+{$EVENT evtUnitHit: OnUnitHitAttilia}
+procedure OnUnitHitAttilia(aUnit, aAttacker : integer);
+var I, dir : Integer;
+	Pos : TKMPoint;
+	
+begin
+
+	If (aAttacker = gAttilia) and (S.KaMRandomI(100) <= gArrowPenetrationChance) then 
+	begin
+		If S.UnitTypeEx(aUnit) in [utGolem, utGiant] then 
+			Exit;
+		
+		dir := S.UnitDirection(gAttilia);
+		Pos := S.UnitPosition(aUnit);
+		case dir of
+			0, 4: for I := -1 to 1 do Special_KillNotAllied(Pos.X, Pos.Y + I, S.UnitOwner(gAttilia));
+			1, 5: for I := -1 to 1 do Special_KillNotAllied(Pos.X + I, Pos.Y - I, S.UnitOwner(gAttilia));
+			2, 6: for I := -1 to 1 do Special_KillNotAllied(Pos.X + I, Pos.Y, S.UnitOwner(gAttilia));
+			3, 7: for I := -1 to 1 do Special_KillNotAllied(Pos.X + I, Pos.Y + I, S.UnitOwner(gAttilia));
+		end;
+	end;
+
+end;
+{$ENDIF}
+
+
+{$IFDEF TANK}	
+
+procedure TransformTank(aToHuman : Boolean);
+var I : Integer;
+	Pos : TKMPoint;
+	Dir : Integer;
+	heroIdx : Integer;
+begin
+	Pos := S.UnitPosition(gTank);
+	Dir := S.UnitDirection(gTank);
+	heroIdx := Hero_IndexOf('Tank');
+	A.UnitKill(gTank, true);
+	
+	If aToHuman then 
+	begin
+		gHero[heroIdx].GroupID := A.GiveGroup(PLAYER, 53, Pos.X, Pos.Y, dir, 1, 1);
+		gTank := S.GroupMember(gHero[heroIdx].GroupID, 0);
+		gHero[heroIdx].UnitID := gTank;
+		A.GroupMakeHero(gHero[heroIdx].GroupID, true);
+		Unit_SetStats(gTank, 4, 60, 5, 4, 26, 8, 2, 0);
+	end else
+	begin
+		gHero[heroIdx].GroupID := A.GiveGroup(PLAYER, 23, Pos.X, Pos.Y, dir, 1, 1);
+		gTank := S.GroupMember(gHero[heroIdx].GroupID, 0);
+		gHero[heroIdx].UnitID := gTank;
+		A.GroupMakeHero(gHero[heroIdx].GroupID, true);
+		gTankTransformationTime := GT + 1200;
+		
+		Unit_SetStats(gTank, 200, 320, 140, 10, 32, 3, 4, 250);
+	end;
+end;
+
+{$EVENT evtUnitAttacked: OnUnitAttackedTank}
+procedure OnUnitAttackedTank(aUnit, aAttacker : integer);
+var I, dir : Integer;
+	Pos : TKMPoint;	
+begin
+	If (aUnit = gTank) and (GT > gTankTransformationTime + 1800) then 
+		TransformTank(false);
+
+end;
+
+{$EVENT evtTick: OnTickTank}
+procedure OnTickTank;
+begin
+	If GT = gTankTransformationTime then 
+		TransformTank(true);
+		
+
+end;
+
+
+{$ENDIF}

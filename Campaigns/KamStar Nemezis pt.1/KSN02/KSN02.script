@@ -1,0 +1,264 @@
+const	
+	PLAYER = 11;
+	
+var GT : Cardinal;
+	dialogEnd : Cardinal;
+	
+	WarriorsGroups : array[0..2] of Integer;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+
+procedure DestroyGate(aStage : Integer);
+var i,l : Integer;
+begin
+		
+	If aStage = 0 then 
+	begin
+		A.SpecialAnimAddFront(57, 34, [1491, 1491, 1492, 1492, 1493, 1493, 1494, 1494, 1495, 1495], 1)
+		for i := 53 to 62 do
+			for l := 33 to 34 do
+				begin			
+					A.MapTileSet(i,l,35,S.KaMRandomI(4));
+					A.MapTileObjectSet(i,l,255);
+				end;
+	end;
+	If aStage = 1 then 
+	begin
+		A.MapTileSet(111 - 56,177 - 143,179,1);
+		A.MapTileSet(115 - 56,177 - 143,179,2);
+		A.MapTileSet(109 - 56,171 - 143,179,3);//
+		A.MapTileSet(114 - 56,173 - 143,179,0);
+	end;
+	If aStage = 2 then 
+	begin
+		A.MapTileSet(116 - 56,178 - 143,179,1);
+		A.MapTileSet(116 - 56,178 - 143,179,2);
+		A.MapTileSet(110 - 56,174 - 143,179,3);
+		A.MapTileSet(113 - 56,179 - 143,179,0);
+		A.MapTileSet(110 - 56,177 - 143,183,1);
+		A.MapTileSet(114 - 56,177 - 143,183,2);
+	end;
+	If aStage = 3 then 
+	begin
+		A.MapTileSet(111 - 56,171 - 143,183,2);//
+		A.MapTileSet(116 - 56,172 - 143,183,2);
+		A.MapTileSet(116 - 56,177 - 143,183,2);
+		A.MapTileSet(112 - 56,176 - 143,175,0);
+		A.MapTileSet(118 - 56,175 - 143,175,0);
+	end;
+	If aStage = 4 then 
+	begin
+		A.MapTileSet(113 - 56,177 - 143,175,1);
+		A.MapTileSet(109 - 56,175 - 143,175,1);
+		A.MapTileSet(111 - 56,176 - 143,175,2);
+		A.MapTileSet(112 - 56,175 - 143,175,2);
+		A.MapTileSet(115 - 56,176 - 143,175,2);
+	end;
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+		
+	If GT = dialogEnd then 
+		A.PlayerWin([PLAYER], true);
+	//valtaria
+	If GT = 60 then 
+	begin
+		A.FogCoverAll(PLAYER);
+		A.FogRevealRect(PLAYER, 66, 190, 126, 230);
+		Dialog_MoveCamera(98, 210);
+	end;
+	//valtaria gate
+	If GT = Dialog_IndexAtTime(2) + 30 then 
+	begin
+		A.FogCoverAll(PLAYER);
+		A.FogRevealRect(PLAYER, 15, 17, 109, 58);
+		Dialog_MoveCamera(61, 38);
+		
+		A.GroupOrderWalk(S.GroupAt(58, 45), 57, 35, 0);
+	end else
+	If GT = Dialog_IndexAtTime(2) + 130 then 
+		DestroyGate(0)
+	else
+	If GT = Dialog_IndexAtTime(2) + 133 then 
+		DestroyGate(1)
+	else
+	If GT = Dialog_IndexAtTime(2) + 136 then 
+		DestroyGate(2)
+	else
+	If GT = Dialog_IndexAtTime(2) + 139 then 
+		DestroyGate(3)
+	else
+	If GT = Dialog_IndexAtTime(2) + 142 then 
+		DestroyGate(4);
+	
+	//black
+	If GT = Dialog_IndexAtTime(4) then 
+		A.FogCoverAll(PLAYER);
+		
+	//hanrain
+	If GT = Dialog_IndexAtTime(4) + 50 then 
+	begin
+		A.FogCoverAll(PLAYER);
+		A.FogRevealRect(PLAYER, 123, 12, 169, 45);
+		Dialog_MoveCamera(145, 27);
+	end;
+	If GT = Dialog_IndexAtTime(4) + 65 then 
+		A.HouseAddDamage(S.HouseAt(147, 26), 100)
+	else
+	If GT = Dialog_IndexAtTime(4) + 67 then 
+		A.HouseAddDamage(S.HouseAt(147, 26), 100)
+	else
+	If GT = Dialog_IndexAtTime(4) + 69 then 
+		A.HouseAddDamage(S.HouseAt(147, 26), 100)
+	else
+	If GT = Dialog_IndexAtTime(4) + 71 then 
+		A.HouseAddDamage(S.HouseAt(147, 26), 100)
+	else
+	If GT = Dialog_IndexAtTime(4) + 74 then 
+	begin
+		A.HouseAddDamage(S.HouseAt(147, 26), 100);
+		A.GroupOrderWalk(A.GiveGroup(6, 26, 147, 27, 4, 1, 1), 128, 34, 1);
+		A.SpecialAnimAddFront(147, 26, [1491, 1491, 1492, 1492, 1493, 1493, 1494, 1494, 1495, 1495], 1)
+	end else
+	If GT = Dialog_IndexAtTime(4) + 76 then 
+		A.HouseAddDamage(S.HouseAt(147, 26), 100)
+	else
+	If GT = Dialog_IndexAtTime(4) + 80 then 
+		A.HouseAddDamage(S.HouseAt(147, 26), 100);
+	
+	//black
+	If GT = Dialog_IndexAtTime(5) then 
+		A.FogCoverAll(PLAYER);
+		
+	//maze
+	If GT = Dialog_IndexAtTime(5) + 50 then 
+	begin
+		A.FogCoverAll(PLAYER);
+		A.FogRevealRect(PLAYER, 108, 118, 148, 144);
+		Dialog_MoveCamera(129, 128);
+	end;
+	If GT = Dialog_IndexAtTime(5) + 55 then 
+		A.GroupOrderWalk(S.GroupAt(127, 119), 127, 129, 4)
+	else
+	If GT = Dialog_IndexAtTime(5) + 155 then 
+		A.GroupOrderWalk(S.GroupAt(127, 119), 127, 129, 4);
+	//black
+	If GT = Dialog_IndexAtTime(5) + 100 then 
+		A.FogCoverAll(PLAYER);
+	//andaro
+	If GT = Dialog_IndexAtTime(6) + 20 then 
+	begin
+		A.FogCoverAll(PLAYER);
+		A.FogRevealRect(PLAYER, 167, 158, 223, 205);
+		Dialog_MoveCamera(200, 185);
+		A.GroupOrderWalk(S.GroupAt(202, 186), 182, 186, 4);
+		A.GroupOrderWalk(S.GroupAt(206, 186), 184, 186, 4);
+		A.GroupOrderWalk(S.GroupAt(209, 186), 186, 186, 4);
+	end;
+	
+	If GT = Dialog_IndexAtTime(7) + 10 then 
+		A.FogCoverAll(PLAYER);
+		
+	//Teth 1
+	If GT = Dialog_IndexAtTime(7) + 60 then 
+	begin
+		A.FogCoverAll(PLAYER);
+		A.FogRevealRect(PLAYER, 22, 76, 52, 104);
+		Dialog_MoveCamera(40, 88);
+		A.GroupOrderWalk(S.GroupAt(37, 96), 33, 96, 2);
+	end;
+	If GT = Dialog_IndexAtTime(7) + 70 then 
+		A.PlayerAllianceChange(8, 9, true, false);
+		
+	If GT = Dialog_IndexAtTime(7) + 30 then 
+		A.PlayerAllianceChange(8, 9, true, true);
+		
+		
+	If GT = Dialog_IndexAtTime(8) then 
+		A.FogCoverAll(PLAYER);
+		
+		
+	//irim	
+	If GT = Dialog_IndexAtTime(8) + 50 then 
+	begin
+		A.FogCoverAll(PLAYER);
+		A.FogRevealRect(PLAYER, 133, 57, 201, 97);
+		Dialog_MoveCamera(165, 75);
+	end;
+	If GT = Dialog_IndexAtTime(8) + 55 then 
+	begin
+		A.GroupOrderStorm(S.GroupAt(165, 75))
+		A.GroupOrderWalk(WarriorsGroups[0], 168, 75, 2);
+		A.GroupOrderWalk(WarriorsGroups[1], 168, 75, 2);
+		A.GroupOrderWalk(WarriorsGroups[2], 168, 75, 2);
+	end else
+	If GT = Dialog_IndexAtTime(8) + 85 then 
+		A.SpecialAnimAddFront(158, 75, [1571, 1571, 1572, 1572, 1573, 1573, 1574, 1574, 1575, 1575, 1576, 1576, 1577, 1577], 1)
+	else
+	If GT = Dialog_IndexAtTime(8) + 87 then 
+		A.GroupKillAll(WarriorsGroups[0], false)
+	else
+	If GT = Dialog_IndexAtTime(8) + 92 then 
+		A.GroupKillAll(WarriorsGroups[1], false)
+	else
+	If GT = Dialog_IndexAtTime(8) + 97 then 
+		A.GroupKillAll(WarriorsGroups[2], false);
+	
+	If GT = Dialog_IndexAtTime(9) then 
+		A.FogCoverAll(PLAYER);
+	//giant	
+	If GT = Dialog_IndexAtTime(10) then 
+	begin
+		A.FogCoverAll(PLAYER);
+		A.FogRevealRect(PLAYER, 14, 123, 83, 171);
+		Dialog_MoveCamera(47, 145);
+		A.GroupOrderWalk(S.GroupAt(45, 154), 43, 146, 2);		
+	end;
+	If GT = Dialog_IndexAtTime(10) + 50 then 
+		A.FogCoverAll(PLAYER);
+		
+end;
+
+procedure OnMissionStart;
+begin	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	A.CinematicStart(PLAYER);
+	Dialog_Loc(86, 40);
+	Dialog_SetStartTime(1);
+	Dialog_Add(50, 122, -1 );
+	Dialog_Add(51, 133, -1 );
+	Dialog_Add(52, 82, -1 );
+	Dialog_Add(53, 88, -1 );
+	Dialog_Add(54, 118, -1 );
+	Dialog_Add(55, 111, -1 );
+	Dialog_Add(56, 62, -1 );
+	Dialog_Add(57, 121, -1 );
+	Dialog_Add(58, 146, -1 );
+	Dialog_Add(59, 94, -1 );
+	Dialog_Add(60, 106, -1 );
+	Dialog_Add(61, 100, -1 );
+	Dialog_Add(62, 97, -1 );
+	Dialog_Add(63, 171, -1 );
+	dialogEnd := Dialog_EndTime;
+	
+	A.FogCoverAll(PLAYER);
+	
+	
+	WarriorsGroups[0] := S.GroupAt(154, 75);
+	WarriorsGroups[1] := S.GroupAt(148, 75);
+	WarriorsGroups[2] := S.GroupAt(142, 75);
+	
+end;

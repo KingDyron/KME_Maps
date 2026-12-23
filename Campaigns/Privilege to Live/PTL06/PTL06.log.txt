@@ -1,0 +1,131 @@
+2025.06.21 15:12:33.715   Script preprocessing errors:
+Unable to find file 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL05Attacks.script' used from 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script'
+2025.06.21 15:12:33.906   Script preprocessing errors:
+Unable to find file 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL05Attacks.script' used from 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script'
+2025.06.21 15:13:00.210   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script' at [53:5]
+2025.06.21 15:13:00.386   MISSION 6 BEGIN
+2025.06.22 00:13:14.703   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script' at [53:5]
+2025.06.22 00:13:14.884   MISSION 6 BEGIN
+2025.06.22 00:16:40.103   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 2, Array length = 2', raised by script event handler 'OnTick__Mission6_Attacks''
+in method 'CREATERANDOMATTACKAIPLAYER1_FIRSTATTACK__MISSION6_ATTACKS'
+
+2025.06.22 00:17:38.508   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script' at [53:5]
+2025.06.22 00:17:38.661   MISSION 6 BEGIN
+2025.06.22 00:21:11.846   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2025.06.22 00:22:16.898   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 1
+2025.06.22 00:26:29.548   attack player 2 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 2
+2025.06.22 00:26:35.552   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 1
+2025.06.22 00:26:38.057   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:26:38.077   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:26:38.098   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:26:46.206   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:26:47.556   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 2
+2025.06.22 00:30:53.116   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script' at [53:5]
+2025.06.22 00:30:53.277   MISSION 6 BEGIN
+2025.06.22 00:32:44.848   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script' at [53:5]
+2025.06.22 00:32:45.024   MISSION 6 BEGIN
+2025.06.22 00:36:10.375   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2025.06.22 00:36:22.373   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 1
+2025.06.22 00:39:34.368   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2025.06.22 00:39:52.374   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 1
+2025.06.22 00:40:10.375   attack player 2 group types: meleeGroupCount 3, antiHorseGroupCount 1, rangedGroupCount 0, mountedGroupCount 2
+2025.06.22 00:40:24.861   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:40:24.879   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:40:24.899   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:40:24.917   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:40:24.939   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:40:24.978   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:40:26.245   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:40:27.246   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 00:40:36.539   attack player 4 group types: meleeGroupCount 0, antiHorseGroupCount 2, rangedGroupCount 2, mountedGroupCount 2
+2025.06.22 15:25:51.610   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script' at [53:5]
+2025.06.22 15:25:51.783   MISSION 6 BEGIN
+2025.06.22 15:27:49.379   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script' at [53:5]
+2025.06.22 15:27:49.545   MISSION 6 BEGIN
+2025.06.22 15:31:09.434   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2025.06.22 15:33:53.779   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 1
+2025.06.22 15:35:36.170   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.267   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.287   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.305   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.323   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.346   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.364   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.386   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.405   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.425   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.445   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.472   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.492   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.510   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.529   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.547   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.566   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.585   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.609   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.685   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:36.705   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:48.568   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:48.682   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:48.771   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:48.868   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:48.970   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:48.989   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.067   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.183   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.202   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.221   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.270   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.291   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.369   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.390   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.408   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.427   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.467   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.487   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.505   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.568   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.587   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.607   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.686   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.705   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.723   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.740   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.758   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.778   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.795   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.816   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.869   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.969   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:49.987   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:50.067   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:50.168   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:50.188   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:35:50.206   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:38:44.581   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:38:44.605   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:39:43.703   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:39:43.787   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:39:45.007   Invalid parameter(s) passed to States.UnitPosition: -1
+2025.06.22 15:47:38.566   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script' at [53:5]
+2025.06.22 15:47:38.755   MISSION 6 BEGIN
+2025.10.20 00:18:16.448   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r15472\Maps\PTL06\PTL06.script' at [53:5]
+2025.10.20 00:18:16.629   MISSION 6 BEGIN
+2026.02.27 23:28:33.824   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL06\PTL06.script' at [53:5]
+2026.02.27 23:28:33.992   MISSION 6 BEGIN
+2026.02.27 23:28:44.862   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL06\PTL06.script' at [53:5]
+2026.02.27 23:28:45.029   MISSION 6 BEGIN
+2026.02.27 23:28:55.787   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL06\PTL06.script' at [53:5]
+2026.02.27 23:28:55.958   MISSION 6 BEGIN

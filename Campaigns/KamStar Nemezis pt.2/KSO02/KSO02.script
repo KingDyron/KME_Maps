@@ -1,0 +1,348 @@
+const	
+	PLAYER = 6;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{$DEFINE ATTILIA}
+{$DEFINE DYRON}
+{$I KD_HeroAbilities.script}
+
+type TKDGroupToSpawn = record
+		aType, Count, Columns : Integer;
+	end;
+var Spawners : array[0..3] of record
+		X, Y, Dir : Integer;
+		Pace, Last : Integer;
+	end;
+var RangedStats : TKMUnitStats;
+	MeleeStats  : TKMUnitStats;
+	LastSpawned, GroupsToSpawnCount : Integer;
+	GroupsToSpawn : array of TKDGroupToSpawn;
+	
+	gDyron, gCzech, gAttylia, gMalcolm, gHarion : Integer;
+
+procedure DontShareFog;
+var I : Integer;
+begin
+	A.FogCoverAll(PLAYER);
+	for I := 0 to S.LocationCount - 1 do 
+		A.PlayerShareFogCompliment(PLAYER, I, false);
+end;
+
+
+procedure AddGroupToSpawn(aType, aCount : integer);
+begin
+	If GroupsToSpawnCount >= length(GroupsToSpawn) then 
+		SetLength(GroupsToSpawn, GroupsToSpawnCount + 16);
+	
+	GroupsToSpawn[GroupsToSpawnCount].aType := aType;
+	GroupsToSpawn[GroupsToSpawnCount].Count := aCount;
+	GroupsToSpawn[GroupsToSpawnCount].Columns := Round(U.Power(aCount, 0.5));
+	Inc(GroupsToSpawnCount);
+end;
+
+procedure ShuffleGroups;
+var I, R : integer;
+	tmp : TKDGroupToSpawn;
+begin
+	for I := GroupsToSpawnCount - 1 downto 0 do
+	begin
+		R := S.KaMRandomI(I);
+		tmp := GroupsToSpawn[I];
+		GroupsToSpawn[I] := GroupsToSpawn[R];
+		GroupsToSpawn[R] := tmp;
+	end;
+		
+end;
+
+var dialogSet : Boolean;
+	DialogStartTime : Integer;
+	
+function SpawnHero(aType, aX, aY, aDir : Integer; aColor : Cardinal) : Integer;
+begin
+	Result := S.GroupMember(A.GiveGroup(PLAYER, aType, aX, aY, aDir, 1, 1), 0);
+	If aColor > 0 then
+		A.UnitSetFlagColor(Result, aColor);
+end;
+
+procedure CheckArmy;
+var I, J : Integer;
+	G : integer;	
+begin
+	If dialogSet then 
+		Exit;
+	If LastSpawned >= GroupsToSpawnCount then 
+	begin
+		If S.StatArmyCount(0) <= 4 then 
+		begin
+			dialogSet := true;
+			
+			gDyron := SpawnHero(26, 107, 183, 2, $CC1800);
+			//gCzech := SpawnHero(26, 105, 171, 2, 0);
+			gAttylia := SpawnHero(18, 108, 183, 4, 0);
+			gMalcolm := SpawnHero(16, 107, 184, 7, 0);
+			gHarion := SpawnHero(16, 108, 184, 1, $FB886D);
+			
+			A.GroupOrderWalk(S.UnitsGroup(gDyron), 105, 171, 2);
+			A.GroupOrderWalk(S.UnitsGroup(gAttylia), 107, 170, 4);
+			A.GroupOrderWalk(S.UnitsGroup(gMalcolm), 109, 172, 7);
+			A.GroupOrderWalk(S.UnitsGroup(gHarion), 106, 173, 1);
+			A.CinematicStart(PLAYER);
+			
+			Dialog_SetStartTime(50);
+			DialogStartTime := GT + 50;
+			Dialog_Loc(107, 171);
+			Dialog_Add(51, 27, gAttylia );
+			Dialog_Add(52, 20, gDyron );
+			Dialog_Add(53, 45, gMalcolm );
+			Dialog_Add(54, 20, gHarion );
+			Dialog_Add(55, 34, gMalcolm );
+			Dialog_Add(56, 56, gHarion );
+			Dialog_Add(57, 33, gMalcolm );
+			Dialog_Add(58, 32, gAttylia );
+			Dialog_Add(59, 44, gHarion );
+			Dialog_Add(60, 54, gMalcolm );
+			Dialog_Add(61, 61, gHarion );
+			Dialog_Add(62, 25, -1 );
+			Dialog_Add(63, 20, gDyron );
+			Dialog_Add(64, 32, -1 );
+			Dialog_Add(65, 57, -1 );
+			Dialog_Add(66, 20, gDyron );
+			Dialog_Add(67, 35, -1 );
+			Dialog_Add(68, 24, -1 );
+			Dialog_Add(69, 20, gMalcolm );
+			Dialog_Add(70, 54, -1 );
+			Dialog_Add(71, 20, gAttylia );
+			Dialog_Add(72, 37, gHarion );
+			Dialog_Add(73, 21, gAttylia );
+			Dialog_Add(74, 64, gHarion );
+			Dialog_Add(75, 83, gMalcolm );
+			Dialog_Add(76, 33, gHarion );
+			Dialog_Add(77, 43, gAttylia );
+			Dialog_Add(78, 32, gDyron );
+			Dialog_SetVictoryAfter;
+
+		end;
+		Exit;
+	end;
+	for I := 0 to 3 do 
+	with Spawners[I] do
+		If GT >= Last + Pace then 		
+		begin
+			G := A.GiveGroup(0, GroupsToSpawn[LastSpawned].aType, X, Y, Dir, GroupsToSpawn[LastSpawned].Count, GroupsToSpawn[LastSpawned].Columns);
+			
+			If GroupsToSpawn[LastSpawned].aType in [18] then 
+			begin
+				for J := 0 to S.GroupMemberCount(G) - 1 do 
+					A.UnitSetStats(S.GroupMember(G, J), RangedStats);
+			end else
+				for J := 0 to S.GroupMemberCount(G) - 1 do 
+					A.UnitSetStats(S.GroupMember(G, J), MeleeStats);
+			
+			Inc(LastSpawned);
+			Last := GT + Pace;
+			If LastSpawned >= GroupsToSpawnCount then 
+				Exit;
+		end;
+end;
+
+
+
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+	If GT mod 10 = 0 then 
+		CheckArmy;
+	
+	
+	If DialogStartTime <> 0 then 
+	begin
+		If GT = DialogStartTime then 
+		begin
+			A.FogCoverAll(PLAYER);
+			A.FogRevealRect(PLAYER, 90, 154, 125, 188);	
+		end;
+		
+		If GT = Dialog_IndexAtTime(10) then 
+		begin
+			gCzech := SpawnHero(53, 108, 188, 0, $AED0FF);
+			A.GroupOrderWalk(S.UnitsGroup(gCzech), 108, 173, 0);
+			Dialog_ReplaceUnit(-1, gCzech);
+		end;
+	end;
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	Hero_AddFromLoc(106, 79, 14, 'Attylia', false);
+	Hero_AddFromLoc(108, 79, 28, 'Harion', false);	
+	Hero_AddFromLoc(110, 79, 3, 'Malcolm', false);	
+	Hero_AddFromLoc(112, 79, 16, 'Dyron', false);	
+	
+	Hero_SetStats('Malcolm', 6, 180, 100, 7, 26, 7, 3, 50);	
+	Hero_SetStats('Attylia', 5, 370, 80, 4, 26, 9, 5, 1);
+	Hero_SetStats('Harion', 11, 365, 115, 12, 26, 10, 4, 1);
+	Hero_SetStats('Dyron', 40, 220, 100, 32, 28, 0, 20, 250);	
+		
+	gAttilia := Hero_IDByName('Attylia');
+	gDyron := Hero_IDByName('Dyron')
+	gArrowPenetrationChance := 36;
+	SetUpDyronID(gDyron);
+	A.ShowMsg(PLAYER, IntToMsg(50));
+	
+	with Spawners[0] do
+	begin
+		X := 95;
+		Y := 134;
+		Dir := 0;
+		Pace := 450;
+	end;
+	with Spawners[1] do
+	begin
+		X := 104;
+		Y := 135;
+		Dir := 0;
+		Pace := 100;
+	end;
+	with Spawners[2] do
+	begin
+		X := 114;
+		Y := 134;
+		Dir := 0;
+		Pace := 150;
+	end;
+	with Spawners[3] do
+	begin
+		X := 130;
+		Y := 134;
+		Dir := 0;
+		Pace := 220;
+	end;
+	
+	GroupsToSpawnCount := 0;
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 28);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 20);
+	AddGroupToSpawn(16, 26);
+	AddGroupToSpawn(16, 16);
+	AddGroupToSpawn(16, 16);
+	AddGroupToSpawn(16, 16);
+	AddGroupToSpawn(16, 8);
+	AddGroupToSpawn(16, 8);
+	AddGroupToSpawn(16, 8);
+	AddGroupToSpawn(16, 8);
+	AddGroupToSpawn(16, 8);
+	AddGroupToSpawn(16, 8);
+	AddGroupToSpawn(16, 8);
+	AddGroupToSpawn(16, 8);
+	AddGroupToSpawn(16, 8);
+	AddGroupToSpawn(16, 9);
+	AddGroupToSpawn(16, 9);
+	AddGroupToSpawn(16, 9);
+	AddGroupToSpawn(16, 9);
+	AddGroupToSpawn(16, 6);
+	AddGroupToSpawn(16, 6);
+	AddGroupToSpawn(16, 6);
+	AddGroupToSpawn(16, 6);
+	
+	AddGroupToSpawn(18, 16);
+	AddGroupToSpawn(18, 16);
+	AddGroupToSpawn(18, 16);
+	AddGroupToSpawn(18, 16);
+	AddGroupToSpawn(18, 16);
+	AddGroupToSpawn(18, 16);
+	AddGroupToSpawn(18, 16);
+	AddGroupToSpawn(18, 16);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 20);
+	AddGroupToSpawn(18, 8);
+	AddGroupToSpawn(18, 8);
+	AddGroupToSpawn(18, 8);
+	ShuffleGroups;
+	
+	RangedStats.ID := -1;
+	RangedStats.GroupID := -1;
+	RangedStats.UnitType := utNone;
+	RangedStats.X := 0;
+	RangedStats.Y := 0;
+	RangedStats.Owner := 0;
+	RangedStats.Attack := 155;
+	RangedStats.AttackHorse := 40;
+	RangedStats.Defence := 4;
+	RangedStats.HP := 3;
+	RangedStats.MaxHP := 3;
+	RangedStats.Speed := 30;
+	RangedStats.Sight := 9;
+	RangedStats.Condition := 27000;
+	RangedStats.DamageHouse := 3;
+	RangedStats.DamageUnits := 2;
+	RangedStats.Ammo := 20000;
+	
+	MeleeStats.ID := -1;
+	MeleeStats.GroupID := -1;
+	MeleeStats.UnitType := utNone;
+	MeleeStats.X := 0;
+	MeleeStats.Y := 0;
+	MeleeStats.Owner := 0;
+	MeleeStats.Attack := 90;
+	MeleeStats.AttackHorse := 20;
+	MeleeStats.Defence := 4;
+	MeleeStats.HP := 4;
+	MeleeStats.MaxHP := 4;
+	MeleeStats.Speed := 28;
+	MeleeStats.Sight := 9;
+	MeleeStats.Condition := 27000;
+	MeleeStats.DamageHouse := 5;
+	MeleeStats.DamageUnits := 2;
+	MeleeStats.Ammo := 0;
+	
+	DontShareFog;
+	A.FogRevealRect(PLAYER, 1, 1, 207, 138);
+end;

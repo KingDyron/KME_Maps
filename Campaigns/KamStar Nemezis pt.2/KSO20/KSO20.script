@@ -1,0 +1,188 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	If GT = Dialog_IndexAtTime(2) + 20 then 
+	begin
+		A.MapTileObjectSet(111, 111, 255);
+		A.MapTileObjectSet(111, 112, 255);
+		gEntrances[5].Unlocked := true;
+	end;
+	If GT = Dialog_IndexAtTime(2) + 35 then 
+		Hero_WalkTo('Malcolm', 116, 111, 3);
+	If GT = Dialog_IndexAtTime(2) + 40 then 
+		Hero_WalkTo('Dyron', 114, 112, 2);
+	If GT = Dialog_IndexAtTime(2) + 45 then 
+		Hero_WalkTo('Czech', 115, 107, 0);
+	If GT = Dialog_IndexAtTime(3) + 155 then 
+		Hero_WalkTo('Czech', 117, 109, 4);
+	If GT = Dialog_IndexAtTime(4) - 5 then 
+	begin
+		Hero_Add(A.GiveUnit(4, 13, 118, 113, 7), -1, 'Meryton1', true);
+		Dialog_ReplaceUnit(1, Hero_IDByName('Meryton1'));
+	end;
+	If GT = Dialog_IndexAtTime(13) - 5 then 
+	begin
+		Hero_AddGroup(A.GiveGroup(4, 53, 77, 113, 0, 1, 1), -1, 'Meryton2', true);
+		Hero_AddGroup(A.GiveGroup(4, 53, 80, 121, 6, 1, 1), -1, 'Teryton', true);
+		Hero_AddGroup(A.GiveGroup(4, 53, 62, 115, 2, 1, 1), -1, 'Itis', true);
+		Dialog_ReplaceUnit(2, Hero_IDByName('Meryton2'));
+		Dialog_ReplaceUnit(4, Hero_IDByName('Teryton'));
+		Dialog_ReplaceUnit(3, Hero_IDByName('Itis'));
+		
+		Hero_SetForcedPosition('Itis', 76, 114, 0);
+		A.CinematicPanTo(PLAYER, 76, 114, 0);
+	end;
+	
+	If GT = Dialog_IndexAtTime(22) then 
+		Hero_SetForcedPosition('Teryton', 79, 114, 7);
+	If GT = Dialog_IndexAtTime(24) then 
+		Hero_SetForcedPosition('Itis', 76, 114, 2);
+	If GT = Dialog_IndexAtTime(27) then 
+		Hero_SetForcedPosition('Meryton2', 77, 113, 3);
+		
+	If GT = Dialog_IndexAtTime(33) then 
+		SpaceShip_DoPortalFlash(76, 105);
+	If GT = Dialog_IndexAtTime(33) + 3 then 
+	begin
+		Hero_AddGroup(A.GiveGroup(4, 26, 76, 105, 0, 1, 1), -1, 'Teth', true);
+		Dialog_ReplaceUnit(5, Hero_IDByName('Teth'));	
+	end;
+	If GT = Dialog_IndexAtTime(33) + 5 then 
+		Hero_SetForcedPosition('Teth', 81, 112, 5);
+		
+	If GT = Dialog_IndexAtTime(41) then 
+	begin
+		A.UnitKill(Hero_IDByName('Teth'), true);
+		A.UnitKill(Hero_IDByName('Meryton2'), true);
+		A.UnitKill(Hero_IDByName('Itis'), true);
+		A.UnitKill(Hero_IDByName('Teryton'), true);
+		A.CinematicPanTo(PLAYER, 118, 113, 0);
+	end;
+	If GT = Dialog_IndexAtTime(43) - 5 then 
+	begin
+		CoverAll;
+		RevealRect(62, 32, 91, 60);
+		Hero_AddFromLoc(67, 43, -1, 'Meryton3', true);
+		Hero_AddFromLoc(80, 41, -1, 'Iris', true);
+		Hero_AddFromLoc(71, 43, -1, 'Karion', true);
+		Dialog_ReplaceUnit(6, Hero_IDByName('Karion'));	
+		Dialog_ReplaceUnit(8, Hero_IDByName('Meryton3'));	
+		Dialog_ReplaceUnit(7, Hero_IDByName('Iris'));	
+		Hero_WalkTo('Karion', 69, 43, 6);
+		A.CinematicPanTo(PLAYER, 76, 44, 0);
+	end;
+	If GT = Dialog_IndexAtTime(51) then 
+		Hero_WalkTo('Karion', 83, 53, 4);
+	If GT = Dialog_IndexAtTime(52) then 
+		Hero_WalkTo('Iris', 69, 43, 6);
+	If GT = Dialog_IndexAtTime(57) + 20 then 
+		Hero_WalkTo('Iris', 88, 42, 2);
+		
+	If GT = Dialog_IndexAtTime(56) then 
+		Hero_WalkTo('Karion', 69, 43, 6);
+		
+	If GT = Dialog_IndexAtTime(57) + 240 then 
+		A.UnitKill(Hero_IDByName('Iris'), true);
+		
+	
+end;
+
+
+procedure OnMissionStart;
+begin		
+	Hero_AddFromLoc(104, 110, -1, 'Malcolm', true);
+	Hero_AddFromLoc(103, 111, -1, 'Dyron', true);
+	Hero_AddFromLoc(108, 109, -1, 'Czech', true);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(109, 111);
+	Dialog_Add(50, 80, Hero_IDByName('Dyron') );
+	Dialog_Add(51, 50, Hero_IDByName('Czech') );
+	Dialog_Add(52, 46, Hero_IDByName('Malcolm') );
+	Dialog_Add(53, 80, Hero_IDByName('Czech') );
+	Dialog_Add(54, 80, 1 );
+	Dialog_Add(55, 80, Hero_IDByName('Malcolm') );
+	Dialog_Add(56, 55, 1 );
+	Dialog_Add(57, 58, 1 );
+	Dialog_Add(58, 80, Hero_IDByName('Malcolm') );
+	Dialog_Add(59, 60, Hero_IDByName('Czech') );
+	Dialog_Add(60, 69, 1 );
+	Dialog_Add(61, 65, 1 );
+	Dialog_Add(62, 80, Hero_IDByName('Malcolm') );
+	Dialog_Add(63, 30, -1 );
+	Dialog_Add(64, 69, 2 );
+	Dialog_Add(65, 33, 3 );
+	Dialog_Add(66, 185, 2 );
+	Dialog_Add(67, 83, 2 );
+	Dialog_Add(68, 37, 3 );
+	Dialog_Add(69, 80, 2 );
+	Dialog_Add(70, 80, 3 );
+	Dialog_Add(71, 65, 2 );
+	Dialog_Add(72, 48, 2 );
+	Dialog_Add(73, 86, 4 );
+	Dialog_Add(74, 66, 3 );
+	Dialog_Add(75, 57, 4 );
+	Dialog_Add(76, 36, 4 );
+	Dialog_Add(77, 80, 2 );
+	Dialog_Add(78, 88, 4 );
+	Dialog_Add(79, 88, 2 );
+	Dialog_Add(80, 71, 4 );
+	Dialog_Add(81, 93, 3 );
+	Dialog_Add(82, 55, 2 );
+	Dialog_Add(83, 55, 4 );
+	Dialog_Add(84, 48, 5 );
+	Dialog_Add(85, 31, 3 );
+	Dialog_Add(86, 130, 5 );
+	Dialog_Add(87, 57, 2 );
+	Dialog_Add(88, 58, 3 );
+	Dialog_Add(89, 80, 5 );
+	Dialog_Add(90, 34, 4 );
+	Dialog_Add(91, 30, -1 );
+	Dialog_Add(92, 60, 1 );
+	Dialog_Add(93, 74, 6 );
+	Dialog_Add(94, 64, 8 );
+	Dialog_Add(95, 83, 6 );
+	Dialog_Add(96, 46, 6 );
+	Dialog_Add(97, 36, 8 );
+	Dialog_Add(98, 33, 6 );
+	Dialog_Add(99, 51, 8 );
+	Dialog_Add(100, 71, 6 );
+	Dialog_Add(101, 34, 6 );
+	Dialog_Add(102, 80, 7 );
+	Dialog_Add(103, 38, 8 );
+	Dialog_Add(104, 64, 8 );
+	Dialog_Add(105, 33, 7 );
+	Dialog_Add(106, 51, 8 );
+	Dialog_Add(107, 36, 8 );
+	Dialog_Add(108, 54, 6 );
+	Dialog_Add(109, 40, 6 );
+	Dialog_Add(110, 89, 8 );
+	Dialog_Add(111, 89, 6 );
+
+	Dialog_SetVictoryAfter;
+	gAddSpaceShipArtifacts := true;
+	gShipCenter := U.KMPoint(76, 105);
+	
+	NoFog;
+	CoverAll;
+	RevealRect(10, 76, 140, 152);
+end;

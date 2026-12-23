@@ -1,0 +1,273 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+
+const 
+	BRIDGE_START_X = 105;
+	BRIDGE_START_Y = 32;
+	
+var gStore : Integer;
+	
+	
+procedure SetMiddleBridge(aX, aStage : Integer);
+var dX, dY, X, Y, height: Integer;
+begin
+	If aStage = -1 then 
+		Exit;
+	dX := BRIDGE_START_X + aX * 8;
+	dY := BRIDGE_START_Y;
+	case aStage of 	
+		//stone part start
+		0: 	begin
+				A.MapTileSet(dX + 0, dY + 0, 202, 1);
+				A.MapTileSet(dX + 1, dY + 0, 202, 2);
+				for Y := 1 to 4 do
+				begin				
+					A.MapTileSet(dX, dY + Y, 206, 1);
+					A.MapTileSet(dX + 1, dY + Y, 206, 3);
+				end;
+				for Y := 1 to 5 do
+					A.MapTileHeightSet(dX + 1, dY + Y, 70);
+					
+				A.MapTileHeightSet(dX + 0, dY, 42);
+				A.MapTileHeightSet(dX + 1, dY, 45);
+				A.MapTileHeightSet(dX + 2, dY, 42);
+				
+				A.MapTileSet(dX + 0, dY + 5, 202, 0);
+				A.MapTileSet(dX + 1, dY + 5, 202, 3);			
+			end;
+		//wood part 1
+		1: 	begin
+				for X := 0 to 5 do 
+				for Y := 1 to 4 do
+					A.MapTileOverlaySet(dX + 2 + X, dY + 0 + Y, 18, true);
+				
+			end;
+		//stone part 2
+		2: 	begin
+				A.MapTileSet(dX + 8, dY + 0, 202, 1);
+				A.MapTileSet(dX + 9, dY + 0, 202, 2);
+				for Y := 1 to 4 do
+				begin				
+					A.MapTileSet(dX + 8, dY + Y, 206, 1);
+					A.MapTileSet(dX + 9, dY + Y, 206, 3);
+				end;
+				for Y := 1 to 5 do
+					A.MapTileHeightSet(dX + 9, dY + Y, 70);
+				A.MapTileHeightSet(dX + 8, dY, 42);
+				A.MapTileHeightSet(dX + 9, dY, 45);
+				A.MapTileHeightSet(dX + 10, dY, 42);
+				
+				A.MapTileSet(dX + 8, dY + 5, 202, 0);
+				A.MapTileSet(dX + 9, dY + 5, 202, 3);
+				
+				A.MapTileSet(dX + 8, dY + 6, 198, 0);
+				A.MapTileSet(dX + 9, dY + 6, 199, 0);						
+			end;
+		//wood part 2
+		3: 	begin
+				for X := 0 to 8 do 
+				for Y := 1 to 4 do
+					A.MapTileOverlaySet(dX + 0 + X, dY + 0 + Y, 48, true);
+					
+				for X := 0 to 8 do 
+				begin
+					case X of 
+						0, 8 : height := 70;
+						1, 7 : height := 60;
+						2, 6 : height := 52;
+						3, 5 : height := 47;
+					end;
+					for Y := 1 to 5 do					
+						A.MapTileHeightSet(dX + 1 + X, dY + Y, height);
+				end;
+				
+				
+			end;
+			
+		//stone part end
+		4: 	begin
+				A.MapTileSet(dX + 8, dY + 0, 202, 1);
+				A.MapTileSet(dX + 9, dY + 0, 202, 2);
+				for Y := 1 to 4 do
+				begin				
+					A.MapTileSet(dX + 8, dY + Y, 206, 1);
+					A.MapTileSet(dX + 9, dY + Y, 206, 3);
+				end;
+				for Y := 1 to 5 do
+					A.MapTileHeightSet(dX + 9, dY + Y, 70);
+				A.MapTileHeightSet(dX + 8, dY, 42);
+				A.MapTileHeightSet(dX + 9, dY, 45);
+				A.MapTileHeightSet(dX + 10, dY, 42);
+					
+				A.MapTileSet(dX + 8, dY + 5, 202, 0);
+				A.MapTileSet(dX + 9, dY + 5, 202, 3);				
+			end;
+			
+		//wood part end
+		5: 	begin
+				for X := 0 to 9 do 
+				for Y := 1 to 4 do
+					A.MapTileOverlaySet(dX + 0 + X, dY + 0 + Y, 48, true);
+					
+				for X := 0 to 10 do 
+				begin
+					case X of 
+						0, 8 : height := 70;
+						1, 7 : height := 60;
+						2, 6 : height := 52;
+						3, 5 : height := 47;
+						4 : height := 43;
+						9 : height := 55;
+						10 : height := 45;
+					end;
+					for Y := 1 to 5 do					
+						A.MapTileHeightSet(dX + 1 + X, dY + Y, height);
+				end;
+				
+				
+			end;
+	
+	end;
+	
+end;
+var lastStage, LastPos : Integer;
+	BridgeDone : Boolean;
+	LastTime : Cardinal;
+	
+procedure IncBridgeProgess;
+begin
+	If LastPos = -1 then 
+		Exit;
+	Inc(LastStage);
+	
+	If (LastStage = 4) and not (LastPos = 14) then 
+	begin
+		LastStage := 1;
+		Inc(LastPos);
+	end;
+	
+	
+	If (LastStage = 2) and (LastPos = 14) then 
+	begin
+		LastStage := 4;
+	end else
+	If (LastStage = 5) and (LastPos = 14) then 
+	begin
+		LastStage := 5;
+	end else
+	If (LastStage = 6) and (LastPos = 14) then 
+	begin
+		LastStage := -1;
+		LastPos := -1;
+		
+		Dialog_SetStartTime(1);
+		Dialog_Loc(S.UnitPositionX(Hero_IDByName('Drein')),S.UnitPositionY(Hero_IDByName('Drein')));	
+		Dialog_Add(60, 71, Hero_IDByName('Drein') );
+		Dialog_SetEndMsg(61);
+		
+		BridgeDone := true;
+	end;
+	
+	SetMiddleBridge(LastPos, LastStage);	
+end;
+
+
+procedure CheckStores;
+var arr : array of Integer;
+	I, K : Integer;
+	hasWares : Boolean;
+begin
+	arr := S.PlayerGetAllHouses(PLAYER);
+	for I := 0 to high(arr) do 
+		If S.HouseType(arr[I]) = 11 then 
+		begin
+			K := S.HouseResourceAmount(arr[I], 1);
+			If K > 0 then 
+			begin
+				A.HouseTakeWaresFrom(arr[I], 1, K);
+				A.HouseAddWaresTo(gStore, 1, K);
+			end;
+			K := S.HouseResourceAmount(arr[I], 2);
+			If K > 0 then 
+			begin
+				A.HouseTakeWaresFrom(arr[I], 2, K);
+				A.HouseAddWaresTo(gStore, 2, K);
+			end;
+			K := S.HouseResourceAmount(arr[I], 32);
+			If K > 0 then 
+			begin
+				A.HouseTakeWaresFrom(arr[I], 32, K);
+				A.HouseAddWaresTo(gStore, 32, K);
+			end;
+		end;
+	
+	If GT <= LastTime + 300 then 
+		Exit;
+	hasWares := true;
+	case lastStage of	
+		-1: begin I := 1; K := 120; end;
+		0: begin I := 32; K := 45; end;
+		1: begin I := 1; K := 160; end;
+		2: begin I := 2; K := 73; end;
+		3: begin I := 1; K := 120; end;
+		4: begin I := 2; K := 73; end;	
+	end;
+	HasWares := S.HouseResourceAmount(gStore, I) >= K + 10;//always spare 10
+	If HasWares then 
+	begin
+		LastTime := GT + 150;	
+		A.HouseTakeWaresFrom(gStore, I, K);
+	end;
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT mod 200 = 0 then 
+		CheckStores;
+	
+	If GT = LastTime then 
+		IncBridgeProgess;
+end;
+
+procedure OnMissionStart;
+begin	
+	Hero_AddFromLoc(88, 41, -1, 'Drein', false);	
+	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(104, 39);	
+	Dialog_Add(50, 71, Hero_IDByName('Drein') );
+	Dialog_Add(51, 20, -1 );
+	Dialog_Add(52, 20, Hero_IDByName('Drein') );
+	Dialog_Add(53, 57, -1 );
+	Dialog_Add(54, 55, Hero_IDByName('Drein') );
+	Dialog_Add(55, 85, -1 );
+	Dialog_Add(56, 49, Hero_IDByName('Drein') );
+	Dialog_Add(57, 48, -1);
+	Dialog_SetEndMsg(59);
+	
+	lastStage := -1;
+	
+	gStore := S.HouseAt(73, 43);
+end;

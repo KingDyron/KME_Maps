@@ -1,0 +1,45 @@
+﻿0:[$00CBFF]KamStar - Nemezis cz.2
+1:KSN %d
+2:[$00CE72]Sezon I - KamStar Początek|[$00CE72]Sezon II - KamStar Upadek|[$00CE72]Sezon III - KamStar Nemezis cz.1|[$0000FF]Sezon III - KamStar Nemezis cz.2[$FFFFFF] ||Część II - Nadchodzi starcie wszech czasów. Czy pokój na KamStarze jest możliwy? Kim jest wróg, którego nie da się pokonać? Kto zwycięży ostateczne starcie? Czas na odpowiedzi!!! "Zalecam zagranie w pierwszą część kampanii: KamStar - Nemezis cz.1 oraz w dwa poprzednie sezony KamStar - Początek i KamStar - Upadek"
+10:-cutscene-|23.Armia Boga cz.1 - Malcolm: W końcu coś się dzieje. Wrócił Dyron, jego ojciec wspiera Valtarię, mamy dziennik Truth'a i jeszcze Attylia chce odznaczyć Dyrona najwyższym mianem. Co może pójść nie tak?
+11:24.Natarcie - [$00EDB1]Attylia[$FFFFFF]: Przygotować się! Oddziały w gotowości! Musimy bronić stolicy!| Malcolm: Nie chcę cię wybudzać z transu skarbie, ale Valtaria jest w stanie przetrwać ten atak, i w sumie każdy inny. Po za tym... mamy Dyrona:5_00159
+12:25.Armia Boga cz.2 - [$00EDB1]Attylia[$FFFFFF]: Okręty są już u wybrzeża Zae. Mamy niewiele czasu na rozbudowę. Musimy jak najszybciej wyszkolić wojsko. Z Andaro przybędą posiłki, jednak do tego czasu musimy stawiać opór.
+13:-cutscene-|26.Sztuczna Wyspa - [$EDFF99]Alan[$FFFFFF]: Teth sprowadził mnie na swoją wyspę... sztuczną wyspę. Podobno budował ją trzynaście lat.
+14:27.Fort Linterii - Malcolm: Nie ma to jak szybki transport teleportacyjny. Jesteśmy przed fortem Linterii. Miejscem dzikich jeźdźców. Skoro mamy zaprowadzić pokój na świecie, musimy z nimi pogadać. A jak nie będą chcieli, to rozniesiemy fort:5_00159
+15:28.Agros cz.1 - [$F62509]Dyron[$FFFFFF]: Jesteśmy uzbrojeni w bardzo potężne artefakty. Teryton nie wpuści nas od tak. Zwłaszcza po tym co się ostatnio dzieje, na tej naszej planecie. Musimy bez zakłucania mieszkańców wejść do zamku.
+16:-cutscene-|29.Agros cz.2 - [$99FFB1]Teryton[$FFFFFF]: Muszę przyznać. Jestem pod wrażeniem.| [$F62509]Dyron[$FFFFFF]: Musimy porozmawiać władco Agros, stolicy Kartarii.
+17:30.Arium cz.1 - Malcolm: Połowa roboty za nami. Arium to jedne z najgorszych królestw. Tutejsi mieszkańcy są przystosowani do zimna. Wyszkoleni przez jakieś dziwne techniki bogini Immo. Damy radę wejść do centrum... Co nie?:5_00139
+18:-cutscene-|31.Arium cz.2 - Malcolm: Jesteśmy. Pałac bogini Immo, a raczej Itis. Nawet ładnie. Sporo lodu, Sporo skały....
+19:-cutscene-|32.Twarzą w Twarz - [$E54D71]Harion[$FFFFFF]: Przybywa statek bogini Immo. Coś czuję, iż nie poszło im najlepiej.
+20:33.Wódz Destylion - [$F62509]Dyron[$FFFFFF]: Oszukałem ród Destyliona. Muszę z nimi porozmawiać i naprawić relacje z samym Destylionem. Potęga barbarzyńców może być bardzo przydatna.
+21:-cutscene-|34.Armia Zniszczenia - [$53804D]Teth[$FFFFFF]: Karty rozłożone, pionki w grze, kości zostały rzucone. Czas na mój, wielki ruch.
+22:-cutscene-|35.Fala - Jerzy Czech: Ta cała technologia Stwórców, to skomplikowana sprawa. Przydałby mi się Generał X, on na pewno wiedziałby jak rozszyfrować tą technologię.
+23:36.Sakath cz.1 - [$E54D71]Harion[$FFFFFF]: Musimy mieć plan awaryjny. Gdybyśmy musieli sami, walczyć z Teth'em. Na Sakath odkryto tajemniczą rudę. Tamtejsi mieszkańcy, wykorzystują ją do wytwarzania zbroi i broni. Podobno jest wytrzymalsza i mocniejsza od stali, prawdopodobnie jest w stanie niszczyć skałę.
+24:-cutscene-|37.Więzienie cz.1 - [$53804D]Teth[$FFFFFF]: Należy zakończyć pewne rozdziały w życiu, by nami nie manipulowały emocje. Czas na najważniejszy z nich.
+25:38.Ralender cz.1 - [$F62509]Dyron[$FFFFFF]: Pozostał nam tylko król Merin. Jest stanowczy i bezwzględny. Z trudem wypracował utrzymanie stolicy jako niezdobywanej, barbarzyńskie ataki pokazały w sobie dzikość. Ralender słynie z czempionów. Potrafią łatwo zniszczyć szeregi wojsk.
+26:-cutscene-|39.Ralender cz.2 - [$F62509]Dyron[$FFFFFF]: A teraz przyszedł czas na konfrontację z samym władcą.
+27:-cutscene-|40.Więzienie cz.2 - Malcolm: Na czym tutaj zależało Teth'owi?:5_00155. Na tej wyspie było tylko więzienie dla najgorszych. Więc dlaczego je zniszczył?
+28:-cutscene-|41.Zebranie Władców - [$E54D71]Harion[$FFFFFF]: Skoro panuje tymczasowy pokój między stolicami i wioskami, należy przedstawić władcom dalszy plan działania.
+29:-cutscene-|42.Prawda - Malcolm: Teryton powiedział, iż tylko ja mogę poznać prawdę. Ponieważ mam coś, czym ją aktywuję. Skoro jest moim wujem, to chyba mu zaufam.
+30:-cutscene-|43.Plan Ostateczny - [$E54D71]Harion[$FFFFFF]: Ten dzień jest coraz bliżej. Ostateczne starcie z Teth'em. Musimy opracować plan, aby powstrzymać go, zanim sprowadzi całą armię na Artidram i pozostałe stolice.
+31:44.Nemezis cz.1 - [$F62509]Dyron[$FFFFFF]: Rozdzielamy się. Malcolm przeszuka wyspę od części zachodniej, a ja od wschodniej. Mam nadzieję, że spotkam Teth'a, zanim on spotka mnie.
+32:45.Nemezis cz.2 - Malcolm: Maszyna pozwalająca ożywiać skały, budynki i więcej. Dobre sobie:5_00157 Takiej magii jeszcze nie widziałem, prawda młotku:5_00136? Jak dobrze, że jesteś ze mną.
+33:46.Nemezis cz.3 - [$F62509]Dyron[$FFFFFF]: Teth znajduje się w centrum wyspy i tam podążam. Muszę działać z zaskoczenia.
+34:-cutscene-|47.Starcie Tytanów - [$53804D]Teth[$FFFFFF]: Nareszcie! Czekałem na to! W końcu jesteś, Dyronie.
+35:48.Atak na Ralender - Merin: Czempioni Ralender, do obrony miasta. Wróg nadchodzi. Szybko!
+36:49.Atak na Arium - [$BFBFD9]Itis[$FFFFFF]: Żołnierze! Wszyscy do broni. To nie jest dzień naszej klęski! Jeden za wszystkich i wszyscy za wszystkich!
+37:50.Atak na Agros - [$99FFB1]Teryton[$FFFFFF]: Wojownicy Kartarii! Miecze w dłoń! Zmiażdżymy te twory z piekła.
+38:51.Atak na Valtarię - [$00EDB1]Attylia[$FFFFFF]: Już są.| [$E54D71]Harion[$FFFFFF]: Wszystko idzie zgodnie z planem.
+39:-cutscene-|52.Piraci - Kapitan: No proszę. Ale mamy dzisiaj szczęście. Ta ślicznotka jest sporo warta w Valtarii. Sporo nam za niego zapłacą.
+40:-cutscene-|53.Wiadomość - [$00EDB1]Attylia[$FFFFFF]: Ta walka była naprawdę ciężka. Pozostało nam niewiele oddziałów, a na horyzoncie widać jeszcze giganta.
+41:-cutscene-|54.Bracia - [$E54D71]Harion[$FFFFFF]: Zakończmy to tutaj... Ty i ja, Karionie...
+42:-cutscene-|55.Ostatni Bastion - [$00EDB1]Attylia[$FFFFFF]: Moce rękawic, są ponad naszym rozumowaniem. Teth steruje swoją całą wyspą. Jak to jest w ogóle możliwe?? Cała wyspa nadciąga nad Pustkowie Dusz. Stańmy do walki resztkami sił.
+43:56.Początek Końca cz.2 - Karion: Pozwolę wam spróbować. Rozbudujcie się. Zbierzcie armię. Stańce ze mną do walki, ten ostatni raz.
+44:-cutscene-|57.Ostateczne Starcie - Karion: To wszystko, po nic. Nie macie ze mną szans Ten, który nadchodzi również nie ma. Posiadam dwie rękawice i maszynę do ożywiania rzeczy martwych. Moja cała armia i ja, kontra wasza czwórka.
+45:-cutscene-|58.Sąd - [$F62509]Dyron[$FFFFFF]: Największe starcie wszech czasów za nami. Karion przegrał, Malcolm posiada obie rękawice. Najkrwawsze starcie wojowników i królów zebrało swoje żniwo. Itis przegrała walkę, jak przepowiadała. Również Drein, Alan, Etera, władcy Artidram, którzy oddali swe życie, aby zmienić przyszłość. Również Destylion, wódz barbarzyńców... Ich czyny nie pozostaną zapomniane. Jakieś ostatnie słowa, Karionie?
+46:-cutscene-|59.Truth - Malcolm: Jak było obiecane, po zwycięstwie nad Teth'em, miała odbyć się koronacja nowej królowej. Koronacja i ślub zarazem. Od teraz Attylia jest królową Valtarii oraz moją żoną:5_00136. Dobra dosyć tego gadania, czas się bawić:5_00159. I gdzie są prezenty?! Nie, to się skończy, mówię wam:5_00146
+47:-cutscene-|60.Armia KamStaru - [$F62509]Dyron[$FFFFFF]: Czy na pewno wszystko jest skończone. Skoro Teth pokonany, to gdzie nasz koniec, który jest nam przepowiadany.|||"Scena po zakończeniu 1"
+48:-cutscene-|61.Przybycie - [$00EDB1]Attylia[$FFFFFF]: Czekałam na ten moment. W końcu ja i Malcolm będziemy sami:5_00136. Wyruszamy na Kartarię, w odludne miejsce. Z chatką dla nas samych. Nic nam nie popsuje dzisiejszego dnia:5_00156|||"Scena po zakończeniu 2"
+49:-cutscene-|62.Pokój na Świecie? - [$F62509]Dyron[$FFFFFF]: Udało się. Jestem na dworze królewskim Terytona. Dzisiaj podpiszemy sojusz i to już ostatni. Czy to się dzieje naprawdę?|||"Scena po zakończeniu 3"
+50:-cutscene-|63.Napisy Końcowe - Dziękujemy za zagranie w naszą kampanię. Miłego oglądania i słuchania.
+51:-cutscene-|64.Koniec?|||"Scena po napisach"

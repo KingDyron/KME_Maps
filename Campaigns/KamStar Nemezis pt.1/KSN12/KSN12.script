@@ -1,0 +1,300 @@
+const	
+	PLAYER = 1;
+var GT : Cardinal;
+	DialogEnd : Integer;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+	
+type TKDArmyDialog = record
+		Pos : TKMPoint;
+		Dir : Byte;
+		
+		RefuseMsg : KD_Dialog;
+		AttiliaMsg : KD_Dialog;
+		HarionMsg : KD_Dialog;
+		AgreedAttiliaMsg : KD_Dialog;
+		AgreedHarionMsg : KD_Dialog;
+		Done : Boolean;
+		Agreed : Boolean;
+		
+		ArmyType, ArmyCount: Byte;
+	end;
+	
+var ArmyDialog : array[0..12] of TKDArmyDialog;
+	anyDialogEnded : Integer;
+	DialogStarted : Boolean;
+	DoCheckArmy : Boolean;
+	
+procedure SetUpDialogs;
+begin
+	With ArmyDialog[0] do begin Pos := U.KMPoint(35, 79); Dir := 0; ArmyType :=  27; ArmyCount := 12; end;
+	With ArmyDialog[1] do begin Pos := U.KMPoint(48, 81); Dir := 1; ArmyType :=  22; ArmyCount := 12; end;
+	With ArmyDialog[2] do begin Pos := U.KMPoint(41, 68); Dir := 1; ArmyType :=  15; ArmyCount := 12; end;
+	With ArmyDialog[3] do begin Pos := U.KMPoint(23, 34); Dir := 0; ArmyType :=  21; ArmyCount := 9; end;
+	With ArmyDialog[4] do begin Pos := U.KMPoint(37, 10); Dir := 3; ArmyType :=  22; ArmyCount := 6; end;
+	With ArmyDialog[5] do begin Pos := U.KMPoint(60, 53); Dir := 0; ArmyType :=  16; ArmyCount := 6; end;
+	With ArmyDialog[6] do begin Pos := U.KMPoint(76, 43); Dir := 6; ArmyType :=  50; ArmyCount := 6; end;
+	With ArmyDialog[7] do begin Pos := U.KMPoint(93, 42); Dir := 6; ArmyType :=  29; ArmyCount := 4; end;
+	With ArmyDialog[8] do begin Pos := U.KMPoint(114, 32); Dir := 6; ArmyType :=  17; ArmyCount := 9; end;
+	With ArmyDialog[9] do begin Pos := U.KMPoint(114, 42); Dir := 6; ArmyType :=  17; ArmyCount := 9; end;
+	With ArmyDialog[10] do begin Pos := U.KMPoint(117, 4); Dir := 4; ArmyType :=  21; ArmyCount := 9; end;
+	With ArmyDialog[11] do begin Pos := U.KMPoint(141, 12); Dir := 5; ArmyType :=  15; ArmyCount := 9; end;
+	With ArmyDialog[12] do begin Pos := U.KMPoint(134, 58); Dir := 7; ArmyType :=  21; ArmyCount := 9; end;
+	
+	ArmyDialog[0].RefuseMsg:= CombineDialog(66, 54, -1 );
+	ArmyDialog[1].RefuseMsg:= CombineDialog(67, 20, -1 );
+	ArmyDialog[2].RefuseMsg:= CombineDialog(68, 36, -1 );
+	ArmyDialog[3].RefuseMsg:= CombineDialog(69, 63, -1 );
+	ArmyDialog[4].RefuseMsg:= CombineDialog(70, 31, -1 );
+	ArmyDialog[5].RefuseMsg:= CombineDialog(71, 20, -1 );
+	ArmyDialog[6].RefuseMsg:= CombineDialog(72, 21, -1 );
+	ArmyDialog[7].RefuseMsg:= CombineDialog(73, 71, -1 );
+	ArmyDialog[8].RefuseMsg:= CombineDialog(74, 30, -1 );
+	ArmyDialog[9].RefuseMsg:= CombineDialog(75, 46, -1 );
+	ArmyDialog[10].RefuseMsg:= CombineDialog(76, 20, -1 );
+	ArmyDialog[11].RefuseMsg:= CombineDialog(77, 27, -1 );
+	ArmyDialog[12].RefuseMsg:= CombineDialog(78, 35, -1 );
+
+	ArmyDialog[0].AttiliaMsg:= CombineDialog(79, 72, Hero_IDByName('Attylia') );
+	ArmyDialog[1].AttiliaMsg:= CombineDialog(80, 50, Hero_IDByName('Attylia') );
+	ArmyDialog[2].AttiliaMsg:= CombineDialog(81, 48, Hero_IDByName('Attylia') );
+	ArmyDialog[3].AttiliaMsg:= CombineDialog(82, 67, Hero_IDByName('Attylia') );
+	ArmyDialog[4].AttiliaMsg:= CombineDialog(83, 22, Hero_IDByName('Attylia') );
+	ArmyDialog[5].AttiliaMsg:= CombineDialog(84, 68, Hero_IDByName('Attylia') );
+	ArmyDialog[6].AttiliaMsg:= CombineDialog(85, 48, Hero_IDByName('Attylia') );
+	ArmyDialog[7].AttiliaMsg:= CombineDialog(86, 66, Hero_IDByName('Attylia') );
+	ArmyDialog[8].AttiliaMsg:= CombineDialog(87, 46, Hero_IDByName('Attylia') );
+	ArmyDialog[9].AttiliaMsg:= CombineDialog(88, 52, Hero_IDByName('Attylia') );
+	ArmyDialog[10].AttiliaMsg:= CombineDialog(89, 53, Hero_IDByName('Attylia') );
+	ArmyDialog[11].AttiliaMsg:= CombineDialog(90, 22, Hero_IDByName('Attylia') );
+	ArmyDialog[12].AttiliaMsg:= CombineDialog(91, 23, Hero_IDByName('Attylia') );
+
+	ArmyDialog[0].HarionMsg:= CombineDialog(92, 24, Hero_IDByName('Harion') );
+	ArmyDialog[1].HarionMsg:= CombineDialog(93, 30, Hero_IDByName('Harion') );
+	ArmyDialog[2].HarionMsg:= CombineDialog(94, 52, Hero_IDByName('Harion') );
+	ArmyDialog[3].HarionMsg:= CombineDialog(95, 44, Hero_IDByName('Harion') );
+	ArmyDialog[4].HarionMsg:= CombineDialog(96, 65, Hero_IDByName('Harion') );
+	ArmyDialog[5].HarionMsg:= CombineDialog(97, 49, Hero_IDByName('Harion') );
+	ArmyDialog[6].HarionMsg:= CombineDialog(98, 46, Hero_IDByName('Harion') );
+	ArmyDialog[7].HarionMsg:= CombineDialog(99, 331, Hero_IDByName('Harion') );
+	ArmyDialog[8].HarionMsg:= CombineDialog(100, 69, Hero_IDByName('Harion') );
+	ArmyDialog[9].HarionMsg:= CombineDialog(101, 20, Hero_IDByName('Harion') );
+	ArmyDialog[10].HarionMsg:= CombineDialog(102, 46, Hero_IDByName('Harion') );
+	ArmyDialog[11].HarionMsg:= CombineDialog(103, 46, Hero_IDByName('Harion') );
+	ArmyDialog[12].HarionMsg:= CombineDialog(104, 20, Hero_IDByName('Harion') );
+
+	ArmyDialog[0].AgreedAttiliaMsg:= CombineDialog(105, 48, -1 );
+	ArmyDialog[1].AgreedAttiliaMsg:= CombineDialog(106, 20, -1 );
+	ArmyDialog[2].AgreedAttiliaMsg:= CombineDialog(107, 24, -1 );
+	ArmyDialog[3].AgreedAttiliaMsg:= CombineDialog(108, 46, -1 );
+	ArmyDialog[4].AgreedAttiliaMsg:= CombineDialog(109, 46, -1 );
+	ArmyDialog[5].AgreedAttiliaMsg:= CombineDialog(110, 20, -1 );
+	ArmyDialog[6].AgreedAttiliaMsg:= CombineDialog(111, 20, -1 );
+	ArmyDialog[7].AgreedAttiliaMsg:= CombineDialog(112, 29, -1 );
+	ArmyDialog[8].AgreedAttiliaMsg:= CombineDialog(113, 22, -1 );
+	ArmyDialog[9].AgreedAttiliaMsg:= CombineDialog(114, 58, -1 );
+	ArmyDialog[10].AgreedAttiliaMsg:= CombineDialog(115, 22, -1 );
+	ArmyDialog[11].AgreedAttiliaMsg:= CombineDialog(116, 85, -1 );
+	ArmyDialog[12].AgreedAttiliaMsg:= CombineDialog(117, 24, -1 );
+
+	ArmyDialog[0].AgreedHarionMsg:= CombineDialog(118, 22, -1 );
+	ArmyDialog[1].AgreedHarionMsg:= CombineDialog(119, 20, -1 );
+	ArmyDialog[2].AgreedHarionMsg:= CombineDialog(120, 52, -1 );
+	ArmyDialog[3].AgreedHarionMsg:= CombineDialog(121, 62, -1 );
+	ArmyDialog[4].AgreedHarionMsg:= CombineDialog(122, 29, -1 );
+	ArmyDialog[5].AgreedHarionMsg:= CombineDialog(123, 20, -1 );
+	ArmyDialog[6].AgreedHarionMsg:= CombineDialog(124, 91, -1 );
+	ArmyDialog[7].AgreedHarionMsg:= CombineDialog(125, 64, -1 );
+	ArmyDialog[8].AgreedHarionMsg:= CombineDialog(126, 23, -1 );
+	ArmyDialog[9].AgreedHarionMsg:= CombineDialog(127, 43, -1 );
+	ArmyDialog[10].AgreedHarionMsg:= CombineDialog(128, 48, -1 );
+	ArmyDialog[11].AgreedHarionMsg:= CombineDialog(129, 41, -1 );
+	ArmyDialog[12].AgreedHarionMsg:= CombineDialog(130, 20, -1 );
+
+end;
+
+procedure StartAttilia(aID : Integer);
+begin
+	DialogStarted := true;
+	with ArmyDialog[aID] do
+	begin
+		Hero_SetForcedPosition('Attylia', Pos.X, Pos.Y, Dir);
+		Done := true;		
+		
+		Dialog_Clear;
+		Dialog_SetStartTime(1);
+		Dialog_Loc(Pos.X, Pos.Y);
+		Dialog_AddC(AttiliaMsg);
+		If S.KaMRandomI(100) < 50 then 
+		begin
+			Agreed := true;
+			Dialog_AddC(AgreedAttiliaMsg)
+		end else
+			Dialog_AddC(RefuseMsg);			
+		
+		anyDialogEnded := Dialog_EndTime;		
+	end;
+end;
+
+procedure StartHarion(aID : Integer);
+begin
+	DialogStarted := true;
+	with ArmyDialog[aID] do
+	begin
+		Hero_SetForcedPosition('Harion', Pos.X, Pos.Y, Dir);
+		Done := true;		
+		
+		Dialog_Clear;
+		Dialog_SetStartTime(1);
+		Dialog_Loc(Pos.X, Pos.Y);
+		Dialog_AddC(HarionMsg);
+		If S.KaMRandomI(100) < 75 then 
+		begin
+			Agreed := true;
+			Dialog_AddC(AgreedHarionMsg)
+		end else
+			Dialog_AddC(RefuseMsg);			
+		
+		anyDialogEnded := Dialog_EndTime;		
+	end;
+end;
+
+procedure CheckPositions;
+var I : Integer;
+begin
+	If DialogStarted then 
+		Exit;
+	for I := 0 to 12 do
+		with ArmyDialog[I] do
+			If not Done then
+			begin
+				If DialogStarted then 
+					Exit;
+					
+				If Hero_IsCloseTo('Harion', Pos.X, Pos.Y, 2) then 
+					StartHarion(I)
+				else
+				If Hero_IsCloseTo('Attylia', Pos.X, Pos.Y, 2) then 
+					StartAttilia(I);
+					
+			end;
+end;
+
+var FirstGuardDone : Boolean;
+	gGuard, gAri : Integer;
+	
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT = anyDialogEnded then 
+	begin
+		Hero_ClearForcedPosition('Harion');
+		Hero_ClearForcedPosition('Attylia');
+		DialogStarted := false;
+	end;
+	
+	If not DoCheckArmy then 
+	begin		
+	
+		If not FirstGuardDone then 
+		begin
+			If Hero_IsCloseTo('Harion', 41, 72, 2) 
+			or Hero_IsCloseTo('Attylia', 41, 72, 2) then 
+			begin
+				FirstGuardDone := true
+				
+				Hero_Teleport('Harion', 39, 72, 2);
+				Hero_Teleport('Attylia', 39, 73, 0);
+				Hero_SetForcedPosition('Harion', 39, 72, 2);
+				Hero_SetForcedPosition('Attylia', 39, 73, 2);
+				Dialog_Clear;
+				Dialog_SetStartTime(1);
+				Dialog_Loc(41, 72);
+				Dialog_Add(55, 38, gGuard );
+				Dialog_Add(56, 31, Hero_IDByName('Harion') );
+				Dialog_Add(57, 45, gGuard );
+				Dialog_Add(58, 32, Hero_IDByName('Harion') );
+				Dialog_Add(59, 82, gGuard );
+				anyDialogEnded := Dialog_EndTime;
+			end;
+		end else
+		begin
+			If Hero_IsCloseTo('Harion', 63, 37, 2) 
+			or Hero_IsCloseTo('Attylia', 63, 37, 2) then 
+			begin
+				Hero_Teleport('Harion', 61, 37, 2);
+				Hero_Teleport('Attylia', 63, 39, 0);
+				Hero_SetForcedPosition('Harion', 61, 37, 2);
+				Hero_SetForcedPosition('Attylia', 63, 39, 0);
+				Dialog_Clear;
+				Dialog_SetStartTime(1);
+				Dialog_Loc(63, 37);
+				Dialog_Add(60, 65, gAri );
+				Dialog_Add(61, 44, Hero_IDByName('Attylia') );
+				Dialog_Add(62, 106, gAri );
+				Dialog_Add(63, 70, Hero_IDByName('Harion') );
+				Dialog_Add(64, 87, gAri );
+				Dialog_SetEndMsg(132);
+				anyDialogEnded := Dialog_EndTime;
+				DoCheckArmy := true;
+			end;
+		end;
+		
+		
+	end else	
+	if GT mod 10 = 0 then 
+		CheckPositions;
+end;
+
+
+procedure OnMissionStart;
+begin
+	DialogStarted := false;
+	Hero_AddFromLoc(7, 59, 28, 'Harion', false);
+	Hero_AddFromLoc(6, 61, 14, 'Attylia', false);
+	gGuard := S.UnitAt(42, 72);
+	gAri := S.UnitAt(63, 37);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(7, 60);
+	Dialog_Add(50, 20, Hero_IDByName('Harion') );
+	Dialog_Add(51, 46, Hero_IDByName('Attylia') );
+	Dialog_Add(52, 133, Hero_IDByName('Harion') );
+	Dialog_Add(53, 24, Hero_IDByName('Attylia') );
+	Dialog_Add(54, 40, Hero_IDByName('Harion') );
+	Dialog_SetEndMsg(131);
+	
+	SetUpDialogs;
+end;
+
+
+procedure OnPlayerVictory(aPlayer : Integer);
+var I, C : Integer;
+begin
+	SetLength(CampaignData.Mission12Army, 0);
+	SetLength(CampaignData.Mission12Army, 13);
+	
+	C := 0;
+	for I := 0 to 12 do 
+		If ArmyDialog[I].Agreed then
+		begin
+			CampaignData.Mission12Army[C].aType := ArmyDialog[I].ArmyType;
+			CampaignData.Mission12Army[C].aCount := ArmyDialog[I].ArmyCount;
+			Inc(C);
+		end;
+end;

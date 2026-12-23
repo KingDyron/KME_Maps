@@ -1,0 +1,355 @@
+const	
+	PLAYER = 2;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+
+var 
+	gEtera : Integer;
+	dialogEnd1 : Integer;
+	
+procedure SetUpTowers;
+var I, K : Integer;
+	arr : array of Integer;
+	
+begin
+	arr := S.PlayerGetAllHouses(1);
+	for K := 0 to high(arr) do 
+		If S.HouseType(arr[K]) = 17 then 
+		begin
+			A.WatchTowerRangeSet(arr[K], 4, 12);//Sets tower range
+			A.WatchTowerCyclesSet(arr[K], 10);//Sets the delay of throwing stone/bolts from the tower
+		end
+end;
+
+var NextAttackTime, AttackType, LastAttackTime : Integer;
+procedure DoAnAttack;
+begin
+	If LastAttackTime <> 0 then 
+		Exit;
+	case AttackType of 
+		0: 	begin
+				A.GiveGroup(4, 39, 112, 19, 4, 2, 2);
+				NextAttackTime := GT + 400;
+			end;
+		1: 	begin
+				A.GiveGroup(4, 39, 112, 19, 4, 1, 2);
+				A.GiveGroup(4, 39, 140, 22, 4, 2, 2);				
+				NextAttackTime := GT + 410;
+			end;
+		2: 	begin
+				A.GiveGroup(4, 39, 112, 19, 4, 1, 2);
+				A.GiveGroup(4, 39, 140, 22, 4, 2, 2);				
+				A.GiveGroup(4, 39, 163, 17, 4, 1, 2);				
+				A.GiveGroup(4, 39, 98, 43, 3, 2, 2);				
+				NextAttackTime := GT + 510;
+			end;
+		3: 	begin
+				A.GiveGroup(4, 39, 112, 19, 4, 3, 2);
+				A.GiveGroup(4, 39, 140, 22, 4, 2, 2);				
+				A.GiveGroup(4, 39, 163, 17, 4, 3, 2);				
+				A.GiveGroup(4, 39, 98, 43, 3, 4, 2);				
+				NextAttackTime := GT + 2210;
+			end;
+		4: 	begin
+				A.GiveGroup(4, 39, 128, 26, 4, 2, 2);			
+				NextAttackTime := GT + 200;
+			end;
+		5: 	begin
+				A.GiveGroup(4, 39, 112, 19, 4, 1, 2);		
+				A.GiveGroup(4, 39, 146, 26, 4, 1, 2);					
+				NextAttackTime := GT + 200;
+			end;
+		6: 	begin
+				A.GiveGroup(4, 39, 140, 22, 4, 2, 2);	
+				A.GiveGroup(4, 39, 112, 19, 4, 1, 2);		
+				A.GiveGroup(4, 39, 146, 26, 4, 1, 2);					
+				NextAttackTime := GT + 40;
+			end;
+		7: 	begin
+				A.GiveGroup(4, 39, 140, 22, 4, 1, 2);	
+				A.GiveGroup(4, 39, 112, 19, 4, 1, 2);		
+				A.GiveGroup(4, 39, 146, 26, 4, 1, 2);			
+				A.GiveGroup(4, 39, 163, 17, 4, 1, 2);				
+				A.GiveGroup(4, 39, 98, 43, 3, 1, 2);					
+				NextAttackTime := GT + 4900;
+			end;
+		8: 	begin
+				A.GiveGroup(4, 39, 140, 22, 4, 2, 2);	
+				A.GiveGroup(4, 39, 112, 19, 4, 1, 2);		
+				A.GiveGroup(4, 39, 146, 26, 4, 2, 2);			
+				A.GiveGroup(4, 39, 163, 17, 4, 1, 2);				
+				A.GiveGroup(4, 39, 98, 43, 3, 1, 2);					
+				NextAttackTime := GT + 1200;
+			end;
+		9: 	begin
+				A.GiveGroup(4, 39, 140, 22, 4, 2, 2);	
+				A.GiveGroup(4, 39, 112, 19, 4, 2, 2);						
+				NextAttackTime := GT + 600;
+			end;
+		10: begin
+				A.GiveGroup(4, 39, 163, 17, 4, 2, 2);				
+				A.GiveGroup(4, 39, 98, 43, 3, 2, 2);					
+				NextAttackTime := GT + 1200;
+			end;
+		11: begin
+				A.GiveGroup(4, 40, 163, 17, 4, 1, 1);//giant					
+				NextAttackTime := GT + 5000;
+			end;
+		12: begin
+				A.GiveGroup(4, 39, 163, 17, 4, 4, 2);				
+				A.GiveGroup(4, 39, 98, 43, 3, 4, 2);					
+				NextAttackTime := GT + 1200;
+			end;
+		13: begin	
+				A.GiveGroup(4, 39, 146, 26, 4, 1, 2);					
+				NextAttackTime := GT + 100;
+			end;
+		14: begin		
+				A.GiveGroup(4, 39, 163, 17, 4, 1, 2);					
+				NextAttackTime := GT + 250;
+			end;
+		15: begin	
+				A.GiveGroup(4, 39, 146, 26, 4, 1, 2);			
+				A.GiveGroup(4, 39, 163, 17, 4, 1, 2);					
+				NextAttackTime := GT + 400;
+			end;
+		16: begin					
+				A.GiveGroup(4, 39, 98, 43, 3, 1, 2);					
+				NextAttackTime := GT + 100;
+			end;
+		17: begin
+				A.GiveGroup(4, 39, 140, 22, 4, 1, 2);				
+				NextAttackTime := GT + 150;
+			end;
+		18: begin
+				A.GiveGroup(4, 39, 140, 22, 4, 1, 2);				
+				NextAttackTime := GT + 200;
+			end;
+		19: begin
+				A.GiveGroup(4, 39, 140, 22, 4, 4, 2);				
+				NextAttackTime := GT + 1200;
+			end;
+		20: begin
+				A.GiveGroup(4, 39, 163, 17, 4, 3, 3);					
+				NextAttackTime := GT + 1500;
+			end;
+		21: begin
+				A.GiveGroup(4, 39, 163, 17, 4, 3, 3);				
+				A.GiveGroup(4, 39, 98, 43, 3, 3, 3);				
+				NextAttackTime := GT + 2000;
+			end;
+		22: begin		
+				A.GiveGroup(4, 39, 163, 17, 4, 2, 2);			
+				LastAttackTime := GT + 600;
+			end;
+	end;
+	Inc(AttackType);
+end;
+
+const MAX_DEFENCE_POSITION = 18;
+procedure AddGroup(aOwner : Integer; var aLast : Integer; aUnitType, aCount : Integer);
+var C : Integer;
+	DP : TKMDefencePositionInfo;
+	G : Integer;
+begin
+	While (aCount > 0) and (aLast <= MAX_DEFENCE_POSITION) do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(3, aLast);
+		C := U.MinI(aCount, 12);//max 12 units
+		aCount := aCount - C;
+		G := A.GiveGroup(aOwner, aUnitType, DP.X, DP.Y, byte(DP.Dir) - 1, C, 4);
+		A.GroupSetFlagColor(G, $00CC30);
+		Inc(aLast);
+	end;
+		
+end;
+
+procedure SpawnHarionArmy;
+var I, J : Integer;
+	C, UT : Integer;
+	G : Integer;
+begin
+	If not CampaignData.Mission18ArmySaved then 
+	begin
+		UT := 16;
+		C := 144;
+		I := 0;
+		AddGroup(2, I, UT, C);
+		UT := 20;
+		C := 56;
+		AddGroup(2, I, UT, C);
+	end else
+	begin
+		J := 0;
+		for I := 37 to 81 do 
+			If CampaignData.Mission18Army[I] > 0 then
+				AddGroup(2, J, I, CampaignData.Mission18Army[I]);
+		
+		
+	end;
+	
+	G := A.GiveGroup(2, 16, 44, 102, 2, 1, 1);
+	A.GroupSetFlagColor(G, $00CC30);
+	Hero_AddGroup(G, 28, 'Harion', false);
+	
+	
+	G := A.GiveGroup(2, 18, 44, 101, 2, 1, 1);
+	A.GroupSetFlagColor(G, $00CC30);	
+	Hero_AddGroup(G, 14, 'Attylia', false);
+	
+	Hero_SetStats('Attylia', 5, 340, 80, 3, 26, 9, 5, 1);
+	Hero_SetStats('Harion', 11, 365, 115, 11, 26, 10, 4, 1);
+	
+	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(43, 101);	
+	Dialog_Add(54, 23, Hero_IDByName('Harion') );
+	Dialog_Add(55, 20, Hero_IDByName('Attylia') );
+end;
+
+var gAlan : Integer;
+procedure EndGame;
+begin
+	gEtera := S.UnitAt(15, 35);
+	Hero_Teleport('Drein', 13, 35, 1);
+	Hero_Teleport('Harion', 12, 37, 2);
+	Hero_Teleport('Attylia', 10, 37, 2);
+	A.GroupSetFlagColor(Hero_GroupIDByName('Harion'), $00CC30);	
+	A.GroupSetFlagColor(Hero_GroupIDByName('Attylia'), $00CC30);	
+	
+	A.GroupOrderWalk(S.UnitsGroup(gEtera), 28, 22, 4);	
+	Hero_WalkTo('Drein', 27, 23, 2);
+	Hero_WalkTo('Harion', 29, 23, 6);
+	Hero_WalkTo('Attylia', 28, 24, 0);
+	
+	
+	A.FogCoverAll(PLAYER);
+	A.FogRevealRect(PLAYEr, 6, 4, 54, 42);
+	Dialog_Clear;
+	Dialog_SetStartTime(1);
+	Dialog_Loc(26, 25);	
+	Dialog_Add(56, 28, Hero_IDByName('Drein') );
+	Dialog_Add(57, 39, gEtera );
+	Dialog_Add(58, 97, Hero_IDByName('Drein') );
+	Dialog_Add(59, 83, gEtera );
+	Dialog_Add(60, 44, Hero_IDByName('Attylia') );
+	Dialog_Add(61, 183, gEtera );
+	Dialog_Add(62, 56, Hero_IDByName('Drein') );
+	Dialog_Add(63, 20, gEtera );
+	Dialog_Add(64, 39, Hero_IDByName('Drein') );
+	Dialog_Add(65, 43, gEtera );
+	Dialog_Add(66, 20, -1 );
+	Dialog_Add(67, 61, Hero_IDByName('Drein') );
+	Dialog_Add(68, 32, -1 );
+	Dialog_Add(69, 79, Hero_IDByName('Drein') );
+	Dialog_Add(70, 21, -1 );
+	Dialog_Add(71, 46, Hero_IDByName('Drein') );
+	Dialog_Add(72, 20, Hero_IDByName('Drein') );
+	Dialog_Add(73, 21, gEtera );
+	Dialog_Add(74, 48, Hero_IDByName('Harion') );
+	Dialog_Add(75, 20, Hero_IDByName('Drein') );
+	Dialog_Add(76, 99, Hero_IDByName('Harion') );
+	Dialog_SetVictoryAfter;
+end;
+
+procedure SpawnAlan;
+begin
+	gAlan := S.GroupMember(A.GiveGroup(0, 16, 9, 36, 1, 1, 1), 0);
+	A.GroupOrderWalk(S.UnitsGroup(gAlan), 22, 30, 1);
+	
+	Dialog_SetUnitToEmptyMsg(gAlan);
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	If GT = NextAttackTime then 
+		DoAnAttack;
+		
+	If GT = 18000 then
+		SpawnHarionArmy;
+		
+	If (LastAttackTime <> 0) and (GT >= LastAttackTime) then
+	begin	
+		If GT = LastAttackTime then
+			EndGame;
+		If GT = Dialog_IndexAtTime(6) then 
+			SpawnAlan;
+		If GT = Dialog_IndexAtTime(8) then 
+			Hero_WalkTo('Drein', 26, 25, 5);
+		If GT = Dialog_IndexAtTime(8) + 20 then 
+			A.GroupOrderWalk(S.UnitsGroup(gEtera), 25, 24, 5);	
+		If GT = Dialog_IndexAtTime(8) + 40 then 
+			Hero_WalkTo('Attylia', 28, 26, 5);
+		If GT = Dialog_IndexAtTime(8) + 60 then 
+			Hero_WalkTo('Harion', 29, 27, 5);
+		If GT = Dialog_IndexAtTime(15) then 
+			A.GroupOrderWalk(S.UnitsGroup(gAlan), 9, 36, 4);
+			
+		If GT = Dialog_IndexAtTime(16) then 
+			Hero_WalkTo('Drein', 22, 28, 5);
+		If GT = Dialog_IndexAtTime(17) + 20 then 
+			A.GroupOrderWalk(S.UnitsGroup(gEtera), 23, 29, 5);	
+			
+		If GT = Dialog_IndexAtTime(17) + 30 then 
+			Hero_WalkTo('Harion', 24, 28, 5);
+			
+		If GT = Dialog_IndexAtTime(19) then 
+			A.UnitKill(gAlan, true);	
+	end;
+		
+	If GT = dialogEnd1 then	
+		A.GroupOrderWalk(S.UnitsGroup(gEtera), 148, 142, 7);
+end;
+
+procedure OnMissionStart;
+begin	
+	gEtera := S.UnitAt(51, 104);
+	
+	Hero_AddFromLoc(25, 104, 13, 'Drein', false);	
+	Hero_SetStats('Drein', 10, 325, 220, 8, 31, 9, 2, 11);
+	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	
+	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(37, 100);	
+	Dialog_AddEmpty(100);
+	Dialog_Add(50, 26, gEtera );
+	Dialog_Add(51, 46, Hero_IDByName('Drein') );
+	Dialog_Add(52, 25, gEtera );
+	Dialog_Add(53, 20, Hero_IDByName('Drein') );
+	dialogEnd1 := Dialog_EndTime;
+	
+	
+	NextAttackTime := 3600;
+	SetUpTowers;
+	A.FogCoverAll(0);
+	A.FogCoverAll(1);
+	A.FogCoverAll(2);
+	A.FogCoverAll(3);
+	A.PlayerShareFogCompliment(PLAYER, 0, false);
+	A.PlayerShareFogCompliment(PLAYER, 1, false);
+	A.PlayerShareFogCompliment(PLAYER, 3, false);
+	A.PlayerShareFogCompliment(PLAYER, 4, false);
+	
+	A.FogRevealRect(2, 1, 48, 249, 185);
+	A.FogRevealRect(2, 64, 2, 249, 185);
+	//LastAttackTime := 1000;
+	
+end;

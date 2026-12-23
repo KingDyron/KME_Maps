@@ -1,0 +1,2 @@
+2026.12.17 19:06:44.362   Script compile hints: 
+[Hint] Variable 'DIALOGEND' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN12\KSN12.script' at [4:2]

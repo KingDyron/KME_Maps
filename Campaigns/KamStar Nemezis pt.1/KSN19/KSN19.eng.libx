@@ -1,0 +1,12 @@
+50:[$FF58E4]Drein[$FFFFFF]: The tunnels to Citland have collapsed. There's no shipyard, and we need to get there as soon as possible.
+51:[$00FF7F]Builder Gryt[$FFFFFF]: So, what's the plan?
+52:[$FF58E4]Drein[$FFFFFF]: We're going to build a bridge.
+53:[$00FF7F]Builder Loko[$FFFFFF]: Is this a joke? That's impossible. There's a lot of water between us and Citland.
+54:[$FF58E4]Drein[$FFFFFF]: Malcolm often says: "Few things are truly impossible."
+55:[$00FF7F]Builder Gryt[$FFFFFF]: First of all, he's not here, and secondly, this isn't just some puddle we're crossing. Even if we start, it'll take us years.
+56:[$FF58E4]Drein[$FFFFFF]: You're the best of the best-you'll have it up in a week.
+57:[$00FF7F]Builder Gryt[$FFFFFF]: I can't believe this... The bridge will have to withstand massive gales.
+58:[$00FF7F]Builder Loko[$FFFFFF]: Fine, we'll give it a try, but get the others to start gathering materials. We're going to need plenty of stone, timber, and logs. We'll start with the stone foundation.
+59:|Gather the necessary materials for the bridge in the main storehouse.| Building one section consists of several stages, with the following costs:| Stage 1[$FFFFFF]: 120 stone (one-time cost)| Stage 2[$FFFFFF]: 45 logs| Stage 3[$FFFFFF]: 160 stone| Stage 4[$FFFFFF]: 73 timber||Resources from new storehouses will be automatically transferred to the main storehouse.
+60:[$FF58E4]Drein[$FFFFFF]: The bridge is complete. Quickly! To Citland!
+61:Reach Citland.

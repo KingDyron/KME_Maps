@@ -1,0 +1,185 @@
+
+{$DEFINE DYRON}
+{$DEFINE ATTILIA}
+{$DEFINE TANK}
+
+
+var
+	gAttilia : Integer;
+	gArrowPenetrationChance : Integer;
+	
+	gTank : Integer;
+	gTankTransformationTime : Integer;
+	
+	
+var Dyron : record
+		ID, GroupID, AttackTime, Owner : integer;
+		KineticPos : TKMPoint;
+		KineticTime, KineticRadius, Damage : Integer;
+		
+	end;
+	
+procedure Special_KillNotAllied(aX, aY, aOwner : Integer);
+var U : Integer;
+begin
+	U := S.UnitAt(aX, aY);
+	If U <= 0 then 
+		Exit;
+	If S.PlayerAllianceCheck(S.UnitOwner(U), aOwner) then 
+		Exit;
+	A.UnitHPChange(U, -3);
+end;
+{$IFDEF ATTILIA}	
+	{$EVENT evtUnitHit: OnUnitHitAttilia}
+	procedure OnUnitHitAttilia(aUnit, aAttacker : integer);
+	var I, dir : Integer;
+		Pos : TKMPoint;
+		
+	begin
+
+		If (aAttacker = gAttilia) and (S.KaMRandomI(100) <= gArrowPenetrationChance) then 
+		begin
+			If S.UnitTypeEx(aUnit) in [utGolem, utGiant] then 
+				Exit;
+			
+			dir := S.UnitDirection(gAttilia);
+			Pos := S.UnitPosition(aUnit);
+			case dir of
+				0, 4: for I := -1 to 1 do Special_KillNotAllied(Pos.X, Pos.Y + I, S.UnitOwner(gAttilia));
+				1, 5: for I := -1 to 1 do Special_KillNotAllied(Pos.X + I, Pos.Y - I, S.UnitOwner(gAttilia));
+				2, 6: for I := -1 to 1 do Special_KillNotAllied(Pos.X + I, Pos.Y, S.UnitOwner(gAttilia));
+				3, 7: for I := -1 to 1 do Special_KillNotAllied(Pos.X + I, Pos.Y + I, S.UnitOwner(gAttilia));
+			end;
+		end;
+
+	end;
+{$ENDIF ATTILIA}
+
+
+{$IFDEF TANK}	
+
+	procedure TransformTank(aToHuman : Boolean);
+	var I : Integer;
+		Pos : TKMPoint;
+		Dir : Integer;
+		heroIdx : Integer;
+	begin
+		Pos := S.UnitPosition(gTank);
+		Dir := S.UnitDirection(gTank);
+		heroIdx := Hero_IndexOf('Tank');
+		A.UnitKill(gTank, true);
+		
+		If aToHuman then 
+		begin
+			gHero[heroIdx].GroupID := A.GiveGroup(PLAYER, 53, Pos.X, Pos.Y, dir, 1, 1);
+			gTank := S.GroupMember(gHero[heroIdx].GroupID, 0);
+			gHero[heroIdx].UnitID := gTank;
+			A.GroupMakeHero(gHero[heroIdx].GroupID, true);
+			Unit_SetStats(gTank, 4, 60, 5, 4, 26, 8, 2, 0);
+		end else
+		begin
+			gHero[heroIdx].GroupID := A.GiveGroup(PLAYER, 23, Pos.X, Pos.Y, dir, 1, 1);
+			gTank := S.GroupMember(gHero[heroIdx].GroupID, 0);
+			gHero[heroIdx].UnitID := gTank;
+			A.GroupMakeHero(gHero[heroIdx].GroupID, true);
+			If S.CampaignMissionID = 34 then 
+				gTankTransformationTime := GT + 120000
+			else
+				gTankTransformationTime := GT + 1200;
+			
+			Unit_SetStats(gTank, 200, 320, 140, 10, 32, 3, 4, 250);
+		end;
+	end;
+
+	{$EVENT evtUnitAttacked: OnUnitAttackedTank}
+	procedure OnUnitAttackedTank(aUnit, aAttacker : integer);
+	var I, dir : Integer;
+		Pos : TKMPoint;	
+	begin
+		If (aUnit = gTank) and (GT > gTankTransformationTime + 1800) then 
+			TransformTank(false);
+
+	end;
+
+	{$EVENT evtTick: OnTickTank}
+	procedure OnTickTank;
+	begin
+		If GT = gTankTransformationTime then 
+			TransformTank(true);
+	end;
+
+
+{$ENDIF TANK}
+
+
+
+{$IFDEF DYRON}	
+Procedure Dyron_KillNotAllied(aUnit : Integer);
+begin
+	If aUnit <= 0 then 
+		Exit;
+	If S.PlayerAllianceCheck(S.UnitOwner(aUnit), Dyron.Owner) then 
+		Exit;
+	A.UnitHPChange(aUnit, -Dyron.Damage - Dyron.KineticRadius * Dyron.Damage);	
+end;
+
+procedure DoKineticExplosion;
+var aX ,aY, aRadius : integer;
+begin
+	aRadius := Dyron.KineticRadius;	
+				
+	for aX := Dyron.KineticPos.X - aRadius to Dyron.KineticPos.X + aRadius do
+		for aY := Dyron.KineticPos.Y - aRadius to Dyron.KineticPos.Y + aRadius do
+			Dyron_KillNotAllied(S.UnitAt(aX,aY));
+
+end;
+
+procedure KineticExplosion(aPos : TKMPoint);
+var aX ,aY, aRadius : integer;
+	aRandom : Single;
+begin
+	aRandom := S.KamRandom; 
+	If aRandom < 0.3 then 
+		aRadius := 4
+	else
+	If aRandom < 0.6 then 
+		aRadius := 2
+	else
+		aRadius := 1;
+		
+	case aRadius of 
+		1: A.SpecialAnimAddFront(aPos.X, aPos.Y, [1501, 1502, 1503, 1504, 1505], 1);
+		2: A.SpecialAnimAddFront(aPos.X, aPos.Y, [1496, 1497, 1498, 1499, 1500], 1);
+		4: A.SpecialAnimAddFront(aPos.X, aPos.Y, [1491, 1492, 1493, 1494, 1495], 1);		
+	end;
+	
+	Dyron.KineticPos := aPos;
+	Dyron.KineticTime := S.GameTime;	
+	Dyron.KineticRadius := aRadius;		
+end;
+
+procedure SetUpDyronID(aUnitID : Integer);
+begin
+	Dyron.ID := aUnitID;
+	Dyron.GroupID := S.UnitsGroup(aUnitID);
+	Dyron.Owner := S.UnitOwner(aUnitId);
+	Dyron.Damage := 5;
+end;
+
+
+{$EVENT evtUnitHit: OnUnitHitDyron}
+Procedure OnUnitHitDyron(aUnit,aAttacker : integer);
+begin
+	If aAttacker = Dyron.ID then 
+		if S.GameTime >= Dyron.AttackTime then
+			KineticExplosion(S.UnitPosition({Dyron.ID}aUnit));
+end;
+{$EVENT evtTick: OnTickDyron}
+procedure OnTickDyron;
+begin
+	If Dyron.KineticTime > 0 then 
+		If GT = Dyron.KineticTime + 4 - (Dyron.KineticRadius div 2) then 
+			DoKineticExplosion;
+end;
+
+{$ENDIF}

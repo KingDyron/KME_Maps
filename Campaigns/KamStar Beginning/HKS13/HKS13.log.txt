@@ -28,3 +28,31 @@
 2025.10.21 10:01:26.138   Invalid parameter(s) passed to Actions.GroupHungerSet: 8426833, 4274
 2025.10.21 10:01:26.143   Invalid parameter(s) passed to Actions.GroupHungerSet: 12195008, 6738
 2025.10.21 10:01:26.148   Invalid parameter(s) passed to Actions.GroupHungerSet: 8705029, 4103
+2026.12.23 10:19:13.605   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS13\..\Scripts\KD_Heroes.script' at [86:5]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS13\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'EVENTDONE' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS13\HKS13.script' at [13:2]
+2026.12.23 10:19:13.639   Invalid parameter(s) passed to Actions.GroupHungerSet: 8219311, 6230
+2026.12.23 10:19:13.642   Invalid parameter(s) passed to Actions.GroupHungerSet: 8497507, 6338
+2026.12.23 10:19:13.645   Invalid parameter(s) passed to Actions.GroupHungerSet: 1517549, 6870
+2026.12.23 10:19:13.650   Invalid parameter(s) passed to Actions.GroupHungerSet: 11036608, 6948
+2026.12.23 10:19:13.653   Invalid parameter(s) passed to Actions.GroupHungerSet: 7546629, 4422
+2026.12.23 10:19:13.656   Invalid parameter(s) passed to Actions.GroupHungerSet: 566671, 4701
+2026.12.23 10:19:13.659   Invalid parameter(s) passed to Actions.GroupHungerSet: 13853905, 5217
+2026.12.23 10:19:13.662   Invalid parameter(s) passed to Actions.GroupHungerSet: 10363926, 6574
+2026.12.23 10:19:13.665   Invalid parameter(s) passed to Actions.GroupHungerSet: 14132101, 4120
+2026.12.23 10:19:13.669   Invalid parameter(s) passed to Actions.GroupHungerSet: 10642122, 4954
+2026.12.23 10:19:13.672   Invalid parameter(s) passed to Actions.GroupHungerSet: 10920318, 6548
+2026.12.23 10:19:13.676   Invalid parameter(s) passed to Actions.GroupHungerSet: 14688493, 5416
+2026.12.23 10:19:13.679   Invalid parameter(s) passed to Actions.GroupHungerSet: 1679455, 6258
+2026.12.23 10:19:13.683   Invalid parameter(s) passed to Actions.GroupHungerSet: 5447630, 4044
+2026.12.23 10:19:13.685   Invalid parameter(s) passed to Actions.GroupHungerSet: 1957651, 4621
+2026.12.23 10:19:13.691   Invalid parameter(s) passed to Actions.GroupHungerSet: 15244885, 5837
+2026.12.23 10:19:13.694   Invalid parameter(s) passed to Actions.GroupHungerSet: 13540372, 5915
+2026.12.23 10:19:13.697   Invalid parameter(s) passed to Actions.GroupHungerSet: 10050393, 4371
+2026.12.23 10:19:13.701   Invalid parameter(s) passed to Actions.GroupHungerSet: 809530, 4692
+2026.12.23 10:19:13.704   Invalid parameter(s) passed to Actions.GroupHungerSet: 4577705, 6478
+2026.12.23 10:19:13.707   Invalid parameter(s) passed to Actions.GroupHungerSet: 12114055, 6516
+2026.12.23 10:19:13.712   Invalid parameter(s) passed to Actions.GroupHungerSet: 16160426, 5760
+2026.12.23 10:19:13.715   Invalid parameter(s) passed to Actions.GroupHungerSet: 12670447, 5167
+2026.12.23 10:19:13.718   Invalid parameter(s) passed to Actions.GroupHungerSet: 9736860, 5219

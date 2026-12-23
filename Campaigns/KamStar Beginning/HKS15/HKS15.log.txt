@@ -51,3 +51,12 @@
 2026.01.23 20:24:35.662   Script compile hints: 
 [Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.20\Campaigns\KamStar Beginning\HKS15\..\Scripts\KD_Heroes.script' at [86:5]
 [Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.20\Campaigns\KamStar Beginning\HKS15\HKS15.script' at [1104:5]
+2026.12.23 10:20:32.933   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS15\..\Scripts\KD_Heroes.script' at [86:5]
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS15\HKS15.script' at [1104:5]
+2026.12.23 10:20:48.840   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS15\..\Scripts\KD_Heroes.script' at [86:5]
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS15\HKS15.script' at [1104:5]
+2026.12.23 10:22:19.536   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS15\..\Scripts\KD_Heroes.script' at [86:5]
+[Hint] Variable 'I' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Beginning\HKS15\HKS15.script' at [1104:5]

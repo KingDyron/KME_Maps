@@ -1,0 +1,272 @@
+
+type	
+	TKDHologramType = (htTop, htRight, htLeft, hthNone);
+	TKDHologram = record
+		HType : TKDHologramType;
+		Pos : TKMPoint;
+		EndTime : Integer;
+		Done : Boolean;
+	end;
+	
+	TKDKartoreptor = record
+		Pos : TKMPoint;
+		Initiated : Boolean;
+		StartTime : Integer;
+		AnimLength : Integer;
+		Done : Boolean;
+	end;
+	
+	TKDEntranceType = (etHorizontal, etVertical);
+	
+	TKDEntrance = record
+		EType : TKDEntranceType;
+		Pos : TKMPoint;
+		CheckRadius : Byte;
+		Unlocked, Opened : Boolean;
+	end;
+	
+var
+	gAddSpaceShipArtifacts : Boolean;
+	gHolograms : array of TKDHologram;
+	gShipCenter : TKMPoint;
+	gKartoreptor: TKDKartoreptor;
+	gEntrances : array of TKDEntrance;
+	
+
+
+procedure SpaceShip_PortalAdd;
+begin
+	A.SpecialAnimAddFront(gShipCenter.X, gShipCenter.Y, [1619], 999999);
+end;
+
+procedure SpaceShip_PortalActivate;
+begin
+	A.SpecialAnimAddFront(gShipCenter.X, gShipCenter.Y, [1620, 1621, 1622, 1623, 1624, 1625, 1626, 1627, 1632, 1634, 1635], 1);
+end;
+
+procedure SpaceShip_DoPortalFlash(aX, aY : Integer);
+begin
+	A.SpecialAnimAddFront(aX, aY, [1572, 1573, 1574, 1575, 1576, 1577], 1);
+end;
+
+procedure SpaceShip_AddKartoreptor(aX, aY : Integer);
+begin
+	gKartoreptor.Pos := U.KMPoint(aX, aY);	
+	gKartoreptor.StartTime := 999999;	
+	gKartoreptor.Initiated := true;	
+	A.SpecialAnimAdd(gKartoreptor.Pos.X, gKartoreptor.Pos.Y, [1708], 999999);
+end;
+
+procedure SpaceShip_ActivateKartoreptor(aAnimLength : Integer);
+begin
+	If not gKartoreptor.Initiated then 
+		Exit;
+	
+	gKartoreptor.StartTime := S.GameTime + 1;	
+	gKartoreptor.Done := false;	
+	gKartoreptor.AnimLength := aAnimLength;	
+	
+end;
+
+function SpaceShip_GetEmptyHologram : Integer;
+var I : integer;
+begin
+	Result := -1;
+	for I := 0 to high(gHolograms) do 
+		If gHolograms[I].Done then 
+		begin
+			Result := I;
+			Exit;
+		end;
+	Result := length(gHolograms);
+	SetLength(gHolograms, Result + 1);
+end;
+
+procedure SpaceShip_SpawnHologram(aX, aY : Integer; aType : TKDHologramType);
+var I : Integer;
+begin
+	I := SpaceShip_GetEmptyHologram;
+	
+	case aType of
+		htTop : A.SpecialAnimAddFront(aX, aY, [1653, 1654, 1655, 1656, 1657, 1658, 1659, 1660, 1661], 1);
+		htRight : A.SpecialAnimAddFront(aX, aY, [1661, 1662, 1663, 1664, 1665, 1666, 1667, 1668, 1669, 1670], 1);
+		htLeft : A.SpecialAnimAddFront(aX, aY, [1670, 1671, 1672, 1673, 1674, 1675, 1676, 1677, 1678, 1679], 1);
+	end;
+	gHolograms[I].HType := aType;
+	gHolograms[I].Pos := U.KMPoint(aX, aY);
+	gHolograms[I].EndTime := S.GameTime + 8;	
+	gHolograms[I].Done := false;
+end;
+
+procedure SpaceShip_CheckHolograms(aGT :Cardinal);
+var I : Integer;
+begin
+	for I := 0 to high(gHolograms) do 
+		If not gHolograms[I].Done then 
+			If aGT = gHolograms[I].EndTime then 
+			begin
+				//A.ShowMsg(-1, 'Stable hologram added');
+				case gHolograms[I].HType of
+					htTop : A.SpecialAnimAddFront(gHolograms[I].Pos.X, gHolograms[I].Pos.Y, [1661], 999999);
+					htRight : A.SpecialAnimAddFront(gHolograms[I].Pos.X, gHolograms[I].Pos.Y, [1670], 999999);
+					htLeft : A.SpecialAnimAddFront(gHolograms[I].Pos.X, gHolograms[I].Pos.Y, [1679], 999999);
+				end;
+			
+				gHolograms[I].Done := true;
+			end;
+end;
+
+procedure SpaceShip_SetUpEntrances;
+begin
+	SetLength(gEntrances, 8);
+	gEntrances[0].EType := etVertical;
+	gEntrances[0].Pos.X := gShipCenter.X - 35;
+	gEntrances[0].Pos.Y := gShipCenter.Y + 6;
+	gEntrances[0].CheckRadius := 2;
+	gEntrances[0].Unlocked := true;
+	
+	gEntrances[1] := gEntrances[0];
+	gEntrances[1].Pos.X := gShipCenter.X - 43;
+	gEntrances[1].Pos.Y := gShipCenter.Y + 24;
+	
+	gEntrances[2] := gEntrances[0];
+	gEntrances[2].Pos.X := gShipCenter.X - 16;
+	gEntrances[2].Pos.Y := gShipCenter.Y + 10;
+	
+	gEntrances[3] := gEntrances[0];
+	gEntrances[3].Pos.X := gShipCenter.X + 16;
+	gEntrances[3].Pos.Y := gShipCenter.Y + 10;
+	
+	gEntrances[4] := gEntrances[0];
+	gEntrances[4].Pos.X := gShipCenter.X + 43;
+	gEntrances[4].Pos.Y := gShipCenter.Y + 24;
+	
+	gEntrances[5] := gEntrances[0];
+	gEntrances[5].Pos.X := gShipCenter.X + 35;
+	gEntrances[5].Pos.Y := gShipCenter.Y + 6;
+	gEntrances[5].Unlocked := false;
+	gEntrances[5].CheckRadius := 3;
+	
+	gEntrances[6].EType := etHorizontal;
+	gEntrances[6].Pos.X := gShipCenter.X - 14;
+	gEntrances[6].Pos.Y := gShipCenter.Y + 33;
+	gEntrances[6].CheckRadius := 2;
+	gEntrances[6].Unlocked := true;
+	
+	gEntrances[7].EType := etHorizontal;
+	gEntrances[7].Pos.X := gShipCenter.X + 14;
+	gEntrances[7].Pos.Y := gShipCenter.Y + 33;
+	gEntrances[7].CheckRadius := 2;
+	gEntrances[7].Unlocked := true;
+end;
+
+procedure SpaceShip_CheckEntrances;
+var I : Integer;
+	X, Y : Integer;
+	UnitFound : Boolean;
+begin
+	
+	for I := 0 to 7 do
+	With gEntrances[I] do
+		If Unlocked then
+		begin
+			UnitFound := false;
+			for X := Pos.X - CheckRadius to Pos.X + CheckRadius do
+			for Y := Pos.Y - CheckRadius to Pos.Y + CheckRadius do
+			If S.UnitAt(X, Y) > 0 then 
+			begin
+				UnitFound := true;
+				Break;
+				Break;
+			end;
+			
+			If UnitFound then 
+			begin
+				If not Opened then 
+				begin
+					A.PlayWAVAtLocation(-1, 'SpaceDoorOpen',4, 30, Pos.X, Pos.Y);
+					case EType of
+						etHorizontal : 	begin
+											A.MapTileOverlaySet(Pos.X, Pos.Y, 0, true);
+											A.MapTileOverlaySet(Pos.X - 1, Pos.Y, 0, true);
+											A.MapTileOverlaySet(Pos.X + 1, Pos.Y, 0, true);
+										end;
+						etVertical : 	begin
+											A.MapTileOverlaySet(Pos.X, Pos.Y, 0, true);
+											A.MapTileOverlaySet(Pos.X, Pos.Y + 1, 0, true);
+										end;
+					end;
+				end;
+				Opened := true;
+			end else
+			begin
+				If Opened then 
+				begin
+					A.PlayWAVAtLocation(-1, 'SpaceDoorClose',4, 30, Pos.X, Pos.Y);
+					case EType of
+						etHorizontal : 	begin
+											A.MapTileOverlaySet(Pos.X, Pos.Y, 53, true);
+											A.MapTileOverlaySet(Pos.X - 1, Pos.Y, 54, true);
+											A.MapTileOverlaySet(Pos.X + 1, Pos.Y, 55, true);
+										end;
+						etVertical : 	begin
+											A.MapTileOverlaySet(Pos.X, Pos.Y, 52, true);
+											A.MapTileOverlaySet(Pos.X, Pos.Y + 1, 51, true);
+										end;
+					end;
+				end;
+				Opened := false
+			
+			end;
+			
+		end;
+end;
+
+
+{$EVENT evtTick: SpaceShip_OnTick}
+procedure SpaceShip_OnTick;
+var aGT : Cardinal;
+begin
+	aGT := S.GameTime;
+	If gAddSpaceShipArtifacts then 
+	begin
+		SpaceShip_CheckHolograms(aGT);
+		
+		If aGT mod 5 = 0 then 
+			SpaceShip_CheckEntrances;
+	end;
+		
+	If gKartoreptor.Initiated and not gKartoreptor.Done then 
+	begin
+		If aGT = gKartoreptor.StartTime + 1 then 
+			A.SpecialAnimAddFront(gKartoreptor.Pos.X, gKartoreptor.Pos.Y, [1713], 6)
+		else
+		If aGT = gKartoreptor.StartTime + 5 then 
+			A.SpecialAnimAddFront(gKartoreptor.Pos.X, gKartoreptor.Pos.Y, [1714], 6)
+		else
+		If aGT = gKartoreptor.StartTime + 10 then 
+			A.SpecialAnimAddFront(gKartoreptor.Pos.X, gKartoreptor.Pos.Y, [1715], 6)
+		else
+		If aGT = gKartoreptor.StartTime + 15 then 
+			A.SpecialAnimAddFront(gKartoreptor.Pos.X, gKartoreptor.Pos.Y, [1716], 6)
+		else
+		If aGT = gKartoreptor.StartTime + 20 then 
+		begin
+			A.SpecialAnimAddFront(gKartoreptor.Pos.X, gKartoreptor.Pos.Y, [1710, 1710, 1711, 1711, 1712, 1712, 1711, 1711, 1710, 1710], gKartoreptor.AnimLength);
+			gKartoreptor.Done := true;
+		end;
+			
+		
+	end;
+		
+end;
+
+
+{$EVENT evtMissionStart: SpaceShip_OnMissionStart}
+procedure SpaceShip_OnMissionStart;
+begin
+	If not gAddSpaceShipArtifacts then 
+		Exit;
+	SpaceShip_PortalAdd;
+	SpaceShip_SetUpEntrances;
+end;

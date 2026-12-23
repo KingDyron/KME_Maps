@@ -1,0 +1,148 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+type TKDCell = record
+		X1, Y1, X2, Y2 : Integer;
+		UnitID : integer;
+		LastTime : Integer;
+	end;
+
+var gTeth, gKregor: Integer;
+	Cells : array[0..7] of TKDCell;
+
+procedure CheckCells;
+var I : Integer;
+begin
+	If not (GT mod 10 = 0) then 
+		Exit;
+		
+	I := (GT div 10) mod 8;
+	If GT < Cells[I].LastTime then 
+		Exit;
+	
+	Cells[I].LastTime := GT + S.KaMRandomI(300) + 20;
+	
+	A.UnitOrderWalk(Cells[I].UnitID, U.RandomRangeI(Cells[I].X1,Cells[I].X2), U.RandomRangeI(Cells[I].Y1,Cells[I].Y2));
+	
+end;
+
+procedure OnTick;
+var J : integer;
+begin
+	GT := S.GameTime;
+	CheckCells;
+	
+	If GT = Dialog_IndexAtTime(3) then 
+		A.UnitOrderWalk(gKregor, 45, 16);
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gTeth := S.UnitAt(29, 16);
+	gKregor := S.UnitAt(54, 16);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(37, 16);
+	Dialog_Add(50, 62, gTeth);
+	Dialog_Add(51, 47, gTeth);
+	Dialog_Add(52, 34, gTeth);
+	Dialog_Add(53, 20, gTeth);
+	Dialog_Add(54, 41, gKregor );
+	Dialog_Add(55, 24, gKregor );
+	Dialog_Add(56, 42, gTeth);
+	Dialog_Add(57, 31, gKregor );
+	Dialog_Add(58, 62, gTeth);
+	Dialog_Add(59, 46, gKregor );
+	Dialog_Add(60, 27, gTeth);
+	Dialog_Add(61, 64, gKregor );
+	Dialog_Add(62, 37, gTeth);
+	Dialog_Add(63, 36, gKregor );
+	Dialog_Add(64, 46, gTeth);
+	Dialog_Add(65, 22, gKregor );
+	Dialog_Add(66, 41, gTeth);
+	Dialog_SetVictoryAfter;
+	
+	
+	with Cells[0] do 
+	begin
+		X1 := 6;
+		Y1 := 6;
+		X2 := X1 + 5;
+		Y2 := Y1 + 5;
+		UnitID := S.UnitAt(11, 11);
+	end;
+	with Cells[1] do 
+	begin
+		X1 := 6 + 8 * 1;
+		Y1 := 6;
+		X2 := X1 + 5;
+		Y2 := Y1 + 5;
+		UnitID := S.UnitAt(14, 11);
+	end;
+	with Cells[2] do 
+	begin
+		X1 := 6 + 8 * 2;
+		Y1 := 6;
+		X2 := X1 + 5;
+		Y2 := Y1 + 5;
+		UnitID := S.UnitAt(23, 7);
+	end;
+	with Cells[3] do 
+	begin
+		X1 := 6 + 8 * 4;
+		Y1 := 6;
+		X2 := X1 + 5;
+		Y2 := Y1 + 5;
+		UnitID := S.UnitAt(40, 7);
+	end;
+	with Cells[4] do 
+	begin
+		X1 := 6 + 8 * 0;
+		Y1 := 21;
+		X2 := X1 + 5;
+		Y2 := Y1 + 5;
+		UnitID := S.UnitAt(11, 26);
+	end;
+	
+	with Cells[5] do 
+	begin
+		X1 := 6 + 8 * 2;
+		Y1 := 21;
+		X2 := X1 + 5;
+		Y2 := Y1 + 5;
+		UnitID := S.UnitAt(26, 23);
+	end;
+	with Cells[6] do 
+	begin
+		X1 := 6 + 8 * 3;
+		Y1 := 21;
+		X2 := X1 + 5;
+		Y2 := Y1 + 5;
+		UnitID := S.UnitAt(31, 24);
+	end;
+	with Cells[7] do 
+	begin
+		X1 := 6 + 8 * 4;
+		Y1 := 21;
+		X2 := X1 + 5;
+		Y2 := Y1 + 5;
+		UnitID := S.UnitAt(38, 23);
+	end;
+end;

@@ -49,6 +49,13 @@
 !SET_PLAYER_DEV_LOCK 1 0 3
 !SET_PLAYER_DEV_LOCK 2 0 3
 !SET_PLAYER_DEV_LOCK 3 0 3
+!SET_PLAYER_DEV_LOCK 3 2 3
+!SET_PLAYER_DEV_LOCK 3 4 3
+!SET_PLAYER_DEV_LOCK 3 6 2
+!SET_PLAYER_DEV_LOCK 3 7 3
+!SET_PLAYER_DEV_LOCK 3 10 3
+!SET_PLAYER_DEV_LOCK 3 11 3
+!SET_PLAYER_DEV_LOCK 3 18 3
 
 
 
@@ -256,4 +263,4 @@
 !SET_UNIT 24 27 84
 !SET_UNIT 24 27 83
 
-//This mission was made with KaM Remake Map Editor version KaM Expansion: KamStar United at 20.10.2025 16:46:10
+//This mission was made with KaM Remake Map Editor version KaM Expansion: KamStar United at 20.12.2026 12:38:28

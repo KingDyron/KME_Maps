@@ -1,0 +1,14 @@
+﻿record
+	Mission12Army : array of record
+		aType, aCount : Integer;
+	end;
+	//mission 8
+	HousesBuilt : array of TKMHouseStats;	
+	FieldsBuilt : array  of record 
+				X, Y : Word; 
+				FT : TKMLockFieldType;
+				end; 
+			
+	Mission18ArmySaved : Boolean;	
+	Mission18Army : array[14..100] of Integer;
+end;

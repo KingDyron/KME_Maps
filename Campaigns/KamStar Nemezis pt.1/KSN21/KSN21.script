@@ -1,0 +1,90 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+	
+var gMalcolm, gDyron, gEryt : Integer;
+	
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If (GT mod 50 = 0) and (GT <= 18000) then 
+		A.CinematicPanTo(PLAYER, S.UnitPositionX(gMalcolm), S.UnitPositionY(gMalcolm), 70);
+		
+	If GT = Dialog_IndexAtTime(21) - 30 then
+		A.UnitOrderWalk(gEryt, 187, 54);
+	
+end;
+
+procedure OnMissionStart;
+begin		
+
+	gMalcolm := S.UnitAt(20, 59);
+	gDyron := S.UnitAt(20, 60);
+	gEryt := S.UnitAt(194, 55);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(20, 57);	
+	Dialog_Add(50, 24, gMalcolm );
+	Dialog_Add(51, 48, gDyron);
+	Dialog_Add(52, 78, gMalcolm );
+	Dialog_Add(53, 29, gDyron);
+	Dialog_Add(54, 20, gMalcolm );
+	Dialog_Add(55, 90, gMalcolm );
+	Dialog_Add(56, 56, gDyron);
+	Dialog_Add(57, 63, gMalcolm );
+	Dialog_Add(58, 34, gDyron);
+	Dialog_Add(59, 20, gMalcolm );
+	Dialog_AddEmpty(250);
+	Dialog_Add(60, 20, gMalcolm );
+	Dialog_Add(61, 20, gMalcolm );
+	Dialog_Add(62, 20, gMalcolm );
+	Dialog_Add(63, 20, gMalcolm );
+	Dialog_Add(64, 20, gMalcolm );
+	Dialog_Add(65, 26, gDyron);
+	Dialog_Add(66, 20, gDyron);
+	Dialog_Add(67, 52, gMalcolm );
+	Dialog_Add(68, 112, gMalcolm );
+	Dialog_AddEmpty(900);
+	Dialog_Add(69, 23, gEryt );
+	Dialog_Add(70, 20, gMalcolm );
+	Dialog_Add(71, 36, gEryt );
+	Dialog_Add(72, 34, gMalcolm );
+	Dialog_Add(73, 40, gDyron);
+	Dialog_Add(74, 81, gMalcolm );
+	Dialog_Add(75, 32, gEryt );
+	Dialog_Add(76, 20, gEryt );
+	Dialog_Add(77, 20, gDyron);
+	Dialog_Add(78, 29, gMalcolm );
+	Dialog_Add(79, 49, gEryt );
+	Dialog_Add(80, 27, gMalcolm );
+	Dialog_SetVictoryAfter;
+
+
+	A.FogCoverAll(0);
+	A.FogCoverAll(1);
+	A.FogCoverAll(2);
+	A.FogCoverAll(3);
+	A.PlayerShareFogCompliment(PLAYER, 0, false);
+	A.PlayerShareFogCompliment(PLAYER, 1, false);
+	A.PlayerShareFogCompliment(PLAYER, 3, false);
+	A.PlayerShareFogCompliment(PLAYER, 4, false);
+	A.FogRevealAll(PLAYER);
+	
+end;

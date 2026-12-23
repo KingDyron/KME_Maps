@@ -1,0 +1,199 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+/////malcolm special
+var Malcolm : record
+		StoreBuilt : Integer;
+	end;
+	
+procedure OnHousePlanPlaced(aPlayer, aX, aY, aType : Integer);
+begin
+	If aPlayer <> PLAYER then 
+		Exit;
+	If (Malcolm.StoreBuilt = 0) and (aType = 11) then 
+	begin
+		A.PlanRemove(aPlayer, aX, aY);
+		Malcolm.StoreBuilt := A.GiveHouseSite(aPlayer, aType, aX, aY, true);
+		A.GiveGroup(PLAYER, 0, aX, aY + 3, 4, 2, 2);
+		A.GiveGroup(PLAYER, 9, aX, aY + 3, 4, 2, 2);
+	end;
+end;
+
+procedure OnHouseBuilt(aHouse : Integer);
+begin
+	If aHouse = Malcolm.StoreBuilt then 
+	begin
+		A.HouseAddWaresToEx(aHouse, wtTimber, 35);
+		A.HouseAddWaresToEx(aHouse, wtStone, 20);
+		A.HouseAddWaresToEx(aHouse, wtApple, 20);
+		A.HouseAddWaresToEx(aHouse, wtTile, 20);
+		A.HouseAddWaresToEx(aHouse, wtGold, 80);
+		
+		A.HouseAddWaresToEx(aHouse, wtBread, 60);
+		A.HouseAddWaresToEx(aHouse, wtWine, 40);
+		A.HouseAddWaresToEx(aHouse, wtSausage, 70);
+		A.HouseAddWaresToEx(aHouse, wtFish, 5);
+		A.HouseAddWaresToEx(aHouse, wtVegetables, 10);
+		A.HouseAddWaresToEx(aHouse, wtHorse, 1);
+	end;
+end;
+//malcolm end
+
+
+var Teleportation : record
+		X, Y : Integer;
+		Time : Integer;
+	end;
+	
+	SmallTalkTime : Integer;
+	gGeneral : Integer;
+	SkipMissionControl : Integer;
+	DialogSet : Boolean;
+	SkipButton : Integer;
+
+function CheckPositions : Boolean;
+var Pos : TKMPoint;
+begin
+	Pos := S.UnitPosition(gGeneral);
+	Result := Hero_IsAt('Dyron', 92, 68) and Hero_IsAt('Malcolm', 91, 69) and (Pos = U.KMPoint(94, 71));
+end;
+
+procedure OnCustomPanelButtonPressed(Player, aID, aTag : integer);
+begin
+	If aID = SkipButton then 
+	begin
+		A.PlayerWin([PLAYER], false);
+		CampaignData.Mission5Destroyed := false;
+	end;
+end;
+
+
+procedure OnCustomCursorClick(aPlayer, aX, aY, Tag : Integer);
+begin
+	If (aX <= 1) or (aY <= 1) then 
+		Exit;
+	If not S.FogRevealed(aPlayer, aX, aY) then 
+		Exit;
+		
+	SpaceShip_DoPortalFlash(aX, aY);
+	A.CursorCustomSet(PLAYER, crtNone, 0, 0);
+	
+	Teleportation.X := aX;
+	Teleportation.Y := aY;
+	Teleportation.Time := GT;
+end;
+
+procedure OnTick;
+var J : integer;
+begin
+	GT := S.GameTime;	
+	If (Teleportation.Time = 0) and (GT = 600) then 
+		A.PlayerDefeat(PLAYER);
+	If Teleportation.Time > 0 then
+		If GT = Teleportation.Time + 3 then 
+		begin
+			Hero_AddGroup(A.GiveGroup(PLAYER, 26, Teleportation.X, Teleportation.Y, 1, 1, 1), 16, 'Dyron', false)
+			Hero_AddGroup(A.GiveGroup(PLAYER, 16, Teleportation.X + 1, Teleportation.Y + 1, 1, 1, 1), 16, 'Malcolm', false);	
+		
+			Hero_SetStats('Malcolm', 6, 180, 100, 7, 26, 7, 3, 50);	
+			Hero_SetStats('Dyron', 40, 220, 100, 42, 28, 0, 20, 250);	
+			A.UnitSetFlagColor(Hero_IDByName('Malcolm'), $FFFFFF);
+			SetUpDyronID(Hero_IDByName('Dyron'));
+			Dialog_SetStartTime(1);
+			Dialog_Loc(Teleportation.X, Teleportation.Y);
+			Dialog_Add(50, 70, Hero_IDByName('Dyron') );
+			Dialog_Add(51, 90, Hero_IDByName('Malcolm') );
+		end;
+	If (Teleportation.Time = 0) and (GT mod 10 = 0) then 
+		A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+		
+	If GT = SmallTalkTime then 
+	begin
+		A.PlayerAllianceChange(PLAYER, 1, true, false);
+		A.PlayerAllianceChange(PLAYER, 2, true, false);
+		A.PlayerAllianceChange(PLAYER, 3, true, false);	
+		A.PlayerAllianceChange(PLAYER, 4, true, false);	
+		Hero_ClearForcedPosition('Dyron');
+		Hero_ClearForcedPosition('Malcolm');
+		J := AddPanel(260, 90, 200, 130, 794, 65);
+		SkipButton := AddButton(J, 10, 10, 180, 30, 65, 65, 0);
+		PanelShow(J);
+		
+	end;
+	
+	If GT mod 10 = 0 then 
+		If not DialogSet then 
+		begin
+			If SmallTalkTime = 0 then
+			begin
+				If Hero_IsCloseTo('Dyron', 96, 72, 25) or Hero_IsCloseTo('Malcolm', 96, 72, 25) then
+				begin
+					SmallTalkTime := GT;	
+					gGeneral := S.GroupMember(A.GiveGroup(4, 79, 99, 81, 7, 1, 1), 0);
+					Hero_SetForcedPosition('Dyron', 92, 68, 3);
+					Hero_SetForcedPosition('Malcolm', 91, 69, 3);
+					A.MoveCamera(PLAYER, 91, 69);
+					A.CinematicStart(PLAYER);
+					DontShareFog;
+					A.PlayerAllianceChange(PLAYER, 1, true, true);
+					A.PlayerAllianceChange(PLAYER, 2, true, true);
+					A.PlayerAllianceChange(PLAYER, 3, true, true);
+				end;
+			end else
+			If not CheckPositions then 
+			begin
+				A.GroupOrderWalk(S.UnitsGroup(gGeneral), 94, 71, 7);
+			end else
+			begin
+				DialogSet := true;
+				Dialog_SetStartTime(1);
+				Dialog_Loc(91, 69);
+				Dialog_Add(52, 101, gGeneral );
+				Dialog_Add(53, 31, Hero_IDByName('Dyron') );
+				Dialog_Add(54, 141, gGeneral );
+				Dialog_Add(55, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(56, 32, Hero_IDByName('Dyron') );
+				Dialog_Add(57, 44, Hero_IDByName('Malcolm') );
+				Dialog_Add(58, 56, Hero_IDByName('Dyron') );
+				Dialog_Add(59, 137, gGeneral );
+				Dialog_Add(60, 29, Hero_IDByName('Dyron') );
+				Dialog_Add(61, 20, Hero_IDByName('Malcolm') );
+				Dialog_Add(62, 30, Hero_IDByName('Dyron') );
+				Dialog_Add(63, 42, gGeneral);
+				Dialog_SetEndMsg(64);
+				SmallTalkTime := Dialog_EndTime + 5;
+			end;
+			
+		end;
+	
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	
+	A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+	SendMsg(30);	
+	DontShareFog;
+end;
+
+procedure OnPlayerVictory(aPlayer : Integer);
+begin	
+	CampaignData.Mission5Destroyed := true;
+end;

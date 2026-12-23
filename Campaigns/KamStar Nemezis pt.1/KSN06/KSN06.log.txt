@@ -1,0 +1,17 @@
+2026.11.09 10:28:52.749   Script compile errors: 
+[Error] Unknown identifier 'gSpy1' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN06\KSN06.script' at [38:2]
+2026.11.09 10:29:00.641   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN06\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.09 10:29:17.038   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN06\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.09 10:29:47.868   Invalid parameter(s) passed to Actions.GroupOrderWalk: -1, 15, 15, 0
+2026.11.09 10:31:07.239   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN06\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.09 10:31:23.530   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN06\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.09 10:31:51.729   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN06\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.09 10:32:44.776   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN06\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.09 10:33:28.347   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN06\..\Scripts\KD_CustomPanel.script' at [13:2]

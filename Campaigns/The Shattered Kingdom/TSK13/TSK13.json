@@ -1,0 +1,14 @@
+{
+	"SmallDescLIBX" : -1, 
+	"BigDescLibx" : -1, 
+	"NameLIBX" : -1, 
+	"IsCoop" : false, 
+	"IsSpecial" : false, 
+	"IsRMG" : false, 
+	"IsPlayableAsSP" : false, 
+	"BlockPeacetime" : false, 
+	"BlockTeamSelection" : false, 
+	"BlockColorSelection" : false, 
+	"BlockFullMapPreview" : false, 
+	"DifficultyLevels":["mdEasy2", "mdEasy1", "mdNormal", "mdHard1", "mdHard2"]
+}

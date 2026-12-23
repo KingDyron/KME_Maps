@@ -14,3 +14,9 @@
 [Hint] Variable 'RESOURCESTOGATHER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Maps\6.Elitarni\6.Elitarni.script' at [14:2]
 2025.01.05 18:09:50.048   Script compile hints: 
 [Hint] Variable 'RESOURCESTOGATHER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Maps\6.Elitarni\6.Elitarni.script' at [14:2]
+2026.12.21 19:26:33.674   Script compile hints: 
+[Hint] Variable 'RESOURCESTOGATHER' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Maps\6.Elitarni\6.Elitarni.script' at [14:2]
+2026.12.21 19:26:54.705   Script compile hints: 
+[Hint] Variable 'RESOURCESTOGATHER' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Maps\6.Elitarni\6.Elitarni.script' at [14:2]
+2026.12.21 19:27:51.922   Script compile hints: 
+[Hint] Variable 'RESOURCESTOGATHER' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Maps\6.Elitarni\6.Elitarni.script' at [14:2]

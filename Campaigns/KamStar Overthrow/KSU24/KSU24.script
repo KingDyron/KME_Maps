@@ -26,20 +26,22 @@ begin
 	If Hero_IsCloseTo('Dyron', 29, 79, 2) then
 		A.PlayerWin([0], true);
 	
-	If GT mod 10 = 0 then 
+	{If GT mod 10 = 0 then 
 	begin
 		A.FogCoverAll(PLAYER);
 		Pos := Hero_Pos('Dyron');
 		A.FogRevealCircle(PLAYER, Pos.X, Pos.Y, 6);
-	end;
+	end;}
 end;
 
 procedure OnMissionStart;
 begin	
 	Hero_AddFromLoc(5, 7, 12, 'Dyron', false);
-	Hero_SetStats('Dyron', 10, 130, 10, 5, 26, 6, 2, 3);	
+	Hero_SetStats('Dyron', 10, 130, 10, 5, 26, 8, 2, 3);	
 	
 	OverlayDialogSetup;	
 	gPanelsRefreshRate := 5;//this must be here
 	ShowMsg(50);
+	A.UnitSetLightRadius(Hero_IDByName('Dyron'), 8);
+	A.MapSetMinNightDarkness(0.04);
 end;

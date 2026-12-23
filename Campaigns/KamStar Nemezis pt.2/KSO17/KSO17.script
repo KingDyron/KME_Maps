@@ -1,0 +1,62 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+var gMalcolm, gDyron, gMerin: Integer;
+
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT = Dialog_IndexAtTime(4) then 
+		A.GroupOrderWalk(S.UnitsGroup(gMerin), 57, 44, 2);
+	If GT = Dialog_IndexAtTime(5) then 
+		A.GroupOrderWalk(S.UnitsGroup(gMalcolm), 51, 44, 2);
+	If GT = Dialog_IndexAtTime(5) + 20 then 
+		A.GroupOrderWalk(S.UnitsGroup(gDyron), 52, 45, 2);
+	If GT = Dialog_IndexAtTime(6) + 20 then 
+		A.GroupOrderWalk(S.UnitsGroup(gMerin), 55, 44, 6);
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gMalcolm := S.UnitAt(50, 65);
+	gDyron := S.UnitAt(52, 65);
+	gMerin := S.UnitAt(51, 40);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(51, 46);
+	Dialog_Add(50, 22, gDyron );
+	Dialog_Add(51, 52, gMerin );
+	Dialog_Add(52, 57, gMerin );
+	Dialog_Add(53, 71, gDyron );
+	Dialog_Add(54, 99, gMerin );
+	Dialog_Add(55, 84, gMerin );
+	Dialog_Add(56, 40, gMerin );
+	Dialog_Add(57, 35, gMerin );
+	Dialog_Add(58, 47, gMalcolm );
+	Dialog_Add(59, 48, gMerin );
+	Dialog_Add(60, 38, gDyron );
+	Dialog_Add(61, 23, gMerin );
+	Dialog_Add(62, 22, gMalcolm );
+	Dialog_Add(63, 20, gDyron );
+
+	Dialog_SetVictoryAfter;
+end;

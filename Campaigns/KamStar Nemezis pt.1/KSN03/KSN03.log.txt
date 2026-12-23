@@ -1,0 +1,520 @@
+2026.11.08 13:50:06.864   Script compile errors: 
+[Error] Invalid number of parameters in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [59:2]
+2026.11.08 13:50:21.666   Script compile errors: 
+[Error] Type mismatch in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [57:37]
+2026.11.08 13:50:36.972   Script compile errors: 
+[Error] Semicolon (';') expected in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [70:22]
+2026.11.08 13:51:05.837   Script compile errors: 
+[Error] Unknown identifier 'dialogEnd' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [109:2]
+2026.11.08 13:51:05.853   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+2026.11.08 13:51:15.912   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:51:16.030   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 44, Array length = 30 raised in game code called by script event handler 'OnMissionStart''
+in method 'SETUPHOUSES'
+
+2026.11.08 13:51:29.243   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:51:29.357   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 215, Array length = 30 raised in game code called by script event handler 'OnMissionStart''
+in method 'SETUPHOUSES'
+
+2026.11.08 13:52:03.450   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:53:38.689   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:53:50.684   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:54:13.079   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:54:39.394   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [53:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:55:26.285   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:55:53.679   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:56:12.698   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:57:19.860   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 13:58:27.944   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:02:40.995   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:09:59.602   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:14:07.860   Script compile hints: 
+[Hint] Variable 'X' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'Y' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'DY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [54:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:35:16.488   Script compile errors: 
+[Error] Type mismatch in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [122:87]
+2026.11.08 14:35:43.043   Script compile errors: 
+[Error] Closing parenthesis expected in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [122:47]
+2026.11.08 14:35:54.935   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:36:53.307   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:38:36.781   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:39:07.821   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:40:12.800   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:40:30.130   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:40:49.014   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:43:19.846   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:44:50.859   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:45:39.494   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:45:51.129   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:47:05.129   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 14:50:36.667   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 16:48:02.987   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 16:49:53.271   Script compile errors: 
+[Error] Closing square bracket (']') expected in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [161:14]
+2026.11.08 16:50:17.600   Script compile errors: 
+[Error] Closing square bracket (']') expected in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [161:14]
+2026.11.08 16:50:37.568   Script compile hints: 
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 17:28:34.801   Script preprocessing errors:
+Unable to find file 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KD_HeroAbilities.script' used from 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script'
+2026.11.08 17:29:06.909   Script compile errors: 
+[Error] Assignment expected in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [38:7]
+2026.11.08 17:29:22.129   Script compile errors: 
+[Error] Unknown identifier 'GROUPMEMBER' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [67:14]
+2026.11.08 17:29:33.082   Script compile errors: 
+[Error] Unknown identifier 'GROUPMEMBER' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [67:14]
+2026.11.08 17:29:47.980   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 17:30:30.353   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 17:32:21.265   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 17:32:50.282   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 17:39:37.521   Script compile errors: 
+[Error] Unknown identifier 'ShowMsg' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [194:3]
+2026.11.08 17:39:37.525   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+2026.11.08 17:45:08.678   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 17:46:14.758   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 18:09:27.980   Script compile errors: 
+[Error] Invalid number of parameters in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [177:55]
+2026.11.08 18:09:27.987   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [158:5]
+2026.11.08 18:09:45.008   Script compile errors: 
+[Error] Unknown identifier 'aMalcolm' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [301:2]
+2026.11.08 18:09:45.012   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [158:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [165:5]
+2026.11.08 18:10:25.383   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [168:5]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 18:10:26.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:28.127   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:28.135   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:28.142   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:28.150   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:28.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:29.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:29.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:30.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:30.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:31.147   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:31.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:32.149   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:32.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:33.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:33.647   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:34.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:34.649   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:35.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:35.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:36.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:36.649   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:37.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:37.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:38.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:38.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:39.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:39.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:40.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:40.647   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:41.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:41.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:42.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:42.647   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:43.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:43.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:44.147   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:44.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:45.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:45.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:46.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:46.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:47.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:47.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:48.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:48.647   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:49.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:49.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:50.147   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:50.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:51.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:51.649   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:52.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:52.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:53.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:53.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:54.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:54.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:55.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:55.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:56.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:56.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:57.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:57.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:58.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:58.647   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:59.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:10:59.649   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:00.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:00.647   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:01.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:01.647   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:02.149   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:02.647   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:03.147   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:03.648   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:04.148   Exception in script: 'Out Of Range! Element index is out of Array range: Element Index is 0, Array length = 0 raised in game code called by script event handler 'SpaceShip_OnTick''
+in method 'SPACESHIP_CHECKENTRANCES'
+
+2026.11.08 18:11:06.717   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [168:5]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 18:12:02.534   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [168:5]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 18:12:35.540   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\KSN03.script' at [168:5]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 18:14:32.556   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 18:26:36.941   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 18:26:50.443   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 18:40:56.065   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.11.08 18:43:33.432   Invalid parameter(s) passed to Actions.GiveGroup: 0, 39, 107, 179, 0, 0, 4
+2026.11.08 18:45:14.559   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_CustomPanel.script' at [13:2]
+2026.12.16 19:09:05.741   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+2026.12.16 19:20:04.717   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]
+2026.12.16 19:22:27.608   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [54:5]
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'DIR' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [85:5]
+[Hint] Variable 'POS' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN03\..\Scripts\KD_HeroAbilities.script' at [86:2]

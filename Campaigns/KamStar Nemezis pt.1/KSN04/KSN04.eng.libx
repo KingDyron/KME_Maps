@@ -1,0 +1,39 @@
+50:[$00EDB1]Attilia[$FFFFFF]: It's good that you're here. What news do you bring?
+51:[$FFB1B1]Spy from Darin[$FFFFFF]: Nothing out of the ordinary. Tribe of Destylion is fending off the golem attacks with ease. A giant appears only once every two weeks.
+52:[$FFB1B1]Spy from Darin[$FFFFFF]: The situation in the capital is more interesting. King Merin has stepped up military mobilization. The city of Ralender is clearly preparing for war.
+53:Malcolm: And what about attacks on Ralender (the capital of Darin)?
+54:[$FFB1B1]Spy from Darin[$FFFFFF]: None. However, I've learned that there is no pact with Teth. They are bracing for a sudden attack.
+55:[$AED0FF]Czech[$FFFFFF]: Given the recent events in Artidram, I'm not at all surprised.
+56:Malcolm: Merin has always been distrustful. Few have ever set foot in his city. What's happening in Kartaria?
+57:[$CCFFB1]Spy from Kartaria[$FFFFFF]: No attacks on Agros. The capital is considered impregnable, so it won't be taken anytime soon.
+58:[$CCFFB1]Spy from Kartaria[$FFFFFF]: I heard from Teryton himself that the guardian of Truth's book lives on this continent.
+59:[$00EDB1]Attilia[$FFFFFF]: Finally, some progress.
+60:[$CCFFB1]Spy from Kartaria[$FFFFFF]: Unfortunately, no one knows where. He is very good at staying hidden. 
+61:[$AED0FF]Czech[$FFFFFF]: It's no surprise. He is the guardian of all secrets; he has to stay hidden.
+62:Malcolm: I wonder why he has the book instead of the ruler of Valtaria. After all, it was supposed to be inherited by the king of the capital.
+63:[$AED0FF]Czech[$FFFFFF]: Clearly, something has changed.
+64:[$00EDB1]Attilia[$FFFFFF]: But what?
+65:Malcolm: It's a good thing the fellow from Hanrain has no news to report.
+66:[$FFB1B9]Spy from Hanrain[$FFFFFF]: Actually, I have to contradict that. Four days ago, Teth and his units of giants were there.
+67:[$00EDB1]Attilia[$FFFFFF]: What? And we didn't know?
+68:[$FFB1B9]Spy from Hanrain[$FFFFFF]: They arrived suddenly, from the water. They were looking for something in Hanrain. Teth ordered the giants to search the entire area. When he didn't find what he was after, he sent the giants toward Valtaria.
+69:[$AED0FF]Czech[$FFFFFF]: That explains the numbers.
+70:Malcolm: What do you mean?
+71:[$AED0FF]Czech[$FFFFFF]: Has it never struck you as odd that, at times, the giants and golem units would appear in large numbers, while at other times there were very few?
+72:[$00EDB1]Attilia[$FFFFFF]: You may go. I did notice it, but I suppose I didn't give it much thought.
+73:[$AED0FF]Czech[$FFFFFF]: Perhaps that was a mistake. The further Teth is with the gauntlet...
+74:Malcolm: ...the less control he has over golems.
+75:[$AED0FF]Czech[$FFFFFF]: Exactly. The gauntlet's effect is limited by range.
+76:[$FFFB1C]Alan[$FFFFFF]: Forgive the interruption, but I was ordered to report to Queen of Artidram.
+77:[$00EDB1]Attilia[$FFFFFF]: Not a queen yet. The coronation isn't for a few months. You're here because you'll be taking my place in Valtaria while I'm away.
+78:[$FFFB1C]Alan[$FFFFFF]: And where are you headed, if I may ask?
+79:[$00EDB1]Attilia[$FFFFFF]: Malcolm and I are setting off for Kartaria to find the guardian of Truth's book.
+80:[$FFFB1C]Alan[$FFFFFF]: And what about Czech?
+81:[$00EDB1]Attilia[$FFFFFF]: He's heading to Hanrain to get the bracelet repaired.
+82:[$FFFB1C]Alan[$FFFFFF]: Very well, then. I can hardly argue with the future Queen of Artidram.
+
+
+83:[$00EDB1]Attilia[$FFFFFF]: We need to finish the walls as soon as possible.
+84:Malcolm: Don't you worry your pretty head, my dear. As long as we have the ballistae, we're perfectly safe.
+85:[$00EDB1]Attilia[$FFFFFF]: But what if Teth has found Dyron?
+86:Malcolm: Let's try not to think about that.

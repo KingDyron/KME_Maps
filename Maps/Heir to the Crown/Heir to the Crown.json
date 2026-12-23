@@ -1,14 +1,15 @@
 {
-	"Author" : "KaMrat",
-	"SmallDescLIBX" : -1,
-	"BigDescLibx" : 0,
-	"NameLIBX" : 3,
-	"IsCoop" : False,
-	"IsSpecial" : False,
-	"IsRMG" : False,
-	"IsPlayableAsSP" : False,
-	"BlockPeacetime" : False,
-	"BlockTeamSelection" : False,
-	"BlockColorSelection" : False,
-	"BlockFullMapPreview" : False
+	"Author" : "KaMrat", 
+	"SmallDescLIBX" : -1, 
+	"BigDescLibx" : 0, 
+	"NameLIBX" : 3, 
+	"CanContinue" : true, 
+	"IsCoop" : false, 
+	"IsSpecial" : false, 
+	"IsRMG" : false, 
+	"IsPlayableAsSP" : false, 
+	"BlockPeacetime" : false, 
+	"BlockTeamSelection" : false, 
+	"BlockColorSelection" : false, 
+	"BlockFullMapPreview" : false
 }

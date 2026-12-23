@@ -1,0 +1,232 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+
+
+var Y, lastTeth : integer;
+
+
+
+procedure Nemezis;
+var l:Integer;
+begin
+	If Y>=1 then begin
+		for l:= 0 to 10 do 
+		Actions.MapTileHeightSet(20+l,Y+1,70);
+		for l:= 0 to 9 do 
+		Actions.MapTileSet(20+l,Y,215,0);
+		Actions.MapTileSet(19,Y,202,0)
+		Actions.MapTileSet(30,Y,202,3)
+	end;
+	If Y>=2 then begin
+		for l:= 0 to 10 do 
+		Actions.MapTileHeightSet(20+l,Y,70);
+		for l:= 0 to 9 do 
+		Actions.MapTileSet(20+l,Y-1,215,1);
+		Actions.MapTileSet(19,Y-1,206,1)
+		Actions.MapTileSet(30,Y-1,206,3)
+		If lastTeth > 0 then 
+			Actions.GroupKillAll(lastTeth,true);
+		lastTeth := Actions.GiveGroup(1,16,24,Y-1,4,1,1)
+	end;
+	If Y>=3 then begin
+		for l:= 0 to 10 do 
+		Actions.MapTileHeightSet(20+l,Y-1,70);
+		for l:= 0 to 9 do 
+		Actions.MapTileSet(20+l,Y-2,215,2);
+		Actions.MapTileSet(19,Y-2,206,1)
+		Actions.MapTileSet(30,Y-2,206,3)	
+	end;
+	If Y>=4 then begin
+		for l:= 0 to 10 do 
+		Actions.MapTileHeightSet(20+l,Y-2,70);
+		for l:= 0 to 9 do 
+		Actions.MapTileSet(20+l,Y-3,215,3);
+		Actions.MapTileSet(19,Y-3,206,1)
+		Actions.MapTileSet(30,Y-3,206,3)	
+	end;
+	If Y>=5 then begin
+		for l:= 0 to 10 do 
+		Actions.MapTileHeightSet(20+l,Y-3,70);
+		for l:= 0 to 9 do 
+		Actions.MapTileSet(20+l,Y-4,215,0);
+		Actions.MapTileSet(19,Y-4,206,1)
+		Actions.MapTileSet(30,Y-4,206,3)
+	end;
+	If Y>=6 then begin
+		for l:= 0 to 10 do 
+		Actions.MapTileHeightSet(20+l,Y-4,70);
+		for l:= 0 to 9 do 
+		Actions.MapTileSet(20+l,Y-5,215,1);
+		Actions.MapTileSet(19,Y-5,206,1)
+		Actions.MapTileSet(30,Y-5,206,3)
+	end;
+	If Y>=7 then begin
+		for l:= 0 to 10 do 
+		Actions.MapTileHeightSet(20+l,Y-5,70);
+		for l:= 0 to 9 do 
+		Actions.MapTileSet(20+l,Y-6,215,2);
+		Actions.MapTileSet(19,Y-6,202,2)
+		Actions.MapTileSet(30,Y-6,202,1)
+		Actions.MapTileSet(40,Y-6,202,3)
+		Actions.MapTileSet(9,Y-6,202,0)
+		for l:= 0 to 8 do 
+		Actions.MapTileSet(10+l,Y-6,206,0)	;
+		for l:= 0 to 8 do 
+		Actions.MapTileSet(31+l,Y-6,206,0)	;
+		for l:= 0 to 9 do 
+		Actions.MapTileHeightSet(31+l,Y-5,70);
+		for l:= 0 to 9 do 
+		Actions.MapTileHeightSet(10+l,Y-5,70);
+	end;
+	If Y>=8 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-6,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-7,215,3);
+		Actions.MapTileSet(9,Y-7,206,1)
+		Actions.MapTileSet(40,Y-7,206,3)
+	end;
+	If Y>=9 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-7,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-8,215,0);
+		Actions.MapTileSet(9,Y-8,206,1)
+		Actions.MapTileSet(40,Y-8,206,3)
+	end;
+	If Y>=10 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-8,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-9,215,1);
+		Actions.MapTileSet(9,Y-9,206,1)
+		Actions.MapTileSet(40,Y-9,206,3)
+	end;
+	If Y>=11 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-9,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-10,215,2);
+		Actions.MapTileSet(9,Y-10,206,1)
+		Actions.MapTileSet(40,Y-10,206,3)
+	end;
+	If Y>=12 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-10,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-11,215,3);
+		Actions.MapTileSet(9,Y-11,206,1)
+		Actions.MapTileSet(40,Y-11,206,3)
+	end;
+	If Y>=13 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-11,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-12,215,0);
+		Actions.MapTileSet(9,Y-12,206,1)
+		Actions.MapTileSet(40,Y-12,206,3)
+	end;
+	If Y>=14 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-12,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-13,215,1);
+		Actions.MapTileSet(9,Y-13,206,1)
+		Actions.MapTileSet(40,Y-13,206,3)
+	end;
+	If Y>=15 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-13,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-14,215,2);
+		Actions.MapTileSet(9,Y-14,206,1)
+		Actions.MapTileSet(40,Y-14,206,3)
+	end;
+	If Y>=16 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-14,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-15,215,3);
+		Actions.MapTileSet(9,Y-15,206,1)
+		Actions.MapTileSet(40,Y-15,206,3)
+	end;
+	If Y>=17 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-15,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-16,215,0);
+		Actions.MapTileSet(9,Y-16,206,1)
+		Actions.MapTileSet(40,Y-16,206,3)
+	end;
+	If Y>=18 then begin
+		for l:= 10 to 40 do 
+		Actions.MapTileHeightSet(l,Y-16,70);
+		for l:= 10 to 39 do 
+		Actions.MapTileSet(l,Y-17,215,1);
+		Actions.MapTileSet(9,Y-17,206,1)
+		Actions.MapTileSet(40,Y-17,206,3)
+	end;
+end;
+procedure PullBack;
+var J : array of Integer;
+	H, K : Integer;
+begin
+	J:= S.PlayerGetAllGroups(0)
+	for H := 0 to length(J)-1 do begin
+		K := States.GroupMember(J[H],0)
+		A.GroupOrderWalk(J[H], States.UnitPositionX(K), States.UnitPositionY(K) + 11, 4)
+	end;	
+end;	
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	If (GT mod 8 = 0) and (GT >= 200) and (Y <= 25) then begin
+		Nemezis;
+		Y:=Y+1
+	end;
+	If GT = 2 then 
+		A.CinematicPanTo(PLAYER,24,14,100);
+	If GT = 285 then 
+		PullBack;
+	If GT = 280 then 
+		A.CinematicPanTo(PLAYER,24,31,80);
+
+end;
+
+procedure OnMissionStart;
+begin
+	Actions.HouseDestroy(States.HouseAt(17,31),true);
+	Actions.HouseDestroy(States.HouseAt(21,31),true);
+	
+	Hero_AddFromLoc(12, 16, -1, 'Attylia', true);
+	
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(20, 31);
+	Dialog_Add(50, 43, Hero_IDByName('Attylia') );
+	Dialog_AddEmpty(240);
+	Dialog_Add(51, 22, Hero_IDByName('Attylia') );	
+	Dialog_AddEmpty(30);
+	Dialog_SetVictoryAfter;
+
+	DontShareFog;
+	
+end;

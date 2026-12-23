@@ -1,0 +1,177 @@
+const	
+	PLAYER = 2;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{$DEFINE ATTILIA}
+{$I KD_HeroAbilities.script}
+	
+	
+var BarracksTakenOver, TownhallTakenOver : Integer;
+	PanelID, BarracksLabel, TownHallLabel : Integer;
+	
+procedure SetUpArmy;
+var I : Integer;
+begin
+	for I := 0 to high(CampaignData.Mission12Army) do
+		If CampaignData.Mission12Army[I].aType > 0 then 
+			A.GiveGroup(PLAYER, CampaignData.Mission12Army[I].aType, 103 + I * 5, 176, 0, CampaignData.Mission12Army[I].aCount, 4);
+end;	
+	
+procedure UpdateControls;
+begin
+	If BarracksTakenOver >= 5 then 
+		A.PanelControlCaption(PLAYER, BarracksLabel, '[$00FF00]' + IntToStr(BarracksTakenOver) + ' /  5')
+	else
+		A.PanelControlCaption(PLAYER, BarracksLabel, IntToStr(BarracksTakenOver) + ' /  5');
+		
+	If TownhallTakenOver >= 2 then 
+		A.PanelControlCaption(PLAYER, TownHallLabel, '[$00FF00]' + IntToStr(TownhallTakenOver) + ' /  2')
+	else
+	A.PanelControlCaption(PLAYER, TownHallLabel, IntToStr(TownhallTakenOver) + ' /  2');
+
+	If (TownhallTakenOver = 2) and (BarracksTakenOver = 5) then 
+		A.PlayerWin([PLAYER], true);
+end;
+
+procedure SetUpTowers;
+var I, K : Integer;
+	arr : array of Integer;
+	
+begin
+	for I := 6 to 10 do 
+	begin
+		arr := S.PlayerGetAllHouses(I);
+		for K := 0 to high(arr) do 
+			If S.HouseType(arr[K]) = 17 then 
+			begin
+				A.WatchTowerRangeSet(arr[K], 8, 9);//Sets tower range
+				A.WatchTowerCyclesSet(arr[K], 100);//Sets the delay of throwing stone/bolts from the tower
+			end
+	end;
+end;
+
+procedure OnHouseTakenOver(aHouse : integer; aOldOwner : Integer);
+begin
+	If S.HouseType(aHouse) = 21 then 
+	begin
+		Inc(BarracksTakenOver);
+		UpdateControls;
+		A.GiveGroup(PLAYER, 13, S.HousePositionX(aHouse), S.HousePositionY(aHouse) + 3, 0, 12, 3);
+	end else
+	If S.HouseType(aHouse) = 18 then 
+	begin
+		Inc(TownhallTakenOver);	
+		UpdateControls;
+	end else	
+		A.PlayerDefeat(PLAYER);
+end;
+
+procedure OnHouseAfterDestroyed(aHouse, aOwner,aX, aY : Integer);
+begin
+	If (aHouse = 17) then 
+		Exit;
+	A.PlayerDefeat(PLAYER);
+end;
+
+procedure CreateNewPanel;
+var I : Integer;
+begin
+	PanelID := AddPanel(260, 90, 200, 100 + 36 * 2, 39, 29);
+	AddLabel(PanelID, 5, 5, 200, 20, 29);
+	
+	AddButtonFlat(PanelID, 5, 30, 33, 33, 0, 0, S.HouseTypeGuiIcon(21));
+	BarracksLabel := AddLabel(PanelID, 43, 40, 100, 20, 1);
+	
+	AddButtonFlat(PanelID, 5, 66, 33, 33, 0, 0, S.HouseTypeGuiIcon(18));
+	TownHallLabel := AddLabel(PanelID, 43, 76, 100, 20, 1);
+	
+	UpdateControls;	
+	PanelShow(PanelID);
+end;
+
+
+
+	
+var DialogEnd : Integer;
+	gAlan, gTeth : Integer;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	If GT = 1 then 
+		CreateNewPanel;
+		
+	If GT < DialogEnd then
+	begin
+		If GT = Dialog_IndexAtTime(10) then
+			Dialog_MoveCamera(110, 119)
+		else
+		If GT = Dialog_IndexAtTime(12) then
+			A.GroupOrderWalk(S.unitsGroup(gTeth), 93, 104, 0)
+		else
+		
+			
+	end;
+	
+	If GT = DialogEnd then	
+	begin
+		Dialog_MoveCamera(108, 174);
+		A.UnitKill(gTeth, true);
+		A.UnitKill(gAlan, true);
+		A.FogCoverCircle(PLAYER, 110, 119, 10);
+	end;
+end;
+
+
+procedure OnMissionStart;
+begin
+	Hero_AddFromLoc(107, 175, 28, 'Harion', false);
+	Hero_AddFromLoc(109, 175, 14, 'Attylia', false);
+	gAttilia := Hero_IDByName('Attylia');
+	gArrowPenetrationChance := 33;
+	
+	Hero_SetStats('Attylia', 5, 340, 80, 3, 26, 9, 5, 1);
+	Hero_SetStats('Harion', 11, 365, 115, 11, 26, 10, 4, 1);
+	
+	gAlan := S.UnitAt(109, 119);
+	gTeth := S.UnitAt(111, 119);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(108, 174);
+	Dialog_Add(50, 20, Hero_IDByName('Harion') );
+	Dialog_Add(51, 46, Hero_IDByName('Attylia') );
+	Dialog_Add(52, 63, Hero_IDByName('Harion') );
+	Dialog_Add(53, 31, Hero_IDByName('Attylia') );
+	Dialog_Add(54, 101, Hero_IDByName('Harion') );
+	Dialog_Add(55, 20, Hero_IDByName('Attylia') );
+	Dialog_Add(56, 113, Hero_IDByName('Harion') );
+	Dialog_Add(57, 52, Hero_IDByName('Harion') );
+	Dialog_Add(58, 58, Hero_IDByName('Attylia') );
+	Dialog_AddEmpty(20);//9
+	Dialog_Add(59, 37, gTeth );//10
+	Dialog_Add(60, 48, gAlan );
+	Dialog_Add(61, 41, gTeth );
+	Dialog_Add(62, 25, gAlan );
+	Dialog_SetEndMsg(63);
+	DialogEnd := Dialog_EndTime;
+	
+	A.FogCoverAll(11);
+	//A.PlayerShareFogCompliment(PLAYER, 11, false);
+	A.PlayerAllianceNFogChange(PLAYER, 11, true, true, false);
+	
+	SetUpArmy;
+	SetUpTowers;
+end;

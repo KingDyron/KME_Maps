@@ -1,0 +1,343 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{$DEFINE ATTILIA}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+type
+	TKDArmy = record
+		UnitType : byte;
+		Count : Byte;
+	end;
+	
+	TKDLocPair = record
+		X1, Y1, dir1,//spawn loc 
+		X2, Y2, dir2,//walk to loc
+		X3, Y3, dir3//spawn army loc 
+		: Integer;
+	end;
+	
+	TKDShip = record
+		ShipID : Integer;
+		Movement : TKDLocPair;
+		
+		LastArmy : Integer;
+		Armies : array of TKDArmy;
+		
+		
+		SpawnTime : Integer;
+		Spawned : Boolean;
+		Unloaded : Boolean;
+		Killed : Boolean;
+	end;
+
+var RangedStats, MeleeStats, AntiHorseStats  : TKMUnitStats;
+	
+	ShipsCount : Integer;
+	Ships : array of TKDShip;
+	FirstShip : Boolean;
+	
+
+procedure SpawnBallistas;
+var DP1, DP2 : TKMDefencePositionInfo;
+	I, R, G : Integer;
+begin
+	for I := 0 to 8 do
+	begin
+		R := S.KaMRandomI(6) + 3;
+		
+		DP1 := S.AIDefencePositionGetByIndex(0, I);
+		DP2 := S.AIDefencePositionGetByIndex(0, I + 9);
+		
+		G := A.GiveGroup(0, 29, DP1.X, DP1.Y, byte(DP1.Dir) - 1, R, U.RoundTo(U.Power(R, 0.5) + 1, 1));
+		A.GroupOrderWalk(G, DP2.X, DP2.Y, byte(DP2.Dir) - 1);
+	end;
+	
+	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(204, 15);	
+	Dialog_Add(52, 22, Hero_IDByName('Harion') );
+end;
+
+
+procedure GroupSetStats(aGroup: Integer; aStats : TKMUnitStats);
+var I : integer;
+begin
+	for I := 0 to S.GroupMemberCount(aGroup) - 1 do 
+		A.UnitSetStats(S.GroupMember(aGroup, I), aStats);
+end;	
+
+
+procedure AddArmyToLast(aType, aCount, aMaxCount : Byte);
+var K, C, J : Integer;
+begin
+	C := aCount;
+	while C > 0 do
+	begin
+		K := U.MinI(C, aMaxCount);
+		with Ships[ShipsCount - 1] do
+		begin
+			J := length(Armies);
+			SetLength(Armies, J + 1);
+			Armies[J].UnitType := aType;
+			Armies[J].Count := K;
+		end;
+		C := C - K;
+	end;
+	
+end;
+
+procedure ShuffleLastShipArmy;
+var R, I, C : Integer;
+	tmp : TKDArmy;
+begin
+	If ShipsCount = 0 then 
+		Exit;
+	with Ships[ShipsCount - 1] do
+		for I := high(Armies) downto 0 do
+		begin
+			R := S.KaMRandomI(I);
+			tmp := Armies[I];
+			Armies[I] := Armies[R];
+			Armies[R] := tmp;
+		end;
+
+end;
+
+procedure CreateNewShip(aLocs : TKDLocPair;
+						aSpawnTime : Integer);
+begin
+	ShuffleLastShipArmy;
+	If ShipsCount >= length(Ships) then
+		SetLength(Ships, ShipsCount + 10);
+	
+	with Ships[ShipsCount] do
+	begin
+		Movement := aLocs;
+		LastArmy := 0;
+		Spawned := false;
+		Unloaded := false;
+		SpawnTime := aSpawnTime;
+	end;
+	Inc(ShipsCount);
+end;
+procedure SetUpShips;
+var 
+	LocPairs : array of TKDLocPair;
+	I, count : Integer;
+	DP : TKMDefencePositionInfo;
+begin
+	count := S.StatAIDefencePositionsCount(1) div 3;
+	SetLength(LocPairs, count);
+	for I := 0 to count - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(1, I);
+		LocPairs[I].X1 := DP.X; LocPairs[I].Y1 := DP.Y; LocPairs[I].Dir1 := byte(DP.Dir) - 1;
+		DP := S.AIDefencePositionGetByIndex(1, I + count);
+		LocPairs[I].X2 := DP.X; LocPairs[I].Y2 := DP.Y; LocPairs[I].Dir2 := byte(DP.Dir) - 1;
+		DP := S.AIDefencePositionGetByIndex(1, I + count + count);
+		LocPairs[I].X3 := DP.X; LocPairs[I].Y3 := DP.Y; LocPairs[I].Dir3 := byte(DP.Dir) - 1;
+	end;
+	
+	
+	//first wave ~20 minutes = 12000
+	CreateNewShip(LocPairs[0], 11000);
+		AddArmyToLast(18, 28, 6);
+		AddArmyToLast(16, 40, 6);
+	
+	CreateNewShip(LocPairs[2], 12000);
+		AddArmyToLast(18, 18, 6);
+		AddArmyToLast(16, 0, 9);
+		AddArmyToLast(20, 0, 6);	
+	
+	CreateNewShip(LocPairs[3], 12200);
+		AddArmyToLast(18, 0, 6);
+		AddArmyToLast(16, 0, 9);
+		AddArmyToLast(20, 45, 6);	
+	
+	CreateNewShip(LocPairs[4], 12300);
+		AddArmyToLast(18, 12, 6);
+		AddArmyToLast(16, 15, 9);
+		AddArmyToLast(20, 12, 6);	
+	
+	CreateNewShip(LocPairs[6], 13000);
+		AddArmyToLast(18, 48, 6);
+		AddArmyToLast(16, 48, 3);
+		AddArmyToLast(20, 48, 6);	
+	
+	
+	//second small wave ~30 minutes = 18000
+	CreateNewShip(LocPairs[1], 17800);
+		AddArmyToLast(18, 28, 6);
+		AddArmyToLast(16, 40, 6);
+	
+	CreateNewShip(LocPairs[5], 18000);
+		AddArmyToLast(18, 18, 6);
+		AddArmyToLast(16, 0, 9);
+		AddArmyToLast(20, 0, 6);
+		
+	//third wave ~55 minutes = 33000
+	CreateNewShip(LocPairs[0], 33000);
+		AddArmyToLast(18, 16, 6);
+		AddArmyToLast(16, 16, 6);
+	CreateNewShip(LocPairs[1], 33300);
+		AddArmyToLast(18, 22, 6);
+		AddArmyToLast(16, 22, 6);
+	CreateNewShip(LocPairs[2], 34000);
+		AddArmyToLast(18, 8, 6);
+		AddArmyToLast(16, 8, 6);
+	CreateNewShip(LocPairs[3], 34500);
+		AddArmyToLast(18, 40, 6);
+		AddArmyToLast(16, 5, 6);
+	CreateNewShip(LocPairs[4], 34800);
+		AddArmyToLast(18, 6, 6);
+		AddArmyToLast(16, 12, 6);
+	CreateNewShip(LocPairs[5], 35000);
+		AddArmyToLast(18, 9, 6);
+		AddArmyToLast(16, 15, 6);
+	CreateNewShip(LocPairs[6], 36000);
+		AddArmyToLast(18, 15, 6);
+		AddArmyToLast(16, 15, 6);
+		AddArmyToLast(20, 15, 6);
+	
+	A.AIDefencePositionRemoveAll(1);
+end;
+
+
+procedure CheckShips;
+var I, G : Integer;
+begin
+	for I := 0 to ShipsCount - 1 do
+	with Ships[I] do
+		If (GT >= SpawnTime) and not Spawned then 
+		begin
+			If not FirstShip then 
+			begin
+				A.FogRevealCircle(PLAYER, Movement.X1, Movement.Y1, 8);
+				Dialog_SetStartTime(1);
+				Dialog_Loc(Movement.X1, Movement.Y1);	
+				Dialog_Add(53, 25, Hero_IDByName('Attylia') );
+			end;
+			FirstShip := true;
+			
+			ShipID := A.GiveGroup(1, 47, Movement.X1, Movement.Y1, Movement.Dir1, 1, 1);
+			A.GroupOrderWalk(ShipID, Movement.X2, Movement.Y2, Movement.Dir2);
+			Spawned := true;
+		end else
+		If Spawned then
+		begin
+			If not Unloaded then
+			begin
+				If S.GroupIdle(ShipID) then
+				begin
+					G := A.GiveGroup(1, Armies[LastArmy].UnitType, Movement.X3, Movement.Y3, Movement.Dir3, Armies[LastArmy].Count, U.RoundTo(U.Power(Armies[LastArmy].Count, 0.5), 1) + 1);
+					
+					If Armies[LastArmy].UnitType = 18 then 
+						GroupSetStats(G, RangedStats)
+					else
+					If Armies[LastArmy].UnitType = 20 then 
+						GroupSetStats(G, AntiHorseStats)
+					else
+						GroupSetStats(G, MeleeStats);
+						
+					Inc(LastArmy);
+					Unloaded := LastArmy >= length(Armies);
+					If Unloaded then 
+						A.GroupOrderWalk(ShipID,Movement.X1, Movement.Y1, Movement.Dir1); 
+				end;
+			end else
+			begin
+				If S.GroupIdle(ShipID) then
+				begin
+					A.GroupKillAll(ShipID, true);
+					Killed := true;
+				end;			
+			end;
+		end;
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT mod 30 = 0 then
+		CheckShips;
+		
+	If GT = 27000 then 
+		SpawnBallistas;
+end;
+
+
+procedure OnMissionStart;
+begin	
+	Hero_AddFromLoc(61, 55, 14, 'Attylia', false);
+	Hero_AddFromLoc(58, 55, 28, 'Harion', false);	
+	Hero_AddFromLoc(56, 55, 13, 'Drein', false);
+	Hero_SetStats('Drein', 10, 325, 220, 8, 31, 9, 2, 11);
+	Hero_SetStats('Attylia', 5, 370, 80, 4, 26, 9, 5, 1);
+	Hero_SetStats('Harion', 11, 365, 115, 12, 26, 10, 4, 1);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(58, 55);	
+	Dialog_Add(50, 66, Hero_IDByName('Harion') );
+	Dialog_Add(51, 100, Hero_IDByName('Attylia') );	
+	Dialog_SetEndMsg(54);
+	
+
+	RangedStats.Attack := 155;
+	RangedStats.AttackHorse := 40;
+	RangedStats.Defence := 4;
+	RangedStats.HP := 3;
+	RangedStats.MaxHP := 3;
+	RangedStats.Speed := 30;
+	RangedStats.Sight := 9;
+	RangedStats.Condition := 27000;
+	RangedStats.DamageHouse := 3;
+	RangedStats.DamageUnits := 2;
+	RangedStats.Ammo := 20000;
+
+	MeleeStats.Attack := 90;
+	MeleeStats.AttackHorse := 20;
+	MeleeStats.Defence := 4;
+	MeleeStats.HP := 4;
+	MeleeStats.MaxHP := 4;
+	MeleeStats.Speed := 28;
+	MeleeStats.Sight := 9;
+	MeleeStats.Condition := 27000;
+	MeleeStats.DamageHouse := 5;
+	MeleeStats.DamageUnits := 2;
+	MeleeStats.Ammo := 0;
+	
+	AntiHorseStats.Attack := 45;
+	AntiHorseStats.AttackHorse := 150;
+	AntiHorseStats.Defence := 3;
+	AntiHorseStats.HP := 3;
+	AntiHorseStats.MaxHP := 3;
+	AntiHorseStats.Speed := 24;
+	AntiHorseStats.Sight := 9;
+	AntiHorseStats.Condition := 27000;
+	AntiHorseStats.DamageHouse := 2;
+	AntiHorseStats.DamageUnits := 1;
+	AntiHorseStats.Ammo := 0;
+	
+	
+	gAttilia := Hero_IDByName('Attylia');
+	gArrowPenetrationChance := 40;
+	
+	SetUpShips;
+end;

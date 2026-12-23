@@ -1,13 +1,14 @@
 {
-	"SmallDescLIBX" : -1,
-	"BigDescLibx" : 0,
-	"NameLIBX" : 1,
-	"IsCoop" : False,
-	"IsSpecial" : False,
-	"IsRMG" : False,
-	"IsPlayableAsSP" : False,
-	"BlockPeacetime" : False,
-	"BlockTeamSelection" : False,
-	"BlockColorSelection" : False,
-	"BlockFullMapPreview" : False
+	"SmallDescLIBX" : -1, 
+	"BigDescLibx" : 0, 
+	"NameLIBX" : 1, 
+	"CanContinue" : true, 
+	"IsCoop" : false, 
+	"IsSpecial" : false, 
+	"IsRMG" : false, 
+	"IsPlayableAsSP" : false, 
+	"BlockPeacetime" : false, 
+	"BlockTeamSelection" : false, 
+	"BlockColorSelection" : false, 
+	"BlockFullMapPreview" : false
 }

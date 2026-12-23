@@ -1,0 +1,393 @@
+const	
+	PLAYER = 8;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$I KD_HeroAbilities.script}
+	
+var gMalcolm, gDyron, gHarion, gAttilia, gAlan, gTeth, gDrein, gEtera, gImmo, gTristian : Integer;
+	gTroop1, gTroop2, gTroop3 : Integer;
+	
+	gTethTroopsCount : Integer;
+	gTethTroops : array of record
+		GroupID : Integer;
+		X, Y, Dir : Integer;
+	end;
+	
+	
+var Dyron : record
+		ID, GroupID, AttackTime : integer;
+		DialogMiddle : Integer;
+		KineticPos : TKMPoint;
+		KineticTime, KineticRadius : Integer;
+		Owner : Integer;
+	end;
+
+Procedure KillNotAllied(aUnit : Integer);
+begin
+	If aUnit <= 0 then 
+		Exit;
+	If S.UnitOwner(aUnit) in [10] then 
+		A.UnitHPChange(aUnit, -10 - Dyron.KineticRadius * 5);
+		//A.UnitKill(aUnit, false);
+	
+end;
+
+procedure DoKineticExplosion;
+var aX ,aY, aRadius : integer;
+begin
+	aRadius := Dyron.KineticRadius;	
+				
+	for aX := Dyron.KineticPos.X - aRadius to Dyron.KineticPos.X + aRadius do
+		for aY := Dyron.KineticPos.Y - aRadius to Dyron.KineticPos.Y + aRadius do
+			KillNotAllied(S.UnitAt(aX,aY));
+
+end;
+
+procedure KineticExplosion(aPos : TKMPoint);
+var aX ,aY, aRadius : integer;
+	aRandom : Single;
+begin
+	aRandom := S.KamRandom; 
+	If aRandom < 0.3 then 
+		aRadius := 4
+	else
+	If aRandom < 0.6 then 
+		aRadius := 2
+	else
+		aRadius := 1;
+		
+	case aRadius of 
+		1: A.SpecialAnimAddFront(aPos.X, aPos.Y, [1501, 1502, 1503, 1504, 1505], 1);
+		2: A.SpecialAnimAddFront(aPos.X, aPos.Y, [1496, 1497, 1498, 1499, 1500], 1);
+		4: A.SpecialAnimAddFront(aPos.X, aPos.Y, [1491, 1492, 1493, 1494, 1495], 1);		
+	end;
+	
+	Dyron.KineticPos := aPos;
+	Dyron.KineticTime := S.GameTime;	
+	Dyron.KineticRadius := aRadius;		
+end;
+
+Procedure OnUnitHit(aUnit,aAttacker : integer);
+begin
+	If aAttacker = Dyron.ID then 
+		if S.GameTime >= Dyron.AttackTime then
+			KineticExplosion(S.UnitPosition({Dyron.ID}aUnit));
+end;
+
+
+
+procedure AddTethTroop(aType, aX, aY, aDir, aCount, aColumns, aWalkToX, aWalkToY : Integer);
+begin
+	gTethTroops[gTethTroopsCount].GroupID := A.GiveGroup(10, aType, aX, aY, aDir, aCount, aColumns);
+	A.GroupOrderWalk(gTethTroops[gTethTroopsCount].GroupID, aWalkToX, aWalkToY, aDir);
+	gTethTroops[gTethTroopsCount].X := aWalkToX;
+	gTethTroops[gTethTroopsCount].Y := aWalkToY;
+	gTethTroops[gTethTroopsCount].Dir := aDir;
+	Inc(gTethTroopsCount);
+end;
+
+procedure WalkTethTroops;
+var I : integer;
+begin
+	for I := 0 to gTethTroopsCount - 1 do 
+		A.GroupOrderWalk(gTethTroops[I].GroupID, gTethTroops[I].X, gTethTroops[I].Y, gTethTroops[I].Dir)
+end;
+
+procedure SpawnTeth;
+var G : Integer;
+begin
+	G := A.GiveGroup(4, 16, 57, 26, 4, 1, 1);
+	gTeth := S.GroupMember(G, 0);
+	Dialog_SetUnitToEmptyMsg(gTeth);
+	
+	Animation_AddFull(gTeth, 57, 46, 4, 3, adInstant);
+	gDialog.Messages[12].UnitID := -1;
+	AddTethTroop(40, 56, 26, 4, 1, 1, 55, 31);
+end;
+
+procedure WalkBallistas;
+var I : Integer;
+	G, PosX, PosY, Leader : integer;
+	arr : array of Integer;
+begin
+	arr := S.PlayerGetAllGroups(0);
+	for I := 0 to high(arr) do
+	begin
+		G := arr[I];
+		If S.GroupMemberCount(G) <= 4 then 
+			Continue;
+		Leader := S.GroupMember(G, 0);
+		PosX := S.UnitPositionX(Leader);
+		PosY := S.UnitPositionY(Leader);
+		A.GroupOrderWalk(G, PosX, PosY - 14, 0);
+	end;
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+	
+	If GT = 2 then 
+		A.CinematicPanTo(PLAYER, 58, 29, 200);
+		
+	If GT = Dialog_IndexAtTime(9) + 100 then 
+		SpawnTeth;
+		
+	If GT = Dialog_IndexAtTime(9) + 20 then 
+		AddTethTroop(40, 55, 26, 4, 1, 1, 52, 43);
+		
+	If GT = Dialog_IndexAtTime(9) + 30 then 
+		AddTethTroop(40, 69, 21, 4, 1, 1, 67, 43);
+		
+	If GT = Dialog_IndexAtTime(9) + 50 then 
+		AddTethTroop(39, 52, 24, 4, 6, 3, 50, 41);
+		
+	If GT = Dialog_IndexAtTime(9) + 65 then 
+	begin
+		AddTethTroop(39, 65, 24, 4, 6, 3, 63, 42);
+		A.GroupOrderWalk(gTroop3, 65, 24, 4);
+	end;
+		
+	If GT = Dialog_IndexAtTime(9) + 75 then 
+		AddTethTroop(40, 50, 19, 4, 1, 1, 47, 39);
+	If GT = Dialog_IndexAtTime(9) + 90 then 
+		AddTethTroop(39, 73, 23, 4, 4, 2, 66, 37);
+		
+	If GT = Dialog_IndexAtTime(9) + 90 then 
+		AddTethTroop(40, 77, 28, 5, 1, 1, 74, 38);
+		
+	If GT = Dialog_IndexAtTime(9) + 100 then 
+		AddTethTroop(39, 49, 21, 4, 8, 4, 54, 39);
+		
+	If GT = Dialog_IndexAtTime(9) + 105 then 
+		AddTethTroop(39, 70, 23, 4, 8, 4, 70, 38);
+		
+	If GT = Dialog_IndexAtTime(9) + 115 then 
+		AddTethTroop(39, 53, 26, 4, 12, 4, 51, 35);
+		
+	If GT = Dialog_IndexAtTime(9) + 135 then 
+		AddTethTroop(39, 90, 21, 5, 12, 4, 73, 37);
+		
+	If (GT > Dialog_IndexAtTime(9) + 75) and (GT <= Dialog_IndexAtTime(9) + 250) then
+		WalkTethTroops;
+	If GT = Dialog_IndexAtTime(11) - 20 then 
+	begin
+		Animation_AddFull(gDrein, 51, 57, 0, 3, adInstant);
+		A.CinematicPanTo(PLAYER, 58, 50, 200);		
+	end;
+	
+	If GT = Dialog_IndexAtTime(11) - 5 then 
+	begin
+		Animation_AddFull(gHarion, 49, 57, 0, 3, adInstant);
+		Animation_AddFull(gAttilia, 62, 57, 0, 3, adInstant);
+		Animation_AddFull(gEtera, 64, 57, 0, 3, adInstant);		
+		A.CinematicPanTo(PLAYER, 58, 50, 200);		
+	end;
+	If GT = Dialog_IndexAtTime(11) + 10 then 
+		A.AIAttackAdd(6, true, 1, 1, 0, 0, 0, 0, true, attClosestUnit , U.KMPoint(0, 0));
+	If GT = Dialog_IndexAtTime(11) + 40 then 
+		A.AIAttackAdd(7, true, 1, 1, 0, 0, 0, 0, true, attClosestUnit , U.KMPoint(0, 0));
+		
+		
+	If GT = Dialog_IndexAtTime(24) then 
+		A.PlayWAV(PLAYER, 'Rog', 1);
+		
+	If GT = Dialog_IndexAtTime(25) then 
+	begin
+		Animation_AddRotation(gHarion, 4, 3, adForward);		
+		A.CinematicPanTo(PLAYER, 58, 69, 150);		
+	end;
+	If GT = Dialog_IndexAtTime(25) + 10 then 
+	begin
+		Animation_AddRotation(gEtera, 4, 3, adBackward);	
+		Animation_AddRotation(gDrein, 4, 3, adForward);	
+		Animation_AddRotation(gAttilia, 4, 3, adForward);	
+	end;
+		
+	If GT = Dialog_IndexAtTime(25) + 10 then 
+		WalkBallistas;
+	If GT = Dialog_IndexAtTime(25) + 70 then 
+		Animation_AddFull(gMalcolm, 55, 76, 0, 2, adInstant);	
+		
+	If GT = Dialog_IndexAtTime(25) + 110 then 
+		Animation_AddFull(gDyron, 57, 76, 0, 2, adInstant);		
+		
+	If GT = Dialog_IndexAtTime(25) + 220 then 
+		A.CinematicPanTo(PLAYER, 58, 79, 50);	
+	If GT = Dialog_IndexAtTime(25) + 270 then 
+		A.CinematicPanTo(PLAYER, 58, 56, 200);
+		
+	If GT = Dialog_IndexAtTime(30) - 30 then 
+		A.AIAttackAdd(10, true, 1, 1, 0, 0, 0, 0, true, attClosestUnit , U.KMPoint(0, 0));
+	
+	If GT = Dialog_IndexAtTime(30) + 15 then 
+	begin
+		A.AIAttackAdd(0, true, 1, 1, 0, 0, 0, 0, true, attClosestUnit , U.KMPoint(0, 0));
+		A.AIAttackAdd(5, true, 1, 1, 0, 0, 0, 0, true, attClosestUnit , U.KMPoint(0, 0));
+		
+		Animation_AddFull(gHarion, 42, 57, 2, 2, adInstant);		
+		Animation_AddFull(gDrein, 43, 56, 2, 2, adInstant);		
+		Animation_AddFull(gEtera, 70, 59, 7, 2, adInstant);		
+		Animation_AddFull(gAttilia, 71, 58, 2, 2, adInstant);		
+		
+	end;
+	
+	If GT = Dialog_IndexAtTime(32) - 10 then 
+	begin
+		A.AIAttackRemoveAll(5);
+		A.GroupOrderHalt(S.UnitsGroup(gDyron))
+	end;
+	If GT = Dialog_IndexAtTime(32) then 
+	begin
+		Animation_AddFull(gDyron, 57, 28, 0, 2, adInstant);		
+		Animation_AddFull(gTeth, 57, 26, 4, 2, adInstant);	
+		A.CinematicPanTo(PLAYER, 58, 26, 200);
+		
+	end;
+	
+	If GT = Dialog_IndexAtTime(38) then 
+		Animation_AddRotation(gTeth, 0, 2, adBackward);	
+	If GT = Dialog_IndexAtTime(38) + 10 then 
+		A.UnitKill(gTeth, true);
+	If GT = Dialog_IndexAtTime(38) + 20 then 
+		Animation_AddRotation(gAlan, 0, 2, adBackward);	
+	If GT = Dialog_IndexAtTime(38) + 30 then 
+		A.UnitKill(gAlan, true);
+		
+	If GT = Dialog_IndexAtTime(38) + 80 then 
+		A.FogCoverAll(PLAYER);
+		
+	If GT = Dialog_IndexAtTime(39) + 10 then 
+	begin
+		A.FogRevealRect(PLAYER, 138, 13, 168, 43);
+		Animation_AddFull(gTristian, 153, 25, 0, 2, adInstant);	
+		A.CinematicPanTo(PLAYER, 153, 25, 0);
+	end;
+	
+	If GT = Dialog_IndexAtTime(51) then 
+	begin
+		A.OverlayTextSetAlignToCenter(PLAYER, true);
+		A.FogCoverAll(PLAYER);
+	end;
+	
+	
+	
+	
+	If Dyron.KineticTime > 0 then 
+		If GT = Dyron.KineticTime + 4 - (Dyron.KineticRadius div 2) then 
+			DoKineticExplosion;
+
+end;
+
+procedure OnMissionStart;
+var I : Integer;
+begin		
+
+	gMalcolm := S.UnitAt(55, 85);
+	gDyron := S.UnitAt(57, 85);
+	
+	Dyron.GroupID := S.UnitsGroup(gDyron);	
+	Dyron.ID := gDyron;
+	
+	gHarion := S.UnitAt(56, 48);
+	gAttilia := S.UnitAt(58, 49);
+	gDrein := S.UnitAt(57, 47);
+	gEtera := S.UnitAt(59, 47);
+	
+	gAlan := S.UnitAt(57, 40);
+	
+	gTristian := S.UnitAt(153, 43);
+	gImmo := S.UnitAt(153, 17);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	A.CinematicStart(PLAYER);
+	Dialog_SetStartTime(1);
+	Dialog_Loc(56, 48);	
+	Dialog_Add(50, 28, gEtera );
+	Dialog_Add(51, 29, gAlan );
+	Dialog_Add(52, 20, gHarion );
+	Dialog_Add(53, 32, gDrein );
+	Dialog_Add(54, 32, gAlan );
+	Dialog_Add(55, 38, gDrein );
+	Dialog_Add(56, 21, gAlan );
+	Dialog_Add(57, 24, gEtera );
+	Dialog_AddEmpty(40);
+	Dialog_Add(58, 20, gHarion );
+	Dialog_AddEmpty(20);
+	Dialog_Add(59, 20, gDrein );
+	Dialog_Add(93, 25, -1 );
+	Dialog_AddEmpty(250);
+	Dialog_Add(60, 27, -1 );
+	Dialog_Add(61, 27, -1 );
+	Dialog_Add(62, 45, -1 );
+	Dialog_Add(63, 42, -1 );
+	Dialog_Add(64, 34, gHarion );
+	Dialog_Add(65, 20, gDrein );
+	Dialog_Add(66, 47, -1 );
+	Dialog_Add(67, 50, -1 );
+	Dialog_Add(68, 39, -1 );
+	Dialog_Add(69, 28, -1 );
+	Dialog_AddEmpty(10);
+	Dialog_Add(70, 20, gHarion );
+	Dialog_AddEmpty(150);
+	Dialog_Add(71, 29, gMalcolm );
+	Dialog_Add(72, 20, gDyron );
+	Dialog_AddEmpty(40);
+	Dialog_Add(73, 40, gDyron );
+	Dialog_AddEmpty(450);
+	Dialog_Add(74, 20, -1 );
+	Dialog_Add(75, 60, gDyron );
+	Dialog_Add(76, 32, -1 );
+	Dialog_Add(77, 57, -1 );
+	Dialog_Add(78, 36, -1 );
+	Dialog_Add(79, 23, -1 );
+	Dialog_AddEmpty(100);
+	Dialog_Add(80, 20, gTristian );
+	Dialog_Add(81, 43, gImmo );
+	Dialog_Add(82, 37, gTristian );
+	Dialog_Add(83, 20, gImmo );
+	Dialog_Add(84, 41, gTristian );
+	Dialog_Add(85, 39, gImmo );
+	Dialog_Add(86, 38, gTristian );
+	Dialog_Add(87, 20, gImmo );
+	Dialog_Add(88, 23, gTristian );
+	Dialog_Add(89, 33, gTristian );
+	Dialog_Add(90, 42, gImmo );
+	Dialog_Add(91, 24, gImmo );
+	Dialog_Add(92, 30, -1 );
+	Dialog_SetVictoryAfter;
+
+
+	A.FogCoverAll(0);
+	A.FogCoverAll(1);
+	A.FogCoverAll(2);
+	A.FogCoverAll(3);
+	A.PlayerShareFogCompliment(PLAYER, 0, false);
+	A.PlayerShareFogCompliment(PLAYER, 1, false);
+	A.PlayerShareFogCompliment(PLAYER, 3, false);
+	A.PlayerShareFogCompliment(PLAYER, 4, false);
+	A.FogRevealAll(PLAYER);
+	
+	for I := 0 to 11 do 
+	begin	
+		A.FogCoverAll(I);
+		A.PlayerShareFogCompliment(PLAYER, I, false);
+	end;
+	
+	A.FogRevealRect(PLAYER, 1, 1, 125, 127);
+	SetLength(gTethTroops, 32);
+	
+	gTroop3 := S.GroupAt(63, 57);
+end;

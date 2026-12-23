@@ -146,7 +146,7 @@
 !SET_NEVER_HUNGRY_TO_LAST
 !SET_PLAYER_DEV_LOCK 1 0 3
 !SET_PLAYER_DEV_LOCK 2 0 3
-!SET_PLAYER_DEV_LOCK 3 0 3
+!SET_PLAYER_DEV_LOCK 3 1 3
 
 
 !SET_FIELD_STAGED 165 32 0 1 !SET_FIELD_STAGED 166 32 0 1 !SET_FIELD_STAGED 167 32 0 1 !SET_FIELD_STAGED 164 33 0 1
@@ -1017,4 +1017,4 @@
 
 //Animals
 
-//This mission was made with KaM Remake Map Editor version KaM Expansion: Explore the Cultures at 31.03.2026 18:32:22
+//This mission was made with KaM Remake Map Editor version KaM Expansion: KamStar United at 20.12.2026 13:23:53

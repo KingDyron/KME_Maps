@@ -1,0 +1,75 @@
+MAXID:14
+
+50:[$00EDB1]Attylia[$FFFFFF]: Od momentu rozmowy z t¹ kobiet¹, jesteœ bardzo zadowolony.
+51:[$00FF7F]Malcolm[$FFFFFF]: Co masz na myœli?:5_00155
+52:[$00EDB1]Attylia[$FFFFFF]: Spodoba³a ci siê? Podejrzewam i¿ ca³y czas o niej myœlisz.
+53:[$00FF7F]Malcolm[$FFFFFF]: Jesteœ zazdrosna?:5_00154
+54:[$00EDB1]Attylia[$FFFFFF]: A jednak. Podoba ci siê. Co muszê zrobiæ ¿eby byæ od niej lepsza? Lepiej siê ubieraæ, a mo¿e zacz¹æ braæ ¿ycie ¿artem, jak ty?
+55:[$00FF7F]Malcolm[$FFFFFF]: Pos³uchaj. Min¹³ rok, od kiedy ciê pozna³em. I nie ma innej takiej osoby, o któr¹ bym siê troszczy³ bardziej, ni¿ o ciebie. To tobie siê oœwiadczy³em i tylko z tob¹, zamierzam spêdziæ resztê ¿ycia. Nawet jeœli nie do¿yjemy do œlubu.
+56:[$00EDB1]Attylia[$FFFFFF]: Przepraszam. Po prostu, za d³ugo to wszystko trwa. Chcia³abym, aby by³o ju¿ po wszystkim. By w koñcu mieæ czas dla nas.
+57:[$00FF7F]Malcolm[$FFFFFF]: Gdy siê to zakoñczy, ta ca³a wojna z Teth'em, opuœcimy na miesi¹c Valtariê, zamieszkamy gdzieœ w chatce i bêdziemy mieæ czas tylko dla siebie. Obiecujê.
+58:[$00EDB1]Attylia[$FFFFFF]: Dobrze.:5_00156
+59:[$00EDB1]Attylia[$FFFFFF]: To powiesz, dlaczego jesteœ taki zadowolony, po rozmowie z t¹ kobiet¹.
+60:[$00FF7F]Malcolm[$FFFFFF]: S³ysza³aœ mo¿e, kiedykolwiek, o Harionie?:5_00150
+61:[$00EDB1]Attylia[$FFFFFF]: ¯artujesz sobie? Ten cz³owiek to legenda. Tyle walk stoczonych, tyle zwyciêstw. Podobno zabija³ barbarzyñców go³ymi rêkoma, a wrogie ciosy nie robi³y na nim wra¿enia. Za³o¿yciel Hanrain i dobry w³adca.
+62:[$00FF7F]Malcolm[$FFFFFF]: A wiedzia³aœ, ¿e to ojciec Dyrona?
+63:[$00EDB1]Attylia[$FFFFFF]: Teraz to sobie kpisz ze mnie. Tak. Przecie¿ to mój kuzyn.
+64:[$00FF7F]Malcolm[$FFFFFF]: No tak. Ogarn¹æ ca³e wasze pokrewieñstwo nie jest ³atwo:5_00157. A z tego co mówi³a ta mieszkanka, to mieszka on na pó³noc st¹d. I tam zmierzamy.
+
+
+65:[$00EDB1]Attylia[$FFFFFF]: Nadal nie mogê uwierzyæ, i¿ go zobaczê.
+66:[$FFB1B9]Harion[$FFFFFF]: Witam, w czym mogê pomóc?
+67:Malcolm: Witaj królu.
+68:[$FFB1B9]Harion[$FFFFFF]: Malcolm. Jak siê cieszê i¿ ciê widzê. A tak¿e ciebie Attylio. Min¹³ szmat czasu odk¹d ciê widzia³em. Aleœ wyros³a. WchodŸcie.
+69:[$FFB1B9]Harion[$FFFFFF]: Miren, przynieœ najlepsze wino jakie mamy. Takie spotkanie nale¿y opiæ.
+70:[$00EDB1]Attylia[$FFFFFF]: Tyle s³ysza³am o twych dokonaniach. Jesteœ dla nas bohaterem. Szkoda, i¿ tak ma³o ciê widywa³am za m³odu.
+71:Malcolm: Dlaczego odszed³eœ i zostawi³eœ tron synowi?
+72:[$FFB1B9]Harion[$FFFFFF]: Niestety, ale musia³em podj¹æ pewne ryzyka i sprawy, dla dobra nas wszystkich
+73:[$FFB1B9]Harion[$FFFFFF]: Stary jestem, chcia³em odpocz¹æ od bycia królem. S³ysza³em, i¿ Dyron sobie œwietnie poradzi³ w panowaniu w Hanrain. Tak samo jego syn.
+74:Malcolm: Tyrio zosta³ zamordowany rok temu. 
+75:[$FFB1B9]Harion[$FFFFFF]: Doprawdy...
+76:[$FFB1B9]Miren[$FFFFFF]: Jeœli mo¿na wiedzieæ, co tak w³aœciwie was tu sprowadza?
+77:Malcolm: Podobno na Kartarii ¿yje cz³owiek, który posiada ksiêgê Truth'a. Jednak nie wiemy gdzie, a ktoœ nam powiedzia³, ¿e niedaleko ¿yje sobie król Harion.
+78:[$00EDB1]Attylia[$FFFFFF]: Postanowiliœmy wpaœæ z wizyt¹. Popytaæ. Mo¿e król coœ wie.
+79:Malcolm: Dyron czêsto opowiada³ o potê¿nych artefaktach, i to pan mu o nich opowiada³.
+80:[$FFB1B9]Harion[$FFFFFF]: To by³y bajki, legendy. Wielu rodziców je opowiada³o swoim dzieciom.
+81:Malcolm: Ale tylko ty, opowiada³eœ je tak przekonuj¹co, ¿e Dyron w to uwierzy³.
+82:[$FFB1B9]Miren[$FFFFFF]: On zawsze wierzy³, i¿ s¹ prawdziwe.
+83:Malcolm: Tyle ¿e, tylko jemu uda³o siê znaleŸæ zbrojê i topory Truth'a.
+84:[$FFB1B9]Harion[$FFFFFF]: Tak. Znalaz³ je. 
+85:[$00EDB1]Attylia[$FFFFFF]: I nie tylko to. Znalaz³ równie¿ rêkawicê zniszczenia.
+86:[$FFB1B9]Harion[$FFFFFF]: Niedobrze. Przecie¿ nie zdradza³em wskazówek. Zw³aszcza do labiryntu œmierci.
+87:[$00EDB1]Attylia[$FFFFFF]: Labiryntu œmierci??
+88:Malcolm: Teraz mam pewnoœæ.
+89:[$00EDB1]Attylia[$FFFFFF]: Tak?
+90:Malcolm: To on jest posiadaczem ksiêgi Truth'a.
+91:[$00EDB1]Attylia[$FFFFFF]: To prawda? To mój ojciec powinien j¹ mieæ. By³a przekazywana z pokolenia na pokolenie. Król Valtarii przekazywa³ j¹ swojemu synowi i tak dalej. Okrad³eœ stolicê Artidram.
+92:[$FFB1B9]Harion[$FFFFFF]: Nie masz racji.
+93:Malcolm: Wyjaœnij.
+94:[$FFB1B9]Harion[$FFFFFF]: Truth za wszelk¹ cenê chcia³ ukryæ tajemnice, w jak najmniejszym gronie. Dlatego nakaza³ swojemu s³udze, któremu czas nie spogl¹da na rêce, aby nie dopuœci³ do dwóch lub wiêcej dziedziców w jednym pokoleniu. Przekleñstwo to, panowa³o przez piêæset lat, a¿ w koñcu, mojemu ojcowi - Kato, uda³o siê mieæ dwóch synów.
+95:[$FFB1B9]Harion[$FFFFFF]: Jednemu da³ na imiê Harion, a drugiemu Karion.
+96:[$00EDB1]Attylia[$FFFFFF]: Nie wiedzia³am, i¿ by³ taki rygor w pokoleniach.
+97:[$FFB1B9]Harion[$FFFFFF]: Z racji i¿ Karion lepiej pos³ugiwa³ siê w³adz¹ ni¿ ja, obiecano mu tron Valtarii. Zaœ mi przekaza³ ksiêgê Truth'a, abym j¹ strzeg³, za wszelk¹ cenê. Gdy w koñcu obj¹³ w³adzê, postanowi³em opuœciæ Valtariê i poprowadziæ w³asne królestwo, Hanrain. Dobrze mu sz³o przez dziesiêæ lat, potem po spotkaniu z bogini¹ Immo, nagle siê zmieni³. 
+98:[$FFB1B9]Harion[$FFFFFF]: Przesta³ ju¿ kontrolowaæ pozosta³e królestwa. Obawia³em siê, i¿ przyjdzie po ksiêgê. Dlatego odda³em w³adzê synowi i znikn¹³em. Co dwa lata zmienia³em swoje po³o¿enie. Trzynaœcie lat temu, us³ysza³em i¿ Karion zmar³, wiêc pozosta³em tutaj.
+99:Malcolm: Karion by³ wspania³ym w³adc¹. Budowa³em i walczy³em u jego boku. ¯aden w³adca tak dobrze nie radzi³ sobie ze stolic¹.
+100:[$FFB1B9]Harion[$FFFFFF]: Ty widzia³eœ jego zewnêtrzne zalety. Jestem jego bratem, wiêc widzia³em wiele wiêcej.
+101:[$FFB1B9]Harion[$FFFFFF]: To ta ksiêga, o któr¹ prosi³eœ.
+102:[$00EDB1]Attylia[$FFFFFF]: Skoro to ty jesteœ stra¿nikiem ksiêgi, to jak pokonaæ kogoœ z rêkawicami?
+103:[$FFB1B9]Harion[$FFFFFF]: Tego nie wiem.
+104:Malcolm: Bo tu tego nie ma. Tu jest wszystko od momentu objêcia w³adzy w Valtarii. Nic wczeœniej.
+105:[$FFB1B9]Harion[$FFFFFF]: A czy na pewno masz to czego chcia³eœ?
+106:Malcolm: Zaraz, zaraz. Truth nie korzysta³ z ksiêgi. Ona jest spora, bez doklejanych stron. On musia³ mieæ coœ mniejszego. Wiem, Dyron wspomina³, ¿e ty mu wspomina³eœ, coœ o Dzienniku Truth'a.
+107:[$FFB1B9]Harion[$FFFFFF]: Gratulujê:5_00132 To mi siê podoba. Dedukcja. Tak samo jak roztrzygn¹³eœ ca³y plan ataku na Andaro i Valtariê:5_00150 Oto on. Dziennik Truth'a. 
+108:[$00EDB1]Attylia[$FFFFFF]: Skoro mamy co chcieliœmy. Mo¿emy wracaæ do Valtarii.
+109:[$FFB1B9]Harion[$FFFFFF]: Nie do koñca. Jestem stra¿nikiem tych dwóch przedmiotów. Nie pozwolê wam odejœæ z nimi.
+110:[$00EDB1]Attylia[$FFFFFF]: Musimy wiedzieæ jak walczyæ z Teth'em.
+111:Malcolm: Nie da siê. Ten kto ma rêkawicê stworzenia, mo¿e kontrolowaæ wszystkie artefakty, w tym rêkawicê zniszczenia.
+112:[$FFB1B9]Harion[$FFFFFF]: Nie traæ wiary m³odzieñcze. Sprzeczy³eœ siê woli samego Trutha i Protora buduj¹c balisty w Andaro, wiêc i z tym dasz sobie radê.
+113:Malcolm: Sk¹d ty wiesz o balistach??
+114:[$FFB1B9]Harion[$FFFFFF]: Wyrusz do Akrium. Zbadaj lodowy odmêt. Rozpoznasz to miejsce. Potem spotkasz siê z Dyronem.
+115:Malcolm: Z Dyronem, na Akrium? Sk¹d wiesz?
+116:[$FFB1B9]Harion[$FFFFFF]: Mam swoje sposoby.
+117:Malcolm: Skubaniutki:5_00150 Urno zapewne by³ od ciebie.
+118:[$FFB1B9]Harion[$FFFFFF]: Dedukcja:5_00150 Ty m³oda damo, wyruszysz ze mn¹.
+119:[$00EDB1]Attylia[$FFFFFF]: Dok¹d?
+120:[$FFB1B9]Harion[$FFFFFF]: Musimy odbiæ Valtariê:5_00134

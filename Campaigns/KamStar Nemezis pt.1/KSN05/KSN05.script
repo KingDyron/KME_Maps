@@ -1,0 +1,106 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	dialogEnd : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+
+
+/////malcolm special
+var Malcolm : record
+		StoreBuilt : Integer;
+	end;
+	
+procedure OnHousePlanPlaced(aPlayer, aX, aY, aType : Integer);
+begin
+	If aPlayer <> PLAYER then 
+		Exit;
+	If (Malcolm.StoreBuilt = 0) and (aType = 11) then 
+	begin
+		A.PlanRemove(aPlayer, aX, aY);
+		Malcolm.StoreBuilt := A.GiveHouseSite(aPlayer, aType, aX, aY, true);
+	end;
+end;
+
+var onceSaid : Boolean;
+procedure OnHouseBuilt(aHouse : Integer);
+begin
+	
+	If not onceSaid then
+		If S.HouseTypeEx(aHouse) = htShipYard then 
+		begin
+			A.ShowMsg(PLAYER, IntToMsg(57));
+			onceSaid := true;
+		end;
+
+	If aHouse = Malcolm.StoreBuilt then 
+	begin
+		A.HouseAddWaresToEx(aHouse, wtTimber, 35);
+		A.HouseAddWaresToEx(aHouse, wtStone, 40);
+		A.HouseAddWaresToEx(aHouse, wtApple, 80);
+		A.HouseAddWaresToEx(aHouse, wtTile, 20);
+		A.HouseAddWaresToEx(aHouse, wtGold, 80);
+		
+		A.HouseAddWaresToEx(aHouse, wtBread, 60);
+		A.HouseAddWaresToEx(aHouse, wtWine, 40);
+		A.HouseAddWaresToEx(aHouse, wtSausage, 70);
+		A.HouseAddWaresToEx(aHouse, wtFish, 5);
+		A.HouseAddWaresToEx(aHouse, wtVegetables, 10);
+		A.HouseAddWaresToEx(aHouse, wtHorse, 1);
+	end;
+end;
+//malcolm end
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT mod 20 = 0 then
+		If S.StatUnitTypeCountEx(PLAYER, utShip) > 0 then 
+			A.PlayerWin([PLAYER], true);
+	If GT = Dialog_IndexAtTime(5) then 
+		A.GiveUnit(PLAYER, 9, 57, 37, 3);
+	If GT = Dialog_IndexAtTime(5) + 40 then 
+	begin
+		A.GiveGroup(PLAYER, 9, 52, 39, 3, 4, 3);
+		A.GiveGroup(PLAYER, 0, 52, 39, 3, 4, 3);
+	end;
+end;
+
+procedure OnMissionStart;
+begin
+	
+	Hero_Add(S.UnitAt(90, 40), 14, 'Attylia', true);
+	Hero_Add(S.UnitAt(90, 42), 3, 'Malcolm', true);
+	
+	Hero_SetStats('Attylia', 5, 340, 80, 3, 26, 9, 5, 1);
+	Hero_SetStats('Malcolm', 6, 100, 40, 5, 26, 7, 3, 50);
+	
+	OverlayDialogSetup;
+	A.CinematicStart(PLAYER);
+	Dialog_Loc(86, 40);
+	Dialog_SetStartTime(1);Dialog_Add(50, 52, 
+	Hero_IDByName('Malcolm') );
+	Dialog_Add(51, 65, Hero_IDByName('Attylia') );
+	Dialog_Add(52, 42, Hero_IDByName('Malcolm') );
+	Dialog_Add(53, 58, Hero_IDByName('Attylia') );
+	Dialog_Add(54, 135, Hero_IDByName('Malcolm') );
+	Dialog_Add(55, 76, -1 );
+	Dialog_Add(56, 68, Hero_IDByName('Malcolm') );
+	Dialog_SetEndMsg(58);
+
+	dialogEnd := Dialog_EndTime;
+	
+	A.UnitOrderWalk(Hero_IDByName('Truth'), 80, 46);
+
+	
+end;

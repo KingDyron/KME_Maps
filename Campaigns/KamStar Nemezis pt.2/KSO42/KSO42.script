@@ -1,0 +1,210 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$DEFINE DYRON}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+var Memgor, gSoldier : Integer;
+	
+
+var 
+	FireSpawner : array of record
+		X, Y : Integer;
+		StartTime : Integer;
+		Pace : Integer;
+	end;
+	Soldiers : array of Integer;
+	UnitsAffected : array of record
+		UnitID : Integer;
+		Affected, Stop : Boolean;
+		Time : Integer;
+	end;
+
+procedure AffectUnits;
+var I : Integer;
+	arr : array of Integer;
+begin
+
+	arr := S.PlayerGetAllUnits(10);
+	SetLength(UnitsAffected, length(arr));
+	
+	for I := 0 to high(arr) do 
+	begin
+		UnitsAffected[I].UnitID := arr[I];
+		UnitsAffected[I].Time := GT + U.RoundTo(GetDistance(S.UnitPositionX(arr[I]), S.UnitPositionY(arr[I]), S.UnitPositionX(Memgor), S.UnitPositionY(Memgor) ) / 2, 1);
+		UnitsAffected[I].Affected := false;
+	end;	
+	
+	A.PlayOGG(PLAYER, 'fire', 1);
+	A.EffectAddGlow(S.UnitPositionX(Memgor), S.UnitPositionY(Memgor) - 1, 30, 15, $FF5500FF);
+end;
+
+procedure CheckAffectedUnits;
+var I : Integer;
+begin
+	for I := 0 to high(UnitsAffected) do 
+	begin
+		If (UnitsAffected[I].Affected) and (GT >= UnitsAffected[I].Time + 10) and not UnitsAffected[I].Stop then
+		begin
+			A.UnitKill(UnitsAffected[I].UnitID, false);
+			UnitsAffected[I].Stop := true;
+		end else		
+		If {not (UnitsAffected[I].Affected) and }(GT >= UnitsAffected[I].Time + 1) and not UnitsAffected[I].Stop then 
+		begin
+			A.ParticleAddFire(S.UnitPositionX(UnitsAffected[I].UnitID), S.UnitPositionY(UnitsAffected[I].UnitID));
+			UnitsAffected[I].Affected := true;
+		end;
+		
+	end;
+end;
+
+procedure CheckFire;
+var I : Integer;
+begin
+	for I := 0 to high(FireSpawner) do 
+		If GT >= FireSpawner[I].StartTime then 
+			If GT mod FireSpawner[I].Pace = 0 then 
+				A.ParticleAddFire(FireSpawner[I].X + S.KaMRandom / 2 - 0.25, FireSpawner[I].Y);
+end;
+
+procedure SetDamage;
+var I, J : Integer;
+	arr : array of Integer;
+begin
+	for I := 3 to 10 do 
+	begin
+		arr := S.PlayerGetAllHouses(I);
+		for J := 0 to high(arr) do 
+			If S.HouseTypeEx(arr[J]) <> htPearl then
+			begin
+				A.HouseAddDamage(arr[J], S.KaMRandomI( S.HouseTypeMaxHealth(S.HouseType(arr[J]) ) ) ) ;
+			end;
+	end;
+end;
+
+procedure SpawnSoldiers;
+var I : Integer;
+	DP : TKMDefencePositionInfo;
+begin
+	SetLength(Soldiers, S.StatAIDefencePositionsCount(1));
+	for I := 0 to S.StatAIDefencePositionsCount(1) - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(1, I);
+		
+		case DP.GroupType of 
+			gtMelee: Soldiers[I] := A.GiveGroup(10, 26, DP.X, DP.Y, byte(DP.Dir) - 1, 12, 4);
+			gtAntiHorse: Soldiers[I] := A.GiveGroup(10, 82, DP.X, DP.Y, byte(DP.Dir) - 1, 12, 4);
+			gtWreckers: Soldiers[I] := A.GiveGroup(10, 50, DP.X, DP.Y, byte(DP.Dir) - 1, 12, 4);
+		end;
+		If I = 6 then 
+			Dialog_ReplaceUnit(1, S.GroupMember(Soldiers[I], 0));
+	end;
+end;
+
+procedure AttackMemgor;
+var I : Integer;
+begin
+	for I := 0 to high(Soldiers) do 
+		A.GroupOrderAttackUnit(Soldiers[I], Memgor);
+end;
+
+
+var EffectAdded : Boolean;
+
+procedure OnUnitAttacked(aUnit, aAttacker : Integer);
+begin
+	If EffectAdded then 
+		Exit;
+	If aUnit = Memgor then 
+	begin
+		AffectUnits;
+		EffectAdded := true;
+	end;
+end;
+
+procedure OnTick;
+var P : TKMPoint;
+begin
+	GT := S.GameTime;
+	CheckFire;
+	CheckAffectedUnits;
+	If GT  = 2 then 
+		A.CinematicPanTo(PLAYER, 86, 90, 200);
+	If GT  = 10 then 
+		SpawnSoldiers;
+	If GT  = 250 then 
+		A.PlayOGGFadeMusic(PLAYER, 'music', 1);
+		
+	
+	If GT = Dialog_IndexAtTime(9) then 
+	begin
+		A.CinematicSetEaseInOut(PLAYEr, true);
+		A.CinematicPanTo(PLAYER, 97, 46, 100);
+	end;
+	If GT = Dialog_IndexAtTime(9) + 10 then 
+		Animation_AddFull(Memgor, 97, 47, 0, 2, adInstant);
+		
+	If GT = Dialog_IndexAtTime(12) then 
+		AttackMemgor;
+end;
+
+
+procedure OnMissionStart;
+var I, J : Integer;
+	DP : TKMDefencePositionInfo;
+begin		
+	Hero_AddFromLoc(86, 90, -1, 'Czech', true);
+	Hero_AddFromLoc(106, 105, -1, 'Dyron', true);	
+	Memgor := S.UnitAt(108, 55);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(106, 105);
+	Dialog_AddEmpty(210);
+	Dialog_Add(50, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(51, 23, Hero_IDByName('Dyron') );
+	Dialog_Add(52, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(53, 20, Hero_IDByName('Czech') );
+	Dialog_Add(54, 20, Hero_IDByName('Czech') );
+	Dialog_Add(55, 20, Hero_IDByName('Czech') );
+	Dialog_Add(56, 20, Hero_IDByName('Czech') );
+	Dialog_Add(57, 27, Hero_IDByName('Czech') );
+	Dialog_AddEmpty(100);
+	Dialog_Add(58, 45, 1 );
+	Dialog_Add(59, 20, 1 );
+	Dialog_Add(60, 39, Memgor );
+	Dialog_AddEmpty(80);
+	Dialog_Add(61, 20, Memgor );
+	Dialog_Add(62, 20, Memgor );
+	Dialog_SetVictoryAfter;
+	SetDamage;
+	
+		
+	SetLength(FireSpawner, S.StatAIDefencePositionsCount(0));
+
+	J := 0;
+	for I := 0 to S.StatAIDefencePositionsCount(0) - 1 do
+	begin
+		DP := S.AIDefencePositionGetByIndex(0, I);
+		FireSpawner[J].X := DP.X;
+		FireSpawner[J].Y := DP.Y;
+		FireSpawner[J].StartTime := 0;
+		FireSpawner[J].Pace := 1 + S.KaMRandomI(4);
+		Inc(J);
+	end;
+	A.FogRevealAll(PLAYER);
+end;

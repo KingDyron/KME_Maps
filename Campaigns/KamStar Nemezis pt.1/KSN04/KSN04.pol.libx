@@ -1,0 +1,41 @@
+MAXID:10
+
+50:[$00EDB1]Attylia[$FFFFFF]: Dobrze i¿ jesteœcie. Jakie przynosicie wieœci?
+51:[$FFB1B1]Szpieg z Darin[$FFFFFF]: Nic nadzwyczajnego. Ród Destyliona odpiera bezproblemowo ataki golemów. Gigant pojawia siê jeden, i to raz na dwa tygodnie.
+52:[$FFB1B1]Szpieg z Darin[$FFFFFF]: Ciekawsza jest sytuacja w stolicy. Król Merin zwiêkszy³ mobilizacjê wojsk. Miasto Ralender pokazuje, i¿ jest gotowe do wojny.
+53:Malcolm: A jak z atakami na stolicê Darin?
+54:[$FFB1B1]Szpieg z Darin[$FFFFFF]: Brak. Jednak dowiedzia³em siê, i¿ nie ma ¿adnego paktu z Teth'em. Przygotowuj¹ siê do nag³ego ataku.
+55:[$AED0FF]Czech[$FFFFFF]: Po ostatnich wydarzeniach w Artidram, wcale mu siê nie dziwiê.
+56:Malcolm: Merin zawsze by³ nieufny. Nieliczni weszli do jego miasta. Co siê dzieje na Kartarii?
+57:[$CCFFB1]Szpieg z Kartarii[$FFFFFF]: Brak ataków na Agros. Stolica nale¿y do niezdobywalnych, wiêc za szybko tam nie wejd¹.
+58:[$CCFFB1]Szpieg z Kartarii[$FFFFFF]: Us³ysza³em od samego Terytona, i¿ na tym kontynencie, ¿yje stra¿nik ksiêgi Truth'a.
+59:[$00EDB1]Attylia[$FFFFFF]: Nareszcie jakieœ postêpy.
+60:[$CCFFB1]Szpieg z Kartarii[$FFFFFF]: Niestety nikt nie wie gdzie. Dobrze siê ukrywa.
+61:[$AED0FF]Czech[$FFFFFF]: Nic dziwnego. Jest stra¿nikiem wszelkich tajemnic, musi siê ukrywaæ.
+62:Malcolm: Zastanawia mnie, dlaczego on ma ksiegê, a nie w³adca Valtarii. Przecie¿ go odziedzicza³ król stolicy.
+63:[$AED0FF]Czech[$FFFFFF]: NajwyraŸniej coœ siê zmieni³o.
+64:[$00EDB1]Attylia[$FFFFFF]: Tylko co?
+65:Malcolm: Dobrze ¿e goœæ z Hanrain, nie ma ¿adnych wieœci.
+66:[$FFB1B9]Szpieg z Hanrain[$FFFFFF]: I tu muszê zaprzeczyæ. Cztery dni temu, by³ tam Teth i jego oddzia³y gigantów.
+67:[$00EDB1]Attylia[$FFFFFF]: Jak to? I my nic nie wiemy?
+68:[$FFB1B9]Szpieg z Hanrain[$FFFFFF]: Przybyli nagle, z wody. Czegoœ szukali na Hanrain. Teth kaza³ gigantom przeszukaæ ca³y teren. Gdy nie znalaz³ tego czego chcia³, wys³a³ giganty na Valtariê.
+69:[$AED0FF]Czech[$FFFFFF]: St¹d taka iloœæ.
+70:Malcolm: Co masz na myœli?
+71:[$AED0FF]Czech[$FFFFFF]: Nie zdziwi³o was nigdy, ¿e czasami giganty i oddzia³y golemów, raz pojawia³y siê w wiêkszych iloœciach, a raz w bardzo ma³ych.
+72:[$00EDB1]Attylia[$FFFFFF]: Mo¿ecie odejœæ. Zwróci³am na to uwagê, ale jakoœ nie specjalnie siê tym przejê³am.
+73:[$AED0FF]Czech[$FFFFFF]: Mo¿e i nies³usznie. Im dalej znajduje siê Teth z rêkawic¹...
+74:Malcolm: Tym mniej kontroluje.
+75:[$AED0FF]Czech[$FFFFFF]: W³aœnie. Rêkawica ma dzia³anie ograniczone zasiêgiem.
+76:[$FFFB1C]Alan[$FFFFFF]: Wybaczcie i¿ wam przerwê, ale mia³em siê wstawiæ na rozkaz królowej Artidram.
+77:[$00EDB1]Attylia[$FFFFFF]: Jeszcze nie królowa. Koronacja jest za parê miesiêcy. Jesteœ tu, poniewa¿ zast¹pisz mnie w Valtarii, dopóki nie wrócê.
+78:[$FFFB1C]Alan[$FFFFFF]: A dok¹d siê wybierasz, jeœli mo¿na wiedzieæ?
+79:[$00EDB1]Attylia[$FFFFFF]: Ja i Malcolm wyruszamy na Kartariê, w poszukiwaniu stra¿nika ksiêgi Truth'a.
+80:[$FFFB1C]Alan[$FFFFFF]: A Czech?
+81:[$00EDB1]Attylia[$FFFFFF]: Wyrusza do Hanrain, w celu naprawienia bransolety.
+82:[$FFFB1C]Alan[$FFFFFF]: Dobrze wiêc, nie mogê siê k³óciæ z przysz³¹ królow¹ Artidram.
+
+
+83:[$00EDB1]Attylia[$FFFFFF]: Musimy jak najszybciej ukoñczyæ mury. 
+84:Malcolm: Spokojna twoja g³owa kochana. Puki mamy balisty nic nam nie grozi.
+85:[$00EDB1]Attylia[$FFFFFF]: A co jeœli Teth znalaz³ Dyrona?
+86:Malcolm: Lepiej o tym nie myœlmy.

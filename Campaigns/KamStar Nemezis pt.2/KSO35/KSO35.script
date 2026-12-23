@@ -1,0 +1,387 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+
+var MachineStats, MachineStats2  : TKMUnitStats;
+	ForceGroupsCount : Integer;
+	ForceGroups : array of record
+		G, X, Y : Integer;
+	end;
+	
+	
+procedure AddGroup(aG, aX, aY : integer);
+begin
+	If ForceGroupsCount >= length(ForceGroups) then 
+		SetLength(ForceGroups, ForceGroupsCount + 30);
+	ForceGroups[ForceGroupsCount].G := aG;
+	ForceGroups[ForceGroupsCount].X := aX;
+	ForceGroups[ForceGroupsCount].Y := aY;
+	Inc(ForceGroupsCount);
+end;
+
+procedure GiveArmy;
+var I, G : Integer;
+	DP : TKMDefencePositionInfo;
+begin
+	//harion's horses
+	for I := 0 to S.StatAIDefencePositionsCount(6) - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(6, I);
+		
+		G := A.GiveGroup(6, 21, DP.X, DP.Y + 30, 0, 9, 3);
+		A.GroupOrderWalk(G, DP.X, DP.Y, 0);
+		AddGroup(G, DP.X, DP.Y);
+	end;
+	
+	//Destylion's barbarians
+	for I := 0 to S.StatAIDefencePositionsCount(8) - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(8, I);
+		
+		G := A.GiveGroup(8, 23, DP.X, DP.Y + 30, 0, 21, 7);
+		A.GroupOrderWalk(G, DP.X, DP.Y, 0);
+		AddGroup(G, DP.X, DP.Y);
+	end;
+	//Merin's chempions and machines
+	for I := 0 to S.StatAIDefencePositionsCount(9) - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(9, I);
+		
+		If DP.GroupType = gtMachines then 
+		begin
+			G := A.GiveGroup(9, 73, DP.X, DP.Y + 30, 0, 9, 3);
+			GroupSetStats(G, MachineStats);
+		end else			
+			G := A.GiveGroup(9, 79, DP.X, DP.Y + 30, 0, 15, 5);
+			
+		A.GroupOrderWalk(G, DP.X, DP.Y, 0);
+		AddGroup(G, DP.X, DP.Y);
+	end;
+	
+	//Teryton's bowmen and machines
+	for I := 0 to S.StatAIDefencePositionsCount(10) - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(10, I);
+		
+		If DP.GroupType = gtMachinesMelee then 
+		begin
+			If S.KaMRandom < 0.5 then
+				G := A.GiveGroup(10, 55, DP.X, DP.Y + 30, 0, 9, 3)
+			else
+				G := A.GiveGroup(10, 38, DP.X, DP.Y + 30, 0, 9, 3);
+				
+			GroupSetStats(G, MachineStats);
+		end else			
+			G := A.GiveGroup(10, 83, DP.X, DP.Y + 30, 0, 9, 3);
+			
+		A.GroupOrderWalk(G, DP.X, DP.Y, 0);
+		AddGroup(G, DP.X, DP.Y);
+	end;
+	
+	//Itis' army
+	for I := 0 to S.StatAIDefencePositionsCount(11) - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(11, I);
+		
+		If DP.GroupType = gtMelee then 
+		begin
+			If S.KaMRandom < 0.5 then
+				G := A.GiveGroup(11, 16, DP.X, DP.Y + 30, 0, 12, 4)
+			else
+				G := A.GiveGroup(11, 41, DP.X, DP.Y + 30, 0, 12, 4);
+		end else			
+			G := A.GiveGroup(11, 20, DP.X, DP.Y + 30, 0, 12, 4);
+			
+		A.GroupOrderWalk(G, DP.X, DP.Y, 0);
+		AddGroup(G, DP.X, DP.Y);
+	end;
+	
+	//Alan's army
+	for I := 0 to S.StatAIDefencePositionsCount(12) - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(12, I);
+		
+		If DP.GroupType = gtRanged then 
+			G := A.GiveGroup(12, 18, DP.X, DP.Y + 30, 0, 9, 3)
+		else			
+		If S.KaMRandom < 0.5 then
+			G := A.GiveGroup(12, 84, DP.X, DP.Y + 30, 0, 12, 4)
+		else
+		G := A.GiveGroup(12, 50, DP.X, DP.Y + 30, 0, 15, 5);
+			
+		A.GroupOrderWalk(G, DP.X, DP.Y, 0);
+		AddGroup(G, DP.X, DP.Y);
+	end;
+	
+	//Eryt's army
+	for I := 0 to S.StatAIDefencePositionsCount(13) - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(13, I);
+		
+		If DP.GroupType = gtMachines then 
+		begin
+			If S.KaMRandom < 0.5 then
+				G := A.GiveGroup(13, 28, DP.X, DP.Y + 30, 0, 8, 4)
+			else
+				G := A.GiveGroup(13, 29, DP.X, DP.Y + 30, 0, 8, 4);
+				
+			GroupSetStats(G, MachineStats);
+		end else			
+			
+		A.GroupOrderWalk(G, DP.X, DP.Y, 0);
+		AddGroup(G, DP.X, DP.Y);
+	end;
+	//Drein's army
+	for I := 0 to S.StatAIDefencePositionsCount(14) - 1 do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(14, I);
+		
+		If DP.GroupType = gtMelee then 
+		begin
+			If S.KaMRandom < 0.5 then
+				G := A.GiveGroup(14, 15, DP.X, DP.Y + 30, 0, 8, 4)
+			else
+				G := A.GiveGroup(14, 78, DP.X, DP.Y + 30, 0, 8, 4);
+		end else			
+			
+		A.GroupOrderWalk(G, DP.X, DP.Y, 0);
+		AddGroup(G, DP.X, DP.Y);
+	end;
+	
+	for I := 6 to 14 do 
+		A.AIDefencePositionRemoveAll(I);
+end;
+
+
+procedure CheckGroups;
+var I : integer;
+begin
+	for I := 0 to ForceGroupsCount - 1 do 
+		A.GroupOrderWalk(ForceGroups[I].G, ForceGroups[I].X, ForceGroups[I].Y, 0);
+end;
+
+procedure OnTick;
+var I : Integer;
+begin
+	GT := S.GameTime;	
+	
+	If GT = Dialog_IndexAtTime(2) + 20 then 
+		Hero_WalkTo('Attylia', 127, 81, 0);
+		
+	If GT = Dialog_IndexAtTime(2) + 30 then 
+	begin
+		A.CinematicPanTo(PLAYER, 127, 88, 0);
+		A.CinematicPanTo(PLAYER, 127, 81, 60);
+	end;
+	If GT = Dialog_IndexAtTime(5) + 10 then 
+	begin
+		Hero_WalkTo('Attylia', 127, 90, 0);
+		A.CinematicPanTo(PLAYER, 127, 90, 50);
+	end;
+	
+	If GT = Dialog_IndexAtTime(6) + 5 then 
+		A.CinematicPanTo(PLAYER, 127, 71, 0);
+	If GT = Dialog_IndexAtTime(7) then 
+		A.CinematicPanTo(PLAYER, 127, 90, 0);
+		
+	If GT = Dialog_IndexAtTime(8) - 5 then 
+		Animation_AddRotation(Hero_IDByName('Malcolm'), 2, 2, adForward);
+		
+	If GT = Dialog_IndexAtTime(9) then 
+		Animation_AddRotation(Hero_IDByName('Harion'), 6, 1, adBackward);
+	If GT = Dialog_IndexAtTime(10) then 
+		Animation_AddRotation(Hero_IDByName('Harion'), 0, 2, adForward);
+	If GT = Dialog_IndexAtTime(10) + 3 then 
+		Animation_AddRotation(Hero_IDByName('Malcolm'), 0, 2, adBackward);
+		
+	If GT = Dialog_IndexAtTime(11) - 15 then 
+		A.PlayWAV(PLAYER, 'Rog', 1);
+	If GT = Dialog_IndexAtTime(11) then 
+		Animation_AddRotation(Hero_IDByName('Harion'), 4, 2, adBackward);
+		
+	If GT = Dialog_IndexAtTime(11) + 5 then 
+	begin
+		Animation_AddRotation(Hero_IDByName('Malcolm'), 4, 2, adForward);
+		Animation_AddRotation(Hero_IDByName('Dyron'), 4, 2, adForward);
+	end;
+	
+	If GT = Dialog_IndexAtTime(11) + 7 then 
+	begin
+		Animation_AddRotation(Hero_IDByName('Attylia'), 4, 2, adForward);
+		Animation_AddRotation(Hero_IDByName('Tank'), 4, 2, adBackward);
+	end;
+	
+	If GT = Dialog_IndexAtTime(11) - 15 then 
+	begin
+		
+		Hero_Add(SpawnPlayerHero(11, 16, 132, 117, 0, 0), -1, 'Itis', true);
+		Hero_WalkTo('Itis', 131, 90, 4);
+		
+		Hero_Add(SpawnPlayerHero(9, 79, 130, 120, 0, 0), -1, 'Merin', true);
+		Hero_SetStats('Merin', 40, 220, 100, 42, 24, 9, 20, 50);
+		Hero_WalkTo('Merin', 132, 90, 4);
+		
+		Hero_Add(SpawnPlayerHero(10, 26, 126, 124, 0, 0), -1, 'Teryton', true);
+		Hero_WalkTo('Teryton', 124, 90, 4);
+		
+		Dialog_ReplaceUnit(1, Hero_IDByName('Itis'));
+		Dialog_ReplaceUnit(2, Hero_IDByName('Teryton'));
+	end;
+	
+	If GT = Dialog_IndexAtTime(11) + 5 then 
+	begin
+		Hero_Add(SpawnPlayerHero(13, 17, 132, 137, 0, 0), -1, 'Eryt', true);
+		Hero_WalkTo('Eryt', 125, 90, 4);	
+	end;
+	
+	If GT = Dialog_IndexAtTime(11) + 80 then 
+	begin
+		Hero_Add(SpawnPlayerHero(14, 78, 173, 108, 0, 0), -1, 'Drein', true);
+		Hero_WalkTo('Drein', 133, 90, 4);	
+		
+		Hero_Add(SpawnPlayerHero(8, 23, 132, 116, 0, 0), -1, 'Destylion', true);
+		Hero_WalkTo('Destylion', 134, 90, 4);	
+		
+		Hero_Add(SpawnPlayerHero(12, 16, 165, 102, 0, 0), -1, 'Alan', true);
+		Hero_WalkTo('Alan', 135, 90, 4);	
+		Hero_Add(SpawnPlayerHero(12, 16, 166, 101, 0, 0), -1, 'Etera', true);
+		Hero_WalkTo('Etera', 136, 90, 4);	
+		Hero_SetAllInvulnerable;
+		//Hero_SetAllInstantKill		
+	end;
+	
+	If GT = Dialog_IndexAtTime(11) + 240 then 
+		GiveArmy;
+		
+	If (GT mod 20 = 0) and (GT <= Dialog_IndexAtTime(17) + 10) then 
+		CheckGroups;
+		
+		
+	If GT = Dialog_IndexAtTime(15) then 
+	begin
+		A.CinematicPanTo(PLAYER, 105, 108, 0);
+		A.CinematicPanTo(PLAYER, 160, 108, 80);
+	end;
+	
+	If GT = Dialog_IndexAtTime(15) + 80 then 
+		A.CinematicPanTo(PLAYER, 128, 90, 0);
+		
+	If GT = Dialog_IndexAtTime(15) + 90 then 
+	begin
+		Animation_AddRotation(Hero_IDByName('Teryton'), 0, 4, adBackward);
+		Animation_AddRotation(Hero_IDByName('Eryt'), 0, 2, adForward);
+		Animation_AddRotation(Hero_IDByName('Malcolm'), 0, 2, adBackward);
+		Animation_AddRotation(Hero_IDByName('Attylia'), 0, 3, adForward);
+		Animation_AddRotation(Hero_IDByName('Dyron'), 0, 2, adForward);
+		Animation_AddRotation(Hero_IDByName('Tank'), 0, 2, adForward);
+		Animation_AddRotation(Hero_IDByName('Harion'), 0, 4, adBackward);
+		Animation_AddRotation(Hero_IDByName('Itis'), 0, 2, adBackward);
+		Animation_AddRotation(Hero_IDByName('Merin'), 0, 4, adBackward);
+		Animation_AddRotation(Hero_IDByName('Drein'), 0, 3, adBackward);
+		Animation_AddRotation(Hero_IDByName('Destylion'), 0, 2, adForward);
+		Animation_AddRotation(Hero_IDByName('Alan'), 0, 2, adForward);
+		Animation_AddRotation(Hero_IDByName('Etera'), 0, 3, adBackward);		
+	end;
+	If GT = Dialog_IndexAtTime(15) + 100 then 
+	begin
+		Hero_WalkTo('Dyron', 128, 86, 0);
+		A.CinematicPanTo(PLAYER, 128, 86, 40);
+	end;
+		
+	If GT = Dialog_IndexAtTime(19) then 
+		Hero_SetForcedPosition('Karion', 127, 49, 4);
+	If GT = Dialog_IndexAtTime(18) then 
+	begin
+		for I := 1 to 14 do 
+			A.AIAttackAdd(I, true, 0, 1, 0, 0, 0, 0, true, attClosestUnit, U.KMPoint(0, 0));		
+	end;
+			
+	If GT = Dialog_IndexAtTime(18) + 5 then 
+		A.CinematicPanTo(PLAYER, 128, 65, 120);
+end;
+
+
+procedure OnMissionStart;
+begin		
+	//Hero_AddFromLoc(105, 73, 16, 'Dyron', false);
+	//Hero_SetStats('Dyron', 40, 220, 100, 42, 28, 9, 20, 250);	
+	Hero_AddFromLoc(126, 90, 3, 'Malcolm', true);
+	Hero_SetStats('Malcolm', 10, 220, 100, 12, 24, 10, 12, 50);	
+	Hero_AddFromLoc(127, 90, 14, 'Attylia', true);
+	Hero_SetStats('Attylia', 5, 370, 80, 4, 24, 9, 5, 1);
+	
+	Hero_AddFromLoc(129, 90, 27, 'Tank', true);
+	Hero_SetStats('Tank', 4, 60, 5, 4, 24, 8, 2, 0);
+	
+	Hero_AddFromLoc(128, 90, 16, 'Dyron', true);
+	Hero_SetStats('Dyron', 40, 220, 100, 42, 24, 9, 20, 250);	
+	SetUpDyronID(Hero_IDByName('Dyron'));	
+	Dyron.Damage := 4;
+	Hero_AddFromLoc(146, 116, -1, 'Harion', true);
+	
+	Hero_AddFromLoc(127, 71, 16, 'Karion', true);
+	
+	Hero_SetAllInvulnerable;
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;
+	Dialog_SetStartTime(1);
+	Dialog_Loc(127, 71);
+	Dialog_Add(50, 52, Hero_IDByName('Karion') );
+	Dialog_Add(51, 28, Hero_IDByName('Karion') );
+	Dialog_Add(52, 20, Hero_IDByName('Karion') );
+	Dialog_Add(53, 43, Hero_IDByName('Karion') );
+	Dialog_Add(54, 46, Hero_IDByName('Karion') );
+	Dialog_Add(55, 52, Hero_IDByName('Attylia') );
+	Dialog_Add(56, 48, Hero_IDByName('Karion') );
+	Dialog_Add(57, 20, Hero_IDByName('Harion') );
+	Dialog_Add(58, 40, Hero_IDByName('Malcolm') );
+	Dialog_Add(59, 33, Hero_IDByName('Harion') );
+	Dialog_AddEmpty(20);
+	Dialog_Add(60, 20, Hero_IDByName('Harion') );
+	Dialog_AddEmpty(400);
+	Dialog_Add(61, 22, 1 );
+	Dialog_Add(62, 23, 2 );
+	Dialog_AddEmpty(120);
+	Dialog_Add(63, 40, Hero_IDByName('Dyron') );
+	Dialog_Add(64, 20, Hero_IDByName('Dyron') );
+	Dialog_AddEmpty(20);
+	Dialog_Add(65, 32, Hero_IDByName('Karion') );
+	Dialog_AddEmpty(500);
+	Dialog_SetVictoryAfter;
+
+
+	
+	MachineStats.Attack := 500;
+	MachineStats.AttackHorse := 200;
+	MachineStats.Defence := 5;
+	MachineStats.HP := 10;
+	MachineStats.MaxHP := 10;
+	MachineStats.Speed := 24;
+	MachineStats.Sight := 9;
+	MachineStats.Condition := 27000;
+	MachineStats.DamageHouse := 50;
+	MachineStats.DamageUnits := 10;
+	MachineStats.Ammo := 200000;
+	
+	
+	gTank := Hero_IDByName('Tank');
+	gAttilia := Hero_IDByName('Attylia');
+	gArrowPenetrationChance := 50;
+	gTankTransformationTime := -1800;
+	
+end;

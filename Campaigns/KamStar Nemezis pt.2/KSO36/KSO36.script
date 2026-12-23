@@ -1,0 +1,102 @@
+const	
+	PLAYER = 9;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+procedure OnUnitHit(aUnit ,aAttacker : Integer);
+begin
+	A.UnitKill(Hero_IDByName('Karion'), false);
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	If GT = Dialog_IndexAtTime(6) then 
+		Hero_WalkTo('Teryton', 22, 12, 0);
+	If GT = Dialog_IndexAtTime(8) then 
+		A.PlayerAllianceChange(5, 0, false, false);
+	If GT = Dialog_IndexAtTime(12) then 
+		Hero_WalkTo('Malcolm', 24, 7, 5);
+	If GT = Dialog_IndexAtTime(16) then 
+		Hero_WalkTo('Attylia', 24, 9, 0);
+	If GT = Dialog_IndexAtTime(22) then 
+		Hero_WalkTo('Tristian', 22, 9, 2);
+	If GT = Dialog_IndexAtTime(22) + 30 then 
+		Animation_AddRotation(Hero_IDByName('Attylia'), 6, 2, adBackward);
+	If GT = Dialog_IndexAtTime(22) + 60 then 
+		Hero_WalkTo('Merin', 24, 11, 7);
+		
+	If GT = Dialog_IndexAtTime(24) then 
+		Hero_WalkTo('Teryton', 19, 14, 2);
+	If GT = Dialog_IndexAtTime(24) + 10 then 
+		Hero_WalkTo('Dyron', 21, 14, 6);
+		
+end;
+
+procedure OnMissionStart;
+begin		
+	Hero_AddFromLoc(19, 9, -1, 'Harion', true);
+	Hero_AddFromLoc(22, 5, -1, 'Karion', true);
+	Hero_AddFromLoc(24, 10, -1, 'Attylia', true);
+	Hero_AddFromLoc(25, 9, -1, 'Malcolm', true);
+	Hero_AddFromLoc(23, 12, -1, 'Dyron', true);
+	Hero_AddFromLoc(26, 13, -1, 'Drein', true);
+	Hero_AddFromLoc(20, 12, -1, 'Teryton', true);
+	Hero_AddFromLoc(19, 11, -1, 'Tristian', true);
+	Hero_AddFromLoc(27, 10, -1, 'Merin', true);
+	
+	A.UnitSetInstantKill(S.UnitAt(22, 11), true);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(22, 5);
+	Dialog_Add(50, 43, Hero_IDByName('Karion') );
+	Dialog_Add(51, 21, Hero_IDByName('Malcolm') );
+	Dialog_Add(52, 46, Hero_IDByName('Karion') );
+	Dialog_Add(53, 20, Hero_IDByName('Karion') );
+	Dialog_Add(54, 66, Hero_IDByName('Attylia') );
+	Dialog_Add(55, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(56, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(57, 28, Hero_IDByName('Dyron') );
+	Dialog_Add(58, 28, Hero_IDByName('Teryton') );
+	Dialog_Add(59, 20, Hero_IDByName('Karion') );
+	Dialog_Add(60, 20, Hero_IDByName('Merin') );
+	Dialog_Add(61, 20, Hero_IDByName('Harion') );
+	Dialog_Add(62, 26, Hero_IDByName('Malcolm') );
+	Dialog_Add(63, 20, Hero_IDByName('Harion') );
+	Dialog_Add(64, 39, Hero_IDByName('Malcolm') );
+	Dialog_Add(65, 34, Hero_IDByName('Malcolm') );
+	Dialog_Add(66, 21, Hero_IDByName('Attylia') );
+	Dialog_Add(67, 29, Hero_IDByName('Malcolm') );
+	Dialog_Add(68, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(69, 25, Hero_IDByName('Dyron') );
+	Dialog_Add(70, 36, Hero_IDByName('Malcolm') );
+	Dialog_Add(71, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(72, 77, Hero_IDByName('Tristian') );
+	Dialog_Add(73, 33, Hero_IDByName('Merin') );
+	Dialog_Add(74, 44, Hero_IDByName('Teryton') );
+	Dialog_Add(75, 50, Hero_IDByName('Dyron') );
+	Dialog_Add(76, 37, Hero_IDByName('Teryton') );
+	Dialog_Add(77, 60, Hero_IDByName('Dyron') );
+	Dialog_Add(78, 81, Hero_IDByName('Teryton') );
+	Dialog_Add(79, 32, Hero_IDByName('Teryton') );
+	Dialog_Add(80, 35, Hero_IDByName('Teryton') );
+	Dialog_Add(81, 20, Hero_IDByName('Dyron') );
+
+
+	Dialog_SetVictoryAfter;
+end;

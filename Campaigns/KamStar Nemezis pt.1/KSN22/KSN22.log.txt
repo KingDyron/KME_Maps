@@ -1,0 +1,60 @@
+2026.12.10 18:19:14.565   Script compile hints: 
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'GTROOP1' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+[Hint] Variable 'GTROOP2' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+2026.12.10 18:19:14.632   Invalid parameter(s) passed to Actions.FogCoverAll: 11
+2026.12.10 18:19:14.636   Invalid parameter(s) passed to Actions.PlayerShareFogCompliment: 8, 11, 0
+2026.12.10 18:20:31.857   Script compile hints: 
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'GTROOP1' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+[Hint] Variable 'GTROOP2' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+2026.12.10 18:20:31.922   Invalid parameter(s) passed to Actions.FogCoverAll: 11
+2026.12.10 18:20:31.926   Invalid parameter(s) passed to Actions.PlayerShareFogCompliment: 8, 11, 0
+2026.12.13 21:00:34.342   Script compile hints: 
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'GTROOP1' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+[Hint] Variable 'GTROOP2' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+2026.12.13 21:00:34.409   Invalid parameter(s) passed to Actions.FogCoverAll: 11
+2026.12.13 21:00:34.413   Invalid parameter(s) passed to Actions.PlayerShareFogCompliment: 8, 11, 0
+2026.12.13 21:00:44.464   Script compile hints: 
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'GTROOP1' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+[Hint] Variable 'GTROOP2' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+2026.12.13 21:00:44.537   Invalid parameter(s) passed to Actions.FogCoverAll: 11
+2026.12.13 21:00:44.541   Invalid parameter(s) passed to Actions.PlayerShareFogCompliment: 8, 11, 0
+2026.12.13 21:00:53.073   Script compile hints: 
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'GTROOP1' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+[Hint] Variable 'GTROOP2' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+2026.12.13 21:00:53.143   Invalid parameter(s) passed to Actions.FogCoverAll: 11
+2026.12.13 21:00:53.148   Invalid parameter(s) passed to Actions.PlayerShareFogCompliment: 8, 11, 0
+2026.12.17 17:49:46.061   Script compile hints: 
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'GTROOP1' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+[Hint] Variable 'GTROOP2' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+2026.12.17 17:49:46.128   Invalid parameter(s) passed to Actions.FogCoverAll: 11
+2026.12.17 17:49:46.132   Invalid parameter(s) passed to Actions.PlayerShareFogCompliment: 8, 11, 0
+2026.12.17 17:50:00.971   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 58, 69, 150
+2026.12.17 17:50:04.111   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 58, 79, 50
+2026.12.17 17:50:04.872   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 58, 56, 200
+2026.12.17 17:50:23.651   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 58, 26, 200
+2026.12.17 17:50:33.112   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 153, 25, 0
+2026.12.17 17:50:56.351   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 153, 25, 0
+2026.12.17 17:51:14.811   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 153, 25, 0
+2026.12.17 19:17:33.716   Script compile hints: 
+[Hint] Variable 'AX' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'AY' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [58:5]
+[Hint] Variable 'GTROOP1' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+[Hint] Variable 'GTROOP2' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN22\KSN22.script' at [19:2]
+2026.12.17 19:17:33.783   Invalid parameter(s) passed to Actions.FogCoverAll: 11
+2026.12.17 19:17:33.788   Invalid parameter(s) passed to Actions.PlayerShareFogCompliment: 8, 11, 0
+2026.12.17 19:18:02.061   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 58, 79, 50
+2026.12.17 19:18:07.061   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 58, 56, 200
+2026.12.17 19:18:54.961   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 58, 26, 200
+2026.12.17 19:19:28.760   Invalid parameter(s) passed to Actions.CinematicPanTo: 8, 153, 25, 0

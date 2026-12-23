@@ -84,14 +84,14 @@ begin
 			begin
 				gMalcolmSpawned := S.GameTime + 10;
 				Hero_AddGroup(A.GiveGroup(PLAYER, 16, 49, 140, 1, 1, 1), 3, 'Malcolm', false);
-				Hero_AddGroup(A.GiveGroup(PLAYER, 17, 48, 139, 1, 1, 1), 0, 'Eryt', false);
+				Hero_AddGroup(A.GiveGroup(PLAYER, 17, 48, 139, 1, 1, 1), 4, 'Eryt', false);
 				A.GiveGroup(PLAYER, 0, 51, 142, 0, 3, 1);
 				A.GiveGroup(PLAYER, 9, 51, 142, 0, 2, 1);
 				A.GiveGroup(PLAYER, 75, 51, 142, 0, 1, 1);
 				gEryt := Hero_IDByName('Eryt');
 				gMalcolm := Hero_IDByName('Malcolm');
-				A.ShowMsg(PLAYER, '<$5><$3>');
-				A.ShowMsg(PLAYER, '<$5><$4>');
+				A.ShowMsg(PLAYER, '<$5>|<$3>');
+				A.ShowMsg(PLAYER, '<$5>|<$4>');
 				
 				Hero_SetStats('Malcolm', 5, 80, 30, 5, 28, 7, 2, 30);
 				Hero_SetStats('Eryt', 3, 100, 0, 3, 24, 9, 2, 1);

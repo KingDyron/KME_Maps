@@ -1,0 +1,63 @@
+2026.12.07 20:23:40.005   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.07 20:23:40.126   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.07 20:32:20.444   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.07 20:32:20.572   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.07 21:03:30.978   Script compile errors: 
+[Error] Unknown identifier 'CINEMATICEASEINOUT' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [168:4]
+2026.12.07 21:03:43.957   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.07 21:03:44.070   Invalid parameter(s) passed to Actions.CinematicSetEaseInOut: 0, 1
+2026.12.07 21:03:44.104   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.07 21:04:02.151   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.07 21:04:02.294   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.07 21:05:19.275   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.07 21:05:19.425   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.07 21:06:03.635   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.07 21:06:03.783   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.07 21:18:25.455   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.07 21:18:25.576   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.08 07:06:24.835   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.08 07:06:24.966   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.08 16:49:18.160   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.08 16:49:18.302   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.08 18:53:41.447   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.08 18:53:41.567   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.09 21:07:13.137   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.09 21:07:13.256   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.09 21:08:12.212   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.09 21:08:12.341   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.09 21:11:35.786   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.09 21:11:35.911   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.12 08:41:38.875   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.12 08:41:38.999   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.12 08:43:00.041   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.12 08:43:00.163   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.16 20:05:13.611   Script compile hints: 
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.16 20:05:13.736   Invalid parameter(s) passed to Actions.CinematicPanTo: 0, 106, 103, 20
+2026.12.16 20:05:47.055   Script compile hints: 
+[Hint] Variable 'P' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [139:5]
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.16 20:06:27.650   Script compile hints: 
+[Hint] Variable 'P' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [139:5]
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.16 20:07:06.026   Script compile hints: 
+[Hint] Variable 'P' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [139:5]
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]
+2026.12.16 20:08:30.310   Script compile hints: 
+[Hint] Variable 'P' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [139:5]
+[Hint] Variable 'GSOLDIER' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO42\KSO42.script' at [20:5]

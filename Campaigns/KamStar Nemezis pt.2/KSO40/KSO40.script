@@ -1,0 +1,122 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+var 
+	TerFire : Integer;
+	FireSpawner : array of record
+		X, Y : Integer;
+		StartTime : Integer;
+		Pace : Integer;
+	end;
+
+
+procedure CheckFire;
+var I : Integer;
+begin
+	for I := 0 to high(FireSpawner) do 
+		If GT >= FireSpawner[I].StartTime then 
+			If GT mod FireSpawner[I].Pace = 0 then 
+				A.ParticleAddFire(FireSpawner[I].X + S.KaMRandom / 2 - 0.25, FireSpawner[I].Y);
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	CheckFire;	
+	
+	If GT = Dialog_IndexAtTime(9) + 5 then
+	begin
+		CoverAll;
+		RevealRect(45, 18, 115, 64);
+		A.CinematicPanTo(PLAYER, 79, 37, 0);
+		Hero_WalkTo('Dyron2', 83, 38, 3);
+		Hero_WalkTo('Recruit', 84, 39, 7);
+		Actions.PlayOGGFadeMusic(-1,'music',1);
+	end;
+	If GT = Dialog_IndexAtTime(8) + 3 then
+	begin
+		A.UnitKill(Hero_IDByName('Teryton'), false);
+		FireSpawner[TerFire].StartTime := 999999;
+	end;
+	If GT = Dialog_IndexAtTime(13) + 3 then
+		SpaceShip_DoPortalFlash(83, 38);
+	If GT = Dialog_IndexAtTime(13) + 5 then
+		A.UnitKill(Hero_IDByName('Dyron2'), true);
+		
+	If GT = Dialog_IndexAtTime(7) - 3 then
+		A.PlayOGG(PLAYER, 'fire', 1);
+	
+end;
+
+procedure OnMissionStart;
+var I, J : Integer;
+	DP : TKMDefencePositionInfo;
+begin		
+	Hero_AddFromLoc(49, 100, -1, 'Dyron1', true);
+	Hero_AddFromLoc(47, 100, -1, 'Teryton', true);
+	Hero_AddFromLoc(79, 30, -1, 'Dyron2', true);
+	Hero_AddFromLoc(89, 43, -1, 'Recruit', true);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(48, 95);
+	Dialog_SetVictoryAfter;
+	Dialog_Add(50, 36, Hero_IDByName('Dyron1') );
+	Dialog_Add(51, 41, Hero_IDByName('Teryton') );
+	Dialog_Add(52, 32, Hero_IDByName('Teryton') );
+	Dialog_Add(53, 23, Hero_IDByName('Dyron1') );
+	Dialog_Add(54, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(55, 86, Hero_IDByName('Dyron1') );
+	Dialog_Add(56, 24, Hero_IDByName('Teryton') );
+	Dialog_Add(57, 20, Hero_IDByName('Dyron1') );
+	Dialog_Add(58, 20, Hero_IDByName('Dyron1') );
+	Dialog_AddEmpty(40);
+	Dialog_Add(59, 20, Hero_IDByName('Dyron2') );
+	Dialog_Add(60, 47, Hero_IDByName('Recruit') );
+	Dialog_Add(61, 39, Hero_IDByName('Dyron2') );
+	Dialog_Add(62, 20, Hero_IDByName('Recruit') );
+
+	NoFog;
+	CoverAll;
+	RevealRect(33, 76, 62, 107);
+	
+	
+	SetLength(FireSpawner, S.StatAIDefencePositionsCount(0) + S.StatAIDefencePositionsCount(1));
+	
+	TerFire := 5;
+	J := 0;
+	for I := 0 to S.StatAIDefencePositionsCount(0) - 1 do
+	begin
+		DP := S.AIDefencePositionGetByIndex(0, I);
+		FireSpawner[J].X := DP.X;
+		FireSpawner[J].Y := DP.Y;
+		FireSpawner[J].StartTime := Dialog_IndexAtTime(7) + 20 - 8 + 36 - DP.X;
+		FireSpawner[J].Pace := 1 + S.KaMRandomI(4);
+		Inc(J);
+	end;
+	for I := 0 to S.StatAIDefencePositionsCount(1) - 1 do
+	begin
+		DP := S.AIDefencePositionGetByIndex(1, I);
+		FireSpawner[J].X := DP.X;
+		FireSpawner[J].Y := DP.Y;
+		FireSpawner[J].StartTime := Dialog_IndexAtTime(9);
+		FireSpawner[J].Pace := 1 + S.KaMRandomI(4);		
+		Inc(J);
+	end;
+	
+end;

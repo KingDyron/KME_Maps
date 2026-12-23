@@ -139,14 +139,7 @@ begin
 	
 	If GT mod 5 = 0 then 
 	begin
-		Pos := Hero_Pos('Dyron');
-		A.FogCoverAll(PLAYER);
-		If Pos.X > 0 then
-			If GT < DarknessTime then 
-				A.FogRevealCircle(PLAYER, Pos.X, Pos.Y, 3)
-			else
-				A.FogRevealCircle(PLAYER, Pos.X, Pos.Y, 6);
-		//A.FogRevealAll(0);		
+		Pos := Hero_Pos('Dyron');	
 		CheckTraps(Pos);
 	end;
 	If not GiantSpawned then 
@@ -205,9 +198,12 @@ procedure OnMissionStart;
 var I, J : Integer;
 begin	
 	Hero_AddFromLoc(67, 2, 12, 'Dyron', false);
-	Hero_SetStats('Dyron', 10, 130, 10, 5, 22, 3, 2, 3);	
+	Hero_SetStats('Dyron', 10, 130, 10, 5, 22, 8, 2, 3);	
 	Dyron := Hero_IDByName('Dyron');
 	ShowMsg(63);
+	
+	A.UnitSetLightRadius(Hero_IDByName('Dyron'), 8);
+	A.MapSetMinNightDarkness(0.04);
 	
 	OverlayDialogSetup;	
 	gPanelsRefreshRate := 5;//this must be here

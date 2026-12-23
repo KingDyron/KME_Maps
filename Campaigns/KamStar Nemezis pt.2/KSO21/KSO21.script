@@ -1,0 +1,86 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+procedure MoveAll;
+var Pos : TKMPoint;
+	I : Integer;
+begin
+	for I := 0 to high(gHero) do 
+	begin
+		Pos := S.unitPosition(gHero[I].UnitID);
+		A.GroupOrderWalk(gHero[I].GroupID, Pos.X, Pos.Y - 30, 0);
+	end;
+end;
+
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+
+	If GT = Dialog_IndexAtTime(24) then 
+		MoveAll;
+end;
+
+
+procedure OnMissionStart;
+begin		
+	Hero_AddFromLoc(21, 33, -1, 'Attylia', true);
+	Hero_AddFromLoc(19, 33, -1, 'Malcolm', true);
+	Hero_AddFromLoc(22, 34, -1, 'Dyron', true);
+	Hero_AddFromLoc(18, 34, -1, 'Czech', true);
+	Hero_AddFromLoc(23, 35, -1, 'Alan', true);
+	Hero_AddFromLoc(20, 32, -1, 'Harion', true);
+	Hero_AddFromLoc(17, 35, -1, 'Drein', true);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(20, 32);
+	Dialog_Add(50, 45, Hero_IDByName('Harion') );
+	Dialog_Add(51, 64, Hero_IDByName('Attylia') );
+	Dialog_Add(52, 69, Hero_IDByName('Harion') );
+	Dialog_Add(53, 38, Hero_IDByName('Dyron') );
+	Dialog_Add(54, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(55, 36, Hero_IDByName('Dyron') );
+	Dialog_Add(56, 24, Hero_IDByName('Harion') );
+	Dialog_Add(57, 57, Hero_IDByName('Harion') );
+	Dialog_Add(58, 85, Hero_IDByName('Harion') );
+	Dialog_Add(59, 105, Hero_IDByName('Harion') );
+	Dialog_Add(60, 22, Hero_IDByName('Malcolm') );
+	Dialog_Add(61, 59, Hero_IDByName('Czech') );
+	Dialog_Add(62, 22, Hero_IDByName('Harion') );
+	Dialog_Add(63, 104, Hero_IDByName('Czech') );
+	Dialog_Add(64, 48, Hero_IDByName('Czech') );
+	Dialog_Add(65, 42, Hero_IDByName('Harion') );
+	Dialog_Add(66, 80, Hero_IDByName('Harion') );
+	Dialog_Add(67, 24, Hero_IDByName('Drein') );
+	Dialog_Add(68, 27, Hero_IDByName('Alan') );
+	Dialog_Add(69, 48, Hero_IDByName('Harion') );
+	Dialog_Add(70, 55, Hero_IDByName('Harion') );
+	Dialog_Add(71, 53, Hero_IDByName('Malcolm') );
+	Dialog_Add(72, 37, Hero_IDByName('Harion') );
+	Dialog_Add(73, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(74, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(75, 20, Hero_IDByName('Czech') );
+	Dialog_Add(76, 20, Hero_IDByName('Drein') );
+	Dialog_Add(77, 20, Hero_IDByName('Alan') );
+	Dialog_Add(78, 30, Hero_IDByName('Attylia') );
+	Dialog_Add(79, 20, Hero_IDByName('Harion') );
+	Dialog_Add(80, 20, Hero_IDByName('Dyron') );
+
+	Dialog_SetVictoryAfter;
+end;

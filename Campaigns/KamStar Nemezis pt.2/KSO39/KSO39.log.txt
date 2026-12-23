@@ -1,0 +1,6 @@
+2026.12.12 08:36:34.154   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO39\KSO39.script' at [146:5]
+[Hint] Variable 'DP' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO39\KSO39.script' at [147:2]
+2026.12.16 20:03:43.953   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO39\KSO39.script' at [146:5]
+[Hint] Variable 'DP' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.2\KSO39\KSO39.script' at [147:2]

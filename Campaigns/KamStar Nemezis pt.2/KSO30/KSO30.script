@@ -1,0 +1,48 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+end;
+
+procedure OnMissionStart;
+var gDyron, gPirat1, gPirat2 : Integer;
+
+begin		
+	gPirat1 := S.UnitAt(19, 37);
+	gPirat2 := S.UnitAt(23, 39);
+	gDyron := S.UnitAt(19, 34);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(19, 34);
+	Dialog_Add(50, 20, gPirat1 );
+	Dialog_Add(51, 20, gDyron );
+	Dialog_Add(52, 41, gPirat1 );
+	Dialog_Add(53, 29, gPirat1 );
+	Dialog_Add(54, 38, gDyron );
+	Dialog_Add(55, 67, gPirat1 );
+	Dialog_Add(56, 49, gPirat1 );
+	Dialog_Add(57, 60, gDyron );
+	Dialog_Add(58, 25, gPirat2 );
+	Dialog_Add(59, 42, gPirat1 );
+	Dialog_Add(60, 44, gDyron );
+	Dialog_SetVictoryAfter;
+end;

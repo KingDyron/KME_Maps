@@ -1,0 +1,220 @@
+const	
+	PLAYER = 1;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{.$I KD_Animation.script}
+{.$DEFINE ATTILIA}
+{.$DEFINE DYRON}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+type TKDGroupToSpawn = record
+		aType, Count, Columns : Integer;
+	end;
+	
+var Spawners : array of record
+		X, Y, Dir : Integer;
+		Pace, Last : Integer;
+	end;
+	
+var LastSpawned, GroupsToSpawnCount : Integer;
+	GroupsToSpawn : array of TKDGroupToSpawn;
+var RangedStats, MeleeStats, AntiHorseStats, WarriorStats  : TKMUnitStats;
+
+
+procedure AddGroupToSpawn(aType, aCount, aMax : integer);
+var C, K : Integer;
+begin
+	C := aCount;
+	while C > 0 do 
+	begin
+		K := U.MinI(C, aMax);
+		C := C - K;
+		
+		If GroupsToSpawnCount >= length(GroupsToSpawn) then 
+			SetLength(GroupsToSpawn, GroupsToSpawnCount + 16);
+		
+		GroupsToSpawn[GroupsToSpawnCount].aType := aType;
+		GroupsToSpawn[GroupsToSpawnCount].Count := K;
+		GroupsToSpawn[GroupsToSpawnCount].Columns := Round(U.Power(K, 0.5)) + 1;
+		Inc(GroupsToSpawnCount);
+	end;
+end;
+
+procedure ShuffleGroups;
+var I, R : integer;
+	tmp : TKDGroupToSpawn;
+begin
+	for I := GroupsToSpawnCount - 1 downto 0 do
+	begin
+		R := S.KaMRandomI(I);
+		tmp := GroupsToSpawn[I];
+		GroupsToSpawn[I] := GroupsToSpawn[R];
+		GroupsToSpawn[R] := tmp;
+	end;
+		
+end;
+
+procedure SetUpSpawners;
+var I : Integer;
+	DP : TKMDefencePositionInfo;
+begin
+	SetLength(Spawners, S.StatAIDefencePositionsCount(0));
+	
+	for I := 0 to high(Spawners) do 
+	begin
+		DP := S.AIDefencePositionGetByIndex(0, I);
+		
+		Spawners[I].X := DP.X;
+		Spawners[I].Y := DP.Y;
+		Spawners[I].Dir := Byte(DP.Dir) - 1;
+		Spawners[I].Pace := S.KaMRandomI(10) * 10 + 1100;
+		Spawners[I].Last := Spawners[I].Pace;
+	end;
+
+
+	A.AIDefencePositionRemoveAll(0);
+end;
+
+procedure CheckArmy;
+var I, J : Integer;
+	G : integer;	
+begin
+	If LastSpawned >= GroupsToSpawnCount then 
+	begin
+		If S.StatArmyCount(0) <= 2 then 	
+			A.PlayerWin([PLAYER], true);
+		Exit;
+	end;
+	for I := 0 to high(Spawners) do 
+	with Spawners[I] do
+		If GT >= Last then 		
+		begin
+			G := A.GiveGroup(0, GroupsToSpawn[LastSpawned].aType, X, Y, Dir, GroupsToSpawn[LastSpawned].Count, GroupsToSpawn[LastSpawned].Columns);			
+			Inc(LastSpawned);
+			Last := GT + Pace;
+			If LastSpawned >= GroupsToSpawnCount then 
+				Exit;
+		end;
+end;
+
+procedure SetUpPlayerArmy;
+var I : Integer;
+	arr : array of Integer;
+begin
+	arr := S.PlayerGetAllGroups(1);
+	for I := 0 to high(arr) do 
+		Case S.GroupType(arr[I]) - 2 of
+			0: GroupSetStats(arr[I], MeleeStats);
+			1: GroupSetStats(arr[I], AntiHorseStats);
+			2: begin
+					GroupSetStats(arr[I], RangedStats);
+					A.GroupInfiniteAmmoSet(arr[I], true)
+				end;
+		end;
+end;
+
+
+procedure OnWarriorEquipped(aUnit, aGroup : Integer);
+begin
+	If S.UnitType(aUnit) = 26 then 
+	begin
+		A.UnitSetStats(aUnit, WarriorStats);
+		Exit;
+	end;
+	Case S.GroupType(aGroup) - 2 of
+		0: A.UnitSetStats(aUnit, MeleeStats);
+		1: A.UnitSetStats(aUnit, AntiHorseStats);
+		2: begin
+				A.UnitSetStats(aUnit, RangedStats);
+				A.GroupInfiniteAmmoSet(aUnit, true)
+			end;
+	end;
+
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+	If GT mod 10 = 0 then 
+		CheckArmy;
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gDialog.Player := PLAYER;
+	//OverlayDialogSetup;
+	
+	
+	LastSpawned := 0;
+	GroupsToSpawnCount := 0;
+	AddGroupToSpawn(39, 60, S.KaMRandomI(8) + 4);
+	AddGroupToSpawn(39, 50, S.KaMRandomI(12) + 4);
+	AddGroupToSpawn(39, 60, S.KaMRandomI(10) + 5);
+	AddGroupToSpawn(40, 10, 2);
+	
+	ShuffleGroups;
+	
+	SetUpSpawners;
+	SendMsg(50);
+	
+	RangedStats.Attack := 175;
+	RangedStats.AttackHorse := 40;
+	RangedStats.Defence := 7;
+	RangedStats.HP := 4;
+	RangedStats.MaxHP := 4;
+	RangedStats.Speed := 30;
+	RangedStats.Sight := 9;
+	RangedStats.Condition := 27000;
+	RangedStats.DamageHouse := 8;
+	RangedStats.DamageUnits := 2;
+	RangedStats.Ammo := 20000;
+
+	MeleeStats.Attack := 90;
+	MeleeStats.AttackHorse := 20;
+	MeleeStats.Defence := 9;
+	MeleeStats.HP := 8;
+	MeleeStats.MaxHP := 8;
+	MeleeStats.Speed := 28;
+	MeleeStats.Sight := 9;
+	MeleeStats.Condition := 27000;
+	MeleeStats.DamageHouse := 8;
+	MeleeStats.DamageUnits := 2;
+	MeleeStats.Ammo := 0;
+	
+	WarriorStats.Attack := 145;
+	WarriorStats.AttackHorse := 45;
+	WarriorStats.Defence := 10;
+	WarriorStats.HP := 8;
+	WarriorStats.MaxHP := 8;
+	WarriorStats.Speed := 24;
+	WarriorStats.Sight := 10;
+	WarriorStats.Condition := 27000;
+	WarriorStats.DamageHouse := 10;
+	WarriorStats.DamageUnits := 6;
+	WarriorStats.Ammo := 0;
+	
+	AntiHorseStats.Attack := 85;
+	AntiHorseStats.AttackHorse := 150;
+	AntiHorseStats.Defence := 8;
+	AntiHorseStats.HP := 7;
+	AntiHorseStats.MaxHP := 7;
+	AntiHorseStats.Speed := 24;
+	AntiHorseStats.Sight := 9;
+	AntiHorseStats.Condition := 27000;
+	AntiHorseStats.DamageHouse := 14;
+	AntiHorseStats.DamageUnits := 2;
+	AntiHorseStats.Ammo := 0;
+	
+	SetUpPlayerArmy;
+end;

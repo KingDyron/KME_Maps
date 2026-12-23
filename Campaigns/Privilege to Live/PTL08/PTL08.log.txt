@@ -1,0 +1,519 @@
+2026.02.10 15:27:41.937   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL08\PTL08.script' at [75:5]
+2026.02.10 15:27:42.126   MISSION 8 BEGIN
+2026.02.10 15:29:14.878   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2026.02.10 15:29:20.879   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:29:26.874   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:29:26.927   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:31:48.798   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:48.834   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:48.855   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:48.879   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:48.904   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:48.948   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:48.968   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:49.232   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:49.257   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:49.408   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:49.428   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:49.504   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:49.524   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:49.907   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:49.928   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:31:57.872   attack player 2 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:31:57.898   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:33:17.656   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:33:17.680   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:34:05.825   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:34:20.192   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:34:45.045   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:34:45.066   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:34:45.218   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:34:59.068   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 15:35:05.056   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:35:32.608   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.689   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.714   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.738   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.759   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.795   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.814   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.839   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.858   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.881   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.902   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.925   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.946   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.970   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:37.996   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:35:57.395   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:36:06.911   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:06.932   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:06.974   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:06.996   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:07.022   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:07.507   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:07.527   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:07.549   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:07.568   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:11.106   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:11.210   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:11.248   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:11.267   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:13.067   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:13.087   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:20.369   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:36:35.976   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:37:00.483   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:37:00.506   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:37:00.531   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:37:06.873   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:39:15.758   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL08\PTL08.script' at [75:5]
+2026.02.10 15:39:15.944   MISSION 8 BEGIN
+2026.02.10 15:40:42.843   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:40:48.756   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2026.02.10 15:41:00.746   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:41:34.504   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL08\PTL08.script' at [75:5]
+2026.02.10 15:41:34.681   MISSION 8 BEGIN
+2026.02.10 15:42:59.162   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:43:05.154   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2026.02.10 15:43:10.882   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:43:11.012   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:43:11.097   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:43:17.142   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:43:29.189   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:43:40.113   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:43:40.133   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:43:40.155   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:43:41.144   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:43:55.693   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:41.189   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:44:47.150   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 15:44:57.160   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.182   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.205   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.246   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.270   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.293   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.314   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.337   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.362   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.385   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.426   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:57.446   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.191   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.230   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.255   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.277   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.301   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.339   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.362   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.405   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.428   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.455   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:44:58.478   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.367   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.390   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.413   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.435   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.476   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.501   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.522   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.548   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.588   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.610   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.633   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.654   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.692   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.714   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.735   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.758   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.778   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:10.800   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:17.138   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:45:47.131   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:45:47.158   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:45:57.645   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.675   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.699   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.746   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.767   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.792   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.814   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.837   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.859   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.882   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:45:57.910   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:46:00.742   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:46:00.780   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:46:00.811   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:46:00.832   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:46:20.174   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:46:20.198   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:46:20.236   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:46:23.138   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:46:41.145   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:47:29.147   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 15:47:46.845   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:47:46.868   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:47:46.894   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:47:46.919   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:47:50.293   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:47:50.386   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:47:53.138   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:48:05.135   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:48:12.073   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:48:12.097   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:48:17.304   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:48:17.341   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:48:18.843   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:48:18.868   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:48:18.974   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:48:19.000   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:48:19.025   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:48:23.136   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:48:23.168   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:51:22.034   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL08\PTL08.script' at [75:5]
+2026.02.10 15:51:22.229   MISSION 8 BEGIN
+2026.02.10 15:53:38.064   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:54:04.523   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2026.02.10 15:54:21.780   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:54:27.787   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:55:04.298   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:55:31.513   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.534   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.574   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.595   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.618   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.639   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.664   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.690   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.715   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.738   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.780   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.801   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.826   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.848   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.869   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.893   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.916   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.937   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:55:31.963   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:56:15.078   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:56:35.959   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 15:56:46.193   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 15:57:44.413   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:57:44.457   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:57:44.535   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:57:44.559   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:57:44.600   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:57:53.645   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:58:12.183   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 15:58:14.935   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:14.961   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:14.982   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:15.004   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:15.042   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:15.068   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:15.095   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.577   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.603   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.643   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.672   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.696   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.734   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.762   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.787   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.811   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.835   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.857   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.898   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.923   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:58:32.972   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 15:59:17.313   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 15:59:48.967   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:00:00.792   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:00:56.717   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 16:01:02.695   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:01:17.007   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:17.032   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:17.074   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:17.103   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:17.127   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:17.151   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:17.175   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:17.199   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:17.228   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.511   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.535   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.558   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.583   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.608   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.634   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.658   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.681   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.724   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.748   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.772   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.796   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.824   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.849   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.874   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.898   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.947   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:18.973   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:42.184   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:01:42.214   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:01:54.817   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:56.973   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:01:56.996   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:15.049   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:15.187   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.168   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.188   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.215   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.238   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.262   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.286   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.326   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.350   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.373   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.412   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.438   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.461   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.498   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.528   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:18.550   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:02:39.625   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:03:10.694   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:03:10.723   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:03:10.747   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:03:10.775   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:03:10.830   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:03:10.856   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:03:11.402   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:05:44.298   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL08\PTL08.script' at [75:5]
+2026.02.10 16:05:44.497   MISSION 8 BEGIN
+2026.02.10 16:07:15.943   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:07:39.981   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2026.02.10 16:07:51.944   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:07:57.948   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:08:15.945   attack player 2 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:08:27.955   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:08:57.961   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:09:14.013   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:09:15.963   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 16:09:34.989   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:09:35.015   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:09:35.107   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:09:39.953   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:09:57.957   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:10:33.954   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:10:43.713   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:43.737   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:43.778   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:43.805   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:43.847   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:43.870   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:43.897   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:43.924   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.063   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.088   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.118   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.161   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.185   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.208   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.233   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.257   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.281   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.305   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.329   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.352   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:44.376   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:46.609   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:47.113   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:47.138   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:47.177   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:47.205   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:58.035   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:10:58.776   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:58.839   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:58.933   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:59.020   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:59.107   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:59.192   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:10:59.268   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:11:17.130   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:11:27.948   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:11:48.495   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:11:48.521   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:11:54.633   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:11:54.656   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:12:09.976   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:12:27.962   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 16:12:45.947   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:12:51.366   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:12:51.393   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:12:57.963   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:13:27.938   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:16:08.547   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL08\PTL08.script' at [75:5]
+2026.02.10 16:16:08.748   MISSION 8 BEGIN
+2026.02.10 16:16:38.196   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL08\PTL08.script' at [75:5]
+2026.02.10 16:16:38.387   MISSION 8 BEGIN
+2026.02.10 16:18:05.360   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:18:17.350   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2026.02.10 16:18:17.379   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:18:23.355   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:18:23.387   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:18:34.672   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:34.700   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:34.725   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.572   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.595   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.617   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.639   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.666   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.691   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.715   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.742   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.783   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.807   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.830   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.853   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.880   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.903   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.929   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.971   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:45.996   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:46.020   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:46.048   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:46.070   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:46.095   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:56.180   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:18:56.245   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:19:53.367   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 16:20:05.365   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:20:11.504   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:11.606   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:11.665   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.415   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.436   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.464   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.486   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.508   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.552   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.574   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.601   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.628   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.653   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.677   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.720   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.744   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.769   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.793   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.817   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.841   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:14.867   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:15.610   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:15.635   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:15.658   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:15.682   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:15.705   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:15.728   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:15.753   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:15.794   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:15.819   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:16.768   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:17.363   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:20:23.360   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:20:35.942   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:35.967   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:35.989   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:36.033   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:36.057   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:36.081   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:36.106   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.098   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.122   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.147   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.173   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.196   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.219   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.242   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.267   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.290   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.314   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.336   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.378   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.400   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.425   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.448   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.471   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.499   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.524   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.548   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.569   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.592   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.616   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.641   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:43.680   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:20:53.365   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:21:00.013   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:23:30.648   Script compile hints: 
+[Hint] Variable 'DEFENCEPOSITION' never used in 'C:\Program Files (x86)\KaM Remake Beta r16020\Maps\PTL08\PTL08.script' at [75:5]
+2026.02.10 16:23:30.841   MISSION 8 BEGIN
+2026.02.10 16:25:02.627   attack player 1 group types: meleeGroupCount 2, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 1
+2026.02.10 16:25:08.626   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:25:08.649   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:25:14.628   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:25:14.660   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:25:20.615   attack player 2 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:25:35.698   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:26:38.629   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 16:26:50.621   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:26:58.577   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:26:58.604   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:26:58.630   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:20.659   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:27:32.625   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:27:32.652   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:27:41.609   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:41.666   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:41.691   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:41.735   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:41.760   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:41.789   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:43.570   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:43.633   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:49.323   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:27:49.346   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:28:06.347   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:28:44.614   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:29:03.829   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:03.851   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:03.876   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:08.622   attack player 3 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 3, mountedGroupCount 1
+2026.02.10 16:29:26.219   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:30.595   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:35.089   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:35.183   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:35.292   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:35.423   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:35.506   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:29:44.677   attack player 5 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 1, mountedGroupCount 2
+2026.02.10 16:29:50.680   attack player 7 group types: meleeGroupCount 2, antiHorseGroupCount 1, rangedGroupCount 2, mountedGroupCount 1
+2026.02.10 16:30:05.714   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:30:05.807   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:30:05.915   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:30:08.678   attack player 4 group types: meleeGroupCount 1, antiHorseGroupCount 0, rangedGroupCount 0, mountedGroupCount 2
+2026.02.10 16:30:12.826   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:30:12.852   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:30:12.882   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:30:12.910   Invalid parameter(s) passed to States.UnitPosition: -1
+2026.02.10 16:30:26.627   attack player 6 group types: meleeGroupCount 1, antiHorseGroupCount 1, rangedGroupCount 1, mountedGroupCount 2

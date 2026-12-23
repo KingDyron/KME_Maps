@@ -105,12 +105,15 @@
 !BLOCK_UNIT 57 2 52
 !BLOCK_UNIT 62 2 52
 !BLOCK_UNIT 43 2 52
+!BLOCK_UNIT 42 2 52
+!BLOCK_UNIT 46 2 52
 !BLOCK_UNIT 41 2 52
+!BLOCK_UNIT 83 2 52
+!BLOCK_UNIT 82 2 52
 !BLOCK_UNIT 79 2 52
+!BLOCK_UNIT 84 2 52
 !BLOCK_UNIT 45 2 52
 !BLOCK_UNIT 80 2 52
-!BLOCK_UNIT 46 2 52
-!BLOCK_UNIT 42 2 52
 !BLOCK_UNIT 60 2 55
 !BLOCK_UNIT 47 2 55
 !BLOCK_UNIT 59 2 55
@@ -1749,4 +1752,4 @@
 !SET_UNIT 25 179 33 50
 !SET_UNIT 25 174 24 50
 
-//This mission was made with KaM Remake Map Editor version KaM Expansion: Explore the Cultures at 23.08.2026 20:47:01
+//This mission was made with KaM Remake Map Editor version KaM Expansion: KamStar United at 20.12.2026 13:37:35

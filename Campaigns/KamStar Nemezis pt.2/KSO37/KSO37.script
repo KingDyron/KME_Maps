@@ -1,0 +1,134 @@
+const	
+	PLAYER = 3;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{.$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+var gTruth : Integer;
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+
+	If GT = Dialog_IndexAtTime(7) then 
+		Hero_WalkTo('Attylia', 28, 128, 2);
+		
+	If GT = Dialog_IndexAtTime(7) + 20 then 
+		Hero_WalkTo('Malcolm', 27, 130, 1);
+	If GT = Dialog_IndexAtTime(7) + 40 then 
+		Hero_WalkTo('Dyron', 28, 131, 0);
+	If GT = Dialog_IndexAtTime(9) then 
+	begin
+		Hero_WalkTo('Attylia', 28, 130, 4);
+		A.PlayOGG(PLAYER, 'Unlock', 1);
+	end;
+	If GT = Dialog_IndexAtTime(9) + 40 then 
+		Hero_WalkTo('Attylia', 28, 129, 4);
+	If GT = Dialog_IndexAtTime(9) + 40 then 
+		Hero_WalkTo('Malcolm', 27, 130, 3);
+		
+		
+		
+	If GT = Dialog_IndexAtTime(12) - 5 then 
+	begin
+		gTruth := A.GiveUnit(0, 13, 44, 136, 6);
+		Dialog_ReplaceUnit(1, gTruth);	
+		Animation_AddFull(gTruth, 41, 136, 6, 2, adInstant);
+	end;
+	
+	If GT = Dialog_IndexAtTime(12) + 10 then 
+		Hero_WalkTo('Dyron', 38, 136, 2);
+	If GT = Dialog_IndexAtTime(12) + 15 then 
+		Hero_WalkTo('Attylia', 38, 135, 2);
+	If GT = Dialog_IndexAtTime(12) + 20 then 
+		Hero_WalkTo('Malcolm', 38, 137, 2);
+	
+	If GT = Dialog_IndexAtTime(15) then 
+		Animation_AddFull(gTruth, 48, 136, 2, 2, adInstant);
+	If GT = Dialog_IndexAtTime(15) + 10 then 
+		Hero_WalkTo('Dyron', 45, 136, 2);
+	If GT = Dialog_IndexAtTime(15) + 15 then 
+		Hero_WalkTo('Malcolm', 45, 137, 2);
+	If GT = Dialog_IndexAtTime(15) + 20 then 
+		Hero_WalkTo('Attylia', 45, 135, 2);
+		
+	If GT = Dialog_IndexAtTime(16) then 
+	begin
+		CoverAll;
+		RevealRect(48, 20, 126, 70);
+		A.CinematicPanTo(PLAYER, 89, 45, 0);
+	end;
+	
+	If GT = Dialog_IndexAtTime(21) then 
+	begin
+		CoverAll;
+		RevealRect(21, 121, 55, 154);
+		A.CinematicPanTo(PLAYER, 38, 136, 0);
+	end;
+	If GT = Dialog_IndexAtTime(21) + 10 then 
+		Animation_AddRotation(gTruth, 6, 2, adForward);
+		
+	If GT = Dialog_IndexAtTime(23) - 5 then 
+		A.UnitKill(gTruth, true);
+	If GT = Dialog_IndexAtTime(24) then 
+	begin
+		Hero_WalkTo('Attylia', 39, 135, 3);
+		Hero_WalkTo('Malcolm', 41, 135, 5);
+		Hero_WalkTo('Dyron', 40, 137, 0);
+	
+	
+	end;
+	
+end;
+
+procedure OnMissionStart;
+begin		
+	Hero_AddFromLoc(41, 135, -1, 'Malcolm', true);
+	Hero_AddFromLoc(39, 135, -1, 'Attylia', true);
+	Hero_AddFromLoc(40, 137, -1, 'Dyron', true);
+	
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(38, 136);
+	Dialog_Add(50, 57, Hero_IDByName('Attylia') );
+	Dialog_Add(51, 41, Hero_IDByName('Malcolm') );
+	Dialog_Add(52, 22, Hero_IDByName('Dyron') );
+	Dialog_Add(53, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(54, 55, Hero_IDByName('Dyron') );
+	Dialog_Add(55, 38, Hero_IDByName('Dyron') );
+	Dialog_Add(56, 20, Hero_IDByName('Attylia') );
+	Dialog_Add(57, 87, Hero_IDByName('Attylia') );
+	Dialog_AddEmpty(100);
+	Dialog_Add(58, 20, Hero_IDByName('Attylia') );
+	Dialog_Add(59, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(60, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(61, 20, 1 );
+	Dialog_Add(62, 65, 1 );
+	Dialog_Add(63, 70, 1 );
+	Dialog_Add(64, 102, 1 );
+	Dialog_Add(65, 91, 1 );
+	Dialog_Add(66, 98, 1 );
+	Dialog_Add(67, 51, 1 );
+	Dialog_Add(68, 62, 1 );
+	Dialog_Add(69, 52, 1 );
+	Dialog_Add(70, 38, 1 );
+	Dialog_Add(71, 20, 1 );
+	Dialog_Add(72, 20, Hero_IDByName('Dyron') );
+	Dialog_Add(73, 20, Hero_IDByName('Malcolm') );
+	Dialog_Add(74, 96, Hero_IDByName('Attylia') );
+	Dialog_Add(75, 104, Hero_IDByName('Dyron') );
+	Dialog_SetVictoryAfter;
+	NoFog;
+	CoverAll;
+	RevealRect(21, 121, 55, 154);
+end;

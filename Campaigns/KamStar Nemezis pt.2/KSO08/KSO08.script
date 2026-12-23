@@ -1,0 +1,108 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+
+var Teleportation : record
+		X, Y : Integer;
+		Time : Integer;
+	end;
+
+procedure OnCustomCursorClick(aPlayer, aX, aY, Tag : Integer);
+begin
+	If (aX <= 1) or (aY <= 1) then 
+		Exit;
+	If not S.FogRevealed(aPlayer, aX, aY) then 
+		Exit;
+		
+	SpaceShip_DoPortalFlash(aX, aY);
+	A.CursorCustomSet(PLAYER, crtNone, 0, 0);
+	
+	Teleportation.X := aX;
+	Teleportation.Y := aY;
+	Teleportation.Time := GT;
+end;
+
+procedure SetUpTowers;
+var I : Integer;
+	arr : array of Integer;
+begin
+	arr := S.PlayerGetAllHouses(1);
+	for I := 0 to high(arr) do 
+		If S.HouseType(arr[I]) = 17 then 
+		begin
+			A.WatchTowerRangeSet(arr[I], 0, 8);
+			A.WatchTowerCyclesSet(arr[I], 255);
+		end;
+	arr := S.PlayerGetAllHouses(2);
+	for I := 0 to high(arr) do 
+		If S.HouseType(arr[I]) = 17 then 
+		begin
+			A.WatchTowerRangeSet(arr[I], 0, 8);
+			A.WatchTowerCyclesSet(arr[I], 255);
+		end;
+end;
+
+procedure CheckUnits;
+var I : integer;
+begin
+	for I := 1 to 2 do 
+		If S.StatUnitLostCountEx(I, utAny) >= 30 then 
+			A.PlayerDefeat(PLAYER);
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;	
+	
+	If (Teleportation.Time = 0) and (GT = 600) then 
+		A.PlayerDefeat(PLAYER);
+		
+	If Teleportation.Time > 0 then
+		If GT = Teleportation.Time + 3 then 
+		begin
+			Hero_AddGroup(A.GiveGroup(PLAYER, 26, Teleportation.X, Teleportation.Y, 1, 1, 1), 16, 'Dyron', false)
+			Hero_AddGroup(A.GiveGroup(PLAYER, 16, Teleportation.X + 1, Teleportation.Y + 1, 1, 1, 1), 16, 'Malcolm', false);	
+		
+			Hero_SetStats('Malcolm', 6, 180, 100, 10, 26, 9, 3, 50);	
+			Hero_SetStats('Dyron', 40, 220, 100, 42, 28, 9, 20, 250);	
+			A.UnitSetFlagColor(Hero_IDByName('Malcolm'), $FFFFFF);
+			SetUpDyronID(Hero_IDByName('Dyron'));
+			SendMsg(50);
+			
+			A.FogCoverAll(PLAYER);
+			A.FogRevealCircle(PLAYER, Teleportation.X, Teleportation.Y, 8);
+		end;
+	If (Teleportation.Time = 0) and (GT mod 10 = 0) then 
+		A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+	If GT mod 10 = 0 then 
+		If Hero_IsCloseTo('Dyron', 157, 98, 3) and  Hero_IsCloseTo('Malcolm', 157, 98, 3) then 
+			A.PlayerWin([PLAYER], true);
+	If GT mod 20 = 0 then 
+		CheckUnits;
+end;
+
+
+procedure OnMissionStart;
+begin		
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	
+	A.CursorCustomSet(PLAYER, crtWireTile, 0, 0);
+	SendMsg(30);	
+	DontShareFog;
+	SetUpTowers;
+end;

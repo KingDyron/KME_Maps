@@ -1,0 +1,125 @@
+const	
+	PLAYER = 0;
+var GT : Cardinal;
+	dialogEnd : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+	
+	
+procedure SpawnTeth;
+var
+	I : Integer;
+begin
+	A.GiveGroup(1, 16, 65, 36, 3, 1, 1);
+	SpaceShip_DoPortalFlash(65, 36);
+	Hero_Add(S.UnitAt(65, 36), -1, 'Teth', true);
+	
+	for I := 16 to gDialog.Count - 1 do 
+		If gDialog.Messages[I].UnitID = -1 then 
+			gDialog.Messages[I].UnitID := Hero_IDByName('Teth'); 
+			
+	Animation_AddFull(Hero_IDByName('Teth'), 71, 44, 5, 5, adInstant);
+end;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	If GT = 2 then 
+		A.CinematicPanTo(PLAYER, 80, 46, 200);
+	If GT = 202 then 
+		A.CinematicPanTo(PLAYER, 66, 45, 100);
+	
+	If GT = Dialog_IndexAtTime(13) then 
+		SpawnTeth;
+		
+	If GT = Dialog_IndexAtTime(3) + 20 then 
+		A.GroupOrderWalk(Hero_GroupIDByName('Itis'), 67, 44, 0);
+	If GT = Dialog_IndexAtTime(3) then 
+		A.GroupOrderWalk(Hero_GroupIDByName('Itis'), 69, 48, 4);
+		
+	If GT = Dialog_IndexAtTime(4) + 10 then 
+		A.GroupOrderWalk(Hero_GroupIDByName('Teryton'), 69, 51, 0);
+		
+	If GT = Dialog_IndexAtTime(5) + 20 then 
+	begin
+		A.GroupOrderWalk(Hero_GroupIDByName('Itis'), 69, 46, 6);
+		A.GroupOrderWalk(Hero_GroupIDByName('Teryton'), 67, 47, 1);
+	end;
+	If GT = Dialog_IndexAtTime(5) + 30 then 
+		A.GroupOrderWalk(Hero_GroupIDByName('Meryton'), 67, 45, 4);
+	If GT = Dialog_IndexAtTime(8) then 
+		A.UnitDirectionSet(Hero_IDByName('Teryton'), 0);
+		
+	If GT = Dialog_IndexAtTime(14) then 
+	begin
+		A.GroupOrderWalk(Hero_GroupIDByName('Itis'), 71, 46, 0);
+		A.GroupOrderWalk(Hero_GroupIDByName('Teryton'), 69, 47, 1);
+		A.GroupOrderWalk(Hero_GroupIDByName('Meryton'), 68, 45, 2);
+	end;
+		
+	If GT = dialogEnd then 
+		A.PlayerWin([PLAYER], true);
+	
+	{
+	If S.GameTime = 100 then 		
+		SpaceShip_ActivateKartoreptor(1);
+	If S.GameTime = 100 then 
+		SpaceShip_PortalActivate;
+	If S.GameTime = 200 then 
+		SpaceShip_DoPortalFlash(65, 36);
+	}
+end;
+
+procedure OnMissionStart;
+begin
+	gAddSpaceShipArtifacts := true;
+	gShipCenter := U.KMPoint(65, 36);
+	SpaceShip_AddKartoreptor(49, 59)
+	SpaceShip_SpawnHologram(68, 52, htRight);
+	
+	Hero_Add(S.UnitAt(89, 37), -1, 'Truth', true);
+	Hero_Add(S.UnitAt(69, 52), -1, 'Teryton', true);
+	Hero_Add(S.UnitAt(50, 46), -1, 'Itis', true);
+	Hero_Add(S.UnitAt(66, 44), -1, 'Meryton', true);
+	
+	
+	OverlayDialogSetup;
+	A.CinematicStart(PLAYER);
+	Dialog_Loc(86, 40);
+	Dialog_SetStartTime(1);
+	Dialog_Add(50, 267, Hero_IDByName('Truth') );
+	Dialog_Add(51, 69, Hero_IDByName('Teryton') );
+	Dialog_Add(52, 33, Hero_IDByName('Itis') );
+	Dialog_Add(54, 125, Hero_IDByName('Meryton') );
+	Dialog_Add(57, 95, Hero_IDByName('Teryton') );
+	Dialog_Add(58, 77, Hero_IDByName('Meryton') );
+	Dialog_Add(59, 108, Hero_IDByName('Teryton') );
+	Dialog_Add(60, 41, Hero_IDByName('Meryton') );
+	Dialog_Add(61, 28, Hero_IDByName('Teryton') );
+	Dialog_Add(62, 81, Hero_IDByName('Meryton') );
+	Dialog_Add(63, 71, Hero_IDByName('Teryton') );
+	Dialog_Add(64, 92, Hero_IDByName('Itis') );
+	Dialog_Add(65, 55, Hero_IDByName('Meryton') );
+	Dialog_Add(66, 55, Hero_IDByName('Teryton') );
+	Dialog_Add(67, 43, -1 );
+	Dialog_Add(68, 31, Hero_IDByName('Itis') );
+	Dialog_Add(69, 130, -1 );
+	Dialog_Add(70, 57, Hero_IDByName('Meryton') );
+	Dialog_Add(71, 52, Hero_IDByName('Itis') );
+	Dialog_Add(72, 20, -1 );
+	Dialog_Add(73, 34, Hero_IDByName('Teryton') );
+	dialogEnd := Dialog_EndTime;
+	
+	A.UnitOrderWalk(Hero_IDByName('Truth'), 80, 46);
+
+	
+end;

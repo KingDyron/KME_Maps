@@ -1,23 +1,23 @@
-0:Elite
-1:Sometimes the enemy can exceed our expectations. Our army can be supported in two ways. The first is Elite units, the second is Bitin reinforcements. Let's start with the second method first.
-2:Bitin is a unique metal. It can be mined in both iron and gold mountains. Its veins are characterized by a red color. Build two Bitin  Mines, one in gold mountains, the other in iron mountains.
-3:Bitin ore will be smelted into bitin steel in Iron Smithy. In this form, it is still useless to our army. Therefore, it must be brought to the Iron Foundry, where we can process it into bitin plates. And from there, only to the Armor Smithy, where it will processed to Bitin Armor.
-4:The resource in this form will be useful for improving our troops. In the Barracks any unit equipped with iron can be improved with bitin chainmail. We also have this option in the Town Hall, but this only applies to Warriors and Shieldbearers. In the Siege Workshop machines can be reinforced with bitin plates.
-5:Build one Ram equipped with at least one bityn plate.
-6:Such a machine is faster, stronger and more durable. It will be useful in attacking the enemy. Each unit supported by bitin has a cloud with a shield.
-7:Another way to support our soldiers is to join them to elite units. We will receive this type of soldier in the Palace. Build one to have access to a new type of force.
-8:The Palace is a unique place. Each unit is unique in its own way. Since we have swordsmen, let's give them support in the form of a Paladin.
-9:As you can see, a paladin needs unusual resources. These are by-products produced during the production of regular resources. The exception to this are certficates, which you can obtain by recruiting soldiers from the Barracks or the Town Hall. Without a Palace, you can check your byproduct status by selecting the tab next to the minimap, which is marked with a blue diamond.
-10:To find out what building produces by-products, check the next tab marked with an open book, then the tab with a house.
-11: To even begin training units, you'll need a "Recruitment Card." You'll obtain it from crates scattered around the map and by defeating enemy units. With a single card, you can train several units at once, provided you have enough secondary resources.
-12:If you don't have the ability to produce a by-product, you can buy such goods. However, this will require a Stall. Build it near the Metallurgist's.
-13: With a stall, you can exchange four resources for coins. Click the red "x" next to the ring. Once you do, you'll unlock the entry of that resource. At this point, your assistants will bring you rings, if you have any. If not, activate their creation at the mint. You can sell them by hovering over a coin. Left-click to sell one resource, and right-click to sell all available resources.
-14:Once you have collected enough coins, you can buy the by-products that the Stall offers. Keep in mind that the more of these buildings you have, the fewer products it will offer, but the more buildings, the greater the variety of goods.
-15:When you move cursor over a by-product in the Stall menu, the price for one piece of the offered raw material will be displayed. And just like with coins, you can buy one piece with the left button, and buy 10 pieces at once with the right button.
-16:Once you have the appropriate amount of wares and by-products, begin training your Paladin.
-17:Congratulations! Your units have gained incredible support. Now no one will stand in their way.
-18:For completing the tutorial, you get a secret code "/ks.treasures_of_immo" that you can enter in the console during a solo game. However, remember, every code is a cheat.
-19:Za przejocie samouczka, otrzymujesz tajny kod "...", który mo?esz wpisaa w konsoli podczas solowej rozgrywki. Jednak?e pamietaj, ka?dy kod to oszustwo.
+0:Elite Units
+1:Sometimes, the enemy may exceed our expectations. Our military can be bolstered in two ways: through Elite units or by using bitin. Let's begin with the latter.
+2:Bitin is a unique metal, found in both iron and gold mountains. Its veins are distinctively red. Construct two Bitin Mines-one in the gold mountains and another in the iron mountains.
+3:Bitin ore is smelted into Bitin steel at the iron smithy. In this form, it is still of no use to our military; it must be taken to a Foundry, where it is processed into bitin plates. From there, it goes to an Armor Forge, where it is crafted into Bitin chainmail.
+4:In this form, the material can be used to upgrade our troops. At the Barracks, any unit equipped with iron gear can be upgraded with bitin chainmail. The Town Hall also offers this option, though it applies exclusively to Warriors and Shield-bearers. Meanwhile, at the War Workshop, our siege engines can be reinforced with bitin plates.
+5:Construct one battering ram equipped with at least one bitin plate.
+6:Such a machine is faster, stronger, and more durable-an asset when launching an assault on the enemy. Any unit reinforced with bitin is marked by an icon featuring a shield. 
+7: Another way to support your troops is by enlisting elite units. You can obtain these types of soldiers at the Palace. Build one to gain access to this new class of forces.
+8: The Palace is a unique structure; each unit available there is special in its own way. Since you already have swordsmen, why not provide them with some support by adding a Paladin?
+9: As you can see, the Paladin requires specific, non-standard resources: certificates and coins. These are "by-products" that cannot be obtained through regular production. You earn certificates by recruiting soldiers from the Stronghold or the Town Hall. Coins are generated through taxes based on the number of buildings you own, or by trading at the Stall. You can check your current stock of these by-products by selecting the tab next to the minimap, marked with a blue diamond icon.
+10: To find out which buildings produce these by-products, check the tab marked with an open book icon, followed by the tab featuring a house icon.
+11: To begin training units, you will need a "Recruitment Card." You can acquire these cards by opening crates scattered across the map or by defeating enemy units. A single card allows you to train multiple units at once, provided you have enough of the required by-products.
+12: To accumulate coins more quickly, sell your collected by-products at a Stall. You will need to build one to access this feature.
+13: Once you have a Market Stall, you can exchange your by-products for coins. 
+14: Once you have collected enough coins, you can purchase the secondary goods offered by the stall. Keep in mind that the more of these buildings you have, the fewer items each one will offer-though a higher number of buildings also means a greater variety of available goods.
+15: Hovering your cursor over a specific secondary good will display its price per unit. As with coins, you can sell items individually using the left mouse button, or in batches of 5 using the right mouse button.
+16: With a sufficient number of coins and permits, proceed to train a paladin.
+17: Congratulations! Your units have gained incredible support. Now, nothing will stand in their way.
+18: For completing the tutorial, you receive a secret code: "/ks.treasures_of_immo," which can be entered into the console during a solo game. Remember, however, that any such code is considered a cheat.
+
 20:[$0000FF]Gather wares:[$FFFFFF]
 21:[$0000FF]Build House:[$FFFFFF]
 22:[$0000FF]Equip:[$FFFFFF]

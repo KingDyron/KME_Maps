@@ -1,0 +1,58 @@
+2026.11.08 19:16:20.631   Script compile errors: 
+[Error] Syntax error in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [26:47]
+2026.11.08 19:16:34.944   Script compile errors: 
+[Error] Unknown identifier 'gAddSpaceShipArtifacts' in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [43:2]
+2026.11.08 19:16:34.950   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+2026.11.08 19:16:48.497   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.11.08 19:17:07.147   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.11.08 19:17:30.904   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.11.08 19:19:11.632   Invalid parameter(s) passed to States.UnitAt: 65, 36
+2026.11.08 19:19:11.639   Invalid parameter(s) passed to Actions.GroupOrderWalk: -1, 16, 17, 0
+2026.11.08 19:19:31.681   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.11.08 19:22:28.026   Script compile errors: 
+[Error] Invalid number of parameters in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [36:48]
+2026.11.08 19:22:28.033   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+2026.11.08 19:22:41.223   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.11.08 19:25:51.786   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.11.08 19:26:11.914   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.11.08 19:27:03.756   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.11.08 19:27:25.433   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.11.08 19:28:03.610   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GPANELSREFRESHRATE' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\..\Scripts\KD_CustomPanel.script' at [13:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.12.13 21:06:18.505   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]
+2026.12.13 21:06:42.357   Script compile hints: 
+[Hint] Variable 'I' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [21:2]
+[Hint] Variable 'GALAN' never used in 'E:\programowanie\projekty delphi\kam_expansion\Campaigns\KamStar Nemezis pt.1\KSN04\KSN04.script' at [17:5]

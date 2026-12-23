@@ -1,0 +1,2 @@
+2026.12.20 13:42:55.151   Script compile hints: 
+[Hint] Variable 'POS' never used in 'E:\remake\backup\KaM Expansion v1.3.0\Campaigns\KamStar Overthrow\KSU24\KSU24.script' at [21:2]

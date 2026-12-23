@@ -1,0 +1,183 @@
+{
+	"ID":["K", "S", "N"], 
+	"MapsUnlockableByScriptOnly" : false, 
+	"Maps":
+	[
+		{
+			"MapID" : 0, 
+			"Flag": {"X" : 5, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4284375650, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 482, "Y" : 208}]
+		}, 
+		{
+			"MapID" : 1, 
+			"Flag": {"X" : 30, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278235976, 
+			"TextPos" : 0, 
+			"Nodes":[]
+		}, 
+		{
+			"MapID" : 2, 
+			"Flag": {"X" : 55, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278235976, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 449, "Y" : 361}]
+		}, 
+		{
+			"MapID" : 3, 
+			"Flag": {"X" : 80, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278235976, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 454, "Y" : 362}]
+		}, 
+		{
+			"MapID" : 4, 
+			"Flag": {"X" : 105, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278250824, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 374, "Y" : 364}]
+		}, 
+		{
+			"MapID" : 5, 
+			"Flag": {"X" : 130, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4283004533, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 450, "Y" : 365}]
+		}, 
+		{
+			"MapID" : 6, 
+			"Flag": {"X" : 155, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4294901759, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 477, "Y" : 217}]
+		}, 
+		{
+			"MapID" : 7, 
+			"Flag": {"X" : 180, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278250824, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 253, "Y" : 450}]
+		}, 
+		{
+			"MapID" : 8, 
+			"Flag": {"X" : 205, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278250824, 
+			"TextPos" : 1, 
+			"Nodes":[{"X" : 274, "Y" : 385}]
+		}, 
+		{
+			"MapID" : 9, 
+			"Flag": {"X" : 230, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4291559616, 
+			"TextPos" : 1, 
+			"Nodes":[{"X" : 400, "Y" : 323}]
+		}, 
+		{
+			"MapID" : 10, 
+			"Flag": {"X" : 255, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4291559616, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 444, "Y" : 356}]
+		}, 
+		{
+			"MapID" : 11, 
+			"Flag": {"X" : 280, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278235976, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 421, "Y" : 352}]
+		}, 
+		{
+			"MapID" : 12, 
+			"Flag": {"X" : 305, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278235976, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 455, "Y" : 354}]
+		}, 
+		{
+			"MapID" : 13, 
+			"Flag": {"X" : 330, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4294901759, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 213, "Y" : 470}]
+		}, 
+		{
+			"MapID" : 14, 
+			"Flag": {"X" : 355, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278235976, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 453, "Y" : 360}]
+		}, 
+		{
+			"MapID" : 15, 
+			"Flag": {"X" : 380, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4294901759, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 94, "Y" : 581}]
+		}, 
+		{
+			"MapID" : 16, 
+			"Flag": {"X" : 405, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4294901759, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 201, "Y" : 550}]
+		}, 
+		{
+			"MapID" : 17, 
+			"Flag": {"X" : 430, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278235976, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 457, "Y" : 363}]
+		}, 
+		{
+			"MapID" : 18, 
+			"Flag": {"X" : 455, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4291559616, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 495, "Y" : 369}]
+		}, 
+		{
+			"MapID" : 19, 
+			"Flag": {"X" : 480, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4291559616, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 551, "Y" : 367}]
+		}, 
+		{
+			"MapID" : 20, 
+			"Flag": {"X" : 505, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4294901759, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 505, "Y" : 333}]
+		}, 
+		{
+			"MapID" : 21, 
+			"Flag": {"X" : 530, "Y" : 109}, 
+			"FlagStyle" : 2, 
+			"FlagColor" : 4278235976, 
+			"TextPos" : 0, 
+			"Nodes":[{"X" : 544, "Y" : 373}]
+		}
+	]
+}

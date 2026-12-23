@@ -1,0 +1,180 @@
+const	
+	PLAYER = 6;
+var GT : Cardinal;
+	
+{.$DEFINE DebugDialog}
+{.$DEFINE DebugHero}
+{$DEFINE DebugGameSpeed}
+{$I KD_CustomPanel.script} //custom panel 
+{$I KD_Dialog.script}
+{$I KD_Heroes.script}
+{.$I KD_SaveDefPos.script}
+{.$I KD_GatherResources.script}
+{$I KD_SpaceShip.script}
+{$I KD_Animation.script}
+{.$I KD_HeroAbilities.script}
+{$I KD_Utils.script}
+
+var gGiants : array[0..3] of Integer;
+
+procedure OnTick;
+begin
+	GT := S.GameTime;
+	
+	//akrium
+	If GT = Dialog_IndexAtTime(3) then 
+	begin
+		A.CinematicPanTo(PLAYER, 123, 33, 0)
+		CoverAll;
+		RevealRect(100, 20, 157, 58);		
+		A.GroupOrderWalk( S.UnitsGroup(gGiants[2]), 51, 113, 0);
+	end;
+	//agros
+	If GT = Dialog_IndexAtTime(6) then 
+	begin
+		CoverAll;
+		RevealRect(30, 93, 81, 131);
+		A.CinematicPanTo(PLAYER, 52, 109, 0);	
+		A.GroupOrderWalk( S.UnitsGroup(gGiants[0]), 40, 25, 4);
+	end;
+	
+	//ralender
+	If GT = Dialog_IndexAtTime(9) then 
+	begin
+		CoverAll;
+		RevealRect(14, 14, 73, 62);
+		A.CinematicPanTo(PLAYER, 40, 27, 0)
+		A.GroupOrderWalk( S.UnitsGroup(gGiants[0]), 40, 25, 4);
+	end;
+	
+	//Valtaria
+	If GT = Dialog_IndexAtTime(12) then 
+	begin
+		CoverAll;
+		RevealRect(29, 142, 64, 175);
+		A.CinematicPanTo(PLAYER, 46, 157, 0)
+	end;
+	
+	//agros
+	If GT = Dialog_IndexAtTime(13) - 5 then 
+	begin
+		CoverAll;
+		RevealRect(78, 143, 108, 175);
+		A.CinematicPanTo(PLAYER, 93, 160, 0)
+	end;
+	//akrium
+	If GT = Dialog_IndexAtTime(20) - 5 then 
+	begin
+		CoverAll;
+		RevealRect(115, 143, 145, 173);
+		A.CinematicPanTo(PLAYER, 130, 153, 0)
+		Hero_WalkTo('Tristian', 130, 155, 0);
+	end;
+	//akrium
+	If GT = Dialog_IndexAtTime(21) - 5 then 
+		Animation_AddFull(Hero_IDByName('Itis'), 130, 152, 4, 2, adInstant);
+	//Ralender
+	If GT = Dialog_IndexAtTime(29) - 5 then 
+	begin
+		CoverAll;
+		RevealRect(78, 185, 108, 215);
+		A.CinematicPanTo(PLAYER, 93, 196, 0)
+		Hero_WalkTo('MerinGeneral', 94, 200, 0);
+	end;
+	If GT = Dialog_IndexAtTime(29) + 15 then 
+		Hero_WalkTo('Merin', 92, 215, 0);
+	If GT = Dialog_IndexAtTime(29) + 125 then 
+		Hero_WalkTo('MerinGeneral', 93, 215, 0);
+		
+	If GT = Dialog_IndexAtTime(29) - 40 then 
+		Hero_WalkTo('Attylia', 48, 157, 7);
+		
+	If GT = Dialog_IndexAtTime(34) then 
+		Animation_AddRotation(Hero_IDByName('Harion'), 3, 2, adForward);
+	
+	
+	//Valtaria again
+	If GT = Dialog_IndexAtTime(33) then 
+	begin
+		CoverAll;
+		RevealRect(29, 142, 64, 175);
+		A.CinematicPanTo(PLAYER, 46, 157, 0)
+	end;
+end;
+
+procedure OnMissionStart;
+begin	
+	gGiants[0] := S.UnitAt(40, 15);
+	gGiants[1] := S.UnitAt(123, 20);
+	gGiants[2] := S.UnitAt(52, 128);
+	gGiants[3] := S.UnitAt(132, 130);
+	
+	Hero_AddFromLoc(46, 155, -1, 'Harion', true);
+	Hero_AddFromLoc(46, 177, -1, 'Attylia', true);
+	
+	Hero_AddFromLoc(93, 156, -1, 'Teryton', true);
+	Hero_AddFromLoc(95, 162, -1, 'TerytonServant', true);
+	
+	Hero_AddFromLoc(130, 147, -1, 'Itis', true);
+	Hero_AddFromLoc(130, 159, -1, 'Tristian', true);
+	
+	Hero_AddFromLoc(93, 190, -1, 'Merin', true);
+	Hero_AddFromLoc(93, 207, -1, 'MerinGeneral', true);
+	gDialog.Player := PLAYER;
+	OverlayDialogSetup;	
+	Dialog_SetStartTime(1);
+	Dialog_Loc(130, 118);
+	//valtaria
+	Dialog_Add(50, 22, gGiants[3] );
+	Dialog_Add(51, 23, gGiants[3] );
+	Dialog_Add(52, 27, gGiants[3] );
+	//Akrium
+	Dialog_Add(53, 20, gGiants[1] );
+	Dialog_Add(54, 20, gGiants[1] );
+	Dialog_Add(55, 20, gGiants[1] );
+	//agros
+	Dialog_Add(56, 32, gGiants[2] );
+	Dialog_Add(57, 28, gGiants[2] );
+	Dialog_Add(58, 20, gGiants[2] );
+	//ralender
+	Dialog_Add(59, 20, gGiants[0] );
+	Dialog_Add(60, 32, gGiants[0] );
+	Dialog_Add(61, 20, gGiants[0] );
+	
+	Dialog_Add(62, 22, Hero_IDByName('Harion') );
+	Dialog_Add(63, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(64, 20, Hero_IDByName('TerytonServant') );
+	Dialog_Add(65, 75, Hero_IDByName('Teryton') );
+	Dialog_Add(66, 34, Hero_IDByName('Teryton') );
+	Dialog_Add(67, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(68, 20, Hero_IDByName('TerytonServant') );
+	Dialog_Add(69, 20, Hero_IDByName('Teryton') );
+	Dialog_Add(70, 31, Hero_IDByName('Itis') );
+	Dialog_Add(71, 20, Hero_IDByName('Tristian') );
+	Dialog_Add(72, 20, Hero_IDByName('Itis') );
+	Dialog_Add(73, 20, Hero_IDByName('Tristian') );
+	Dialog_Add(74, 43, Hero_IDByName('Itis') );
+	Dialog_Add(75, 20, Hero_IDByName('Tristian') );
+	Dialog_Add(76, 50, Hero_IDByName('Itis') );
+	Dialog_Add(77, 20, Hero_IDByName('Tristian') );
+	Dialog_Add(78, 20, Hero_IDByName('Itis') );
+	Dialog_Add(79, 20, Hero_IDByName('MerinGeneral') );
+	Dialog_Add(80, 57, Hero_IDByName('Merin') );
+	Dialog_Add(81, 20, Hero_IDByName('MerinGeneral') );
+	Dialog_Add(82, 24, Hero_IDByName('Merin') );
+	Dialog_Add(83, 38, Hero_IDByName('Attylia') );
+	Dialog_Add(84, 50, Hero_IDByName('Harion') );
+	Dialog_Add(85, 29, Hero_IDByName('Attylia') );
+	Dialog_Add(86, 24, Hero_IDByName('Harion') );
+	Dialog_Add(87, 38, Hero_IDByName('Attylia') );
+	Dialog_Add(88, 55, Hero_IDByName('Harion') );
+	Dialog_Add(89, 20, Hero_IDByName('Attylia') );
+	Dialog_Add(90, 52, Hero_IDByName('Harion') );
+	Dialog_Add(91, 73, Hero_IDByName('Harion') );	
+	Dialog_SetVictoryAfter;
+	
+	NoFog;
+	CoverAll;
+	RevealRect(102, 99, 167, 137);	
+	A.GroupOrderWalk( S.UnitsGroup(gGiants[3]), 130, 121, 0);	
+end;

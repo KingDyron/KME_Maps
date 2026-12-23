@@ -2,6 +2,7 @@
 	"SmallDescLIBX" : -1, 
 	"BigDescLibx" : -1, 
 	"NameLIBX" : 20, 
+	"CanContinue" : true, 
 	"IsCoop" : false, 
 	"IsSpecial" : false, 
 	"IsRMG" : false, 
